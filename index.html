@@ -1203,7 +1203,7 @@ function _slowMsg(okText){
 //   (loadSavedMenus ดึงมา .limit(40) อยู่แล้ว 20 จึงยังอยู่ใต้เพดานการอ่าน)
 //   ประกาศไว้บนสุด เพราะถูกใช้ทั้งใน loadStudentData / loadSavedMenus / saveCurrentMenu
 const MENU_CAP=20;
-const APP_VERSION='v139-2026-11-04'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
+const APP_VERSION='v141-2026-12-01'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
 const _errLogged=new Set();let _errCount=0;
 // ═════ v120: บันทึกเหตุการณ์คิวมื้ออาหาร ═════
 // ★ แยกโควตาจาก _reportError โดยตั้งใจ — idb-known/photo-fail ยิงถี่จนกินเพดาน 10 หมด
@@ -1576,6 +1576,8 @@ function _logAITiming(d){
       respChars:d.respChars||0,
       dbRefs:d.dbRefs||0,              // จำนวนรายการอ้างอิงที่แนบไป
       items:d.items||0,
+      oilAdd:d.oilAdd||0, // v141: กรัมน้ำมันที่แอปเติมให้เอง (AI บอกว่าคิดแต่ไม่ได้ใส่รายการ)
+      schema:d.schema===undefined?null:!!d.schema, // v141: v102 ส่งค่านี้มาแต่ไม่เคยถูกเก็บ → ดูไม่ได้ว่าเครื่องไหนปิด responseSchema อยู่
       thinkLow:!!d.thinkLow, // v60: รอบนี้สั่งให้โมเดลคิดน้อยลงหรือเปล่า (ใช้เทียบว่าช่วยจริงไหม)
       vision:!!d.vision,               // true = ส่งรูปเข้า AI ด้วย (ใช้เทียบว่าโหมดรูปช้ากว่าโหมดพิมพ์แค่ไหน)
       imgKB:Math.round(d.imgKB||0),
@@ -1667,6 +1669,9 @@ let nearEndSentThisSession=false;  // v72: กันส่งซ้ำใน ses
 let histCache=null;
 let mealPlan=[]; // [{name,c,p,f}] current plan items
 let _planDirty=false; // v86: true = มีรายการที่ยังไม่กดบันทึก ห้ามล้างทิ้งตอนสลับแท็บ
+// v140: บันทึกอัตโนมัติ — เขียนต่อกันเป็นลำดับ (ของเก่าไม่มีทางทับของใหม่) · seq ไว้รู้ว่ารอบไหนล่าสุด
+let _planSaveChain=Promise.resolve(),_planSaveSeq=0,_planSaveSt='',_planLoading=false,_planLoadFail=false,_planCC='';
+let _planDays=null,_planDaysKey=''; // v140 ③: Set ของวันที่ "มีแผน" ในแถบ 7 วัน
 let mealPlanDate=""; // date being planned
 let planAddMode='hand'; // 'hand'|'fill'|'ai'
 let planCookMethod='none'; // 'none'|'stirfry'|'deep'
@@ -1950,7 +1955,7 @@ async function _flushBackupQueue(){
         if(typeof renderTodayProgress==='function')renderTodayProgress();
       }
     }catch(_){}}
-  }finally{_dfqFlushing=false;try{_renderPendingBar();}catch(_){}}
+  }finally{_dfqFlushing=false;try{_renderPendingBar();}catch(_){}try{if(typeof _planSyncSt==='function')_planSyncSt();}catch(_){}} // v140
 }
 window.addEventListener('online',()=>setTimeout(_flushBackupQueue,1500));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(_flushBackupQueue,1000);});
@@ -4924,7 +4929,7 @@ async function _callGeminiAI(){
     _aiPrevN=-1; // v122: เริ่มรอบใหม่ พรีวิวต้องวาดตั้งแต่รายการแรก
     // v102: รุ่นนี้ไม่รู้จักพารามิเตอร์ตัวไหน → จำไว้ แล้วยิงใหม่ทันที (นักเรียนไม่รู้สึกอะไร)
     //   ถอย schema ก่อน เพราะเป็นของใหม่กว่าและเสี่ยงกว่า · ยังเหลือ responseMimeType บังคับ JSON อยู่
-    const _paramErr=d=>!!(d&&d.error&&/schema|thinking|unknown name|invalid json payload|not supported|invalid value/i.test(d.error.message||''));
+    const _paramErr=d=>!!(d&&d.error&&!_AI_GEO.test(d.error.message||'')&&/schema|thinking|unknown name|invalid json payload|not supported|invalid value/i.test(d.error.message||'')); // v141 ③
     let _sendSchema=!_noSchema, _sendThink=!_noThink;
     // v122: _callAI คืน object โครงเดียวกับ res.json() แล้ว (ทั้งกรณี stream และถอยกลับ)
     // v133: หมดเวลา (abort) หรือ Google ตอบว่าคนเยอะ (503/high demand) → ลองใหม่เอง 1 ครั้ง นักเรียนไม่ต้องกด
@@ -4957,6 +4962,7 @@ async function _callGeminiAI(){
     // SPEED v45: AI ส่งมาแค่ name/amount/c/p/f — kcal ต่อรายการ + ยอดรวม + ที่มา คำนวณเองทั้งหมดใน _enrichAIData
     // v122: stream อาจจบโดย JSON ไม่ปิด (เช่น ถูกตัดด้วย maxOutputTokens) — บอกให้ลองใหม่ แทน "Unexpected token"
     let _parsed;try{_parsed=JSON.parse(raw);}catch(_){throw new Error('AI ตอบมาไม่ครบ กด ✨ ลองใหม่อีกครั้งนะคะ');}
+    const _oilAdd=_aiOilFix(_parsed,text); // v141 ②
     _parsed._dbRefs=dbRefs; // v46: เก็บที่มาไว้โชว์ในกล่อง "ทำไมได้ตัวเลขนี้" (ติดไปกับ cache ด้วย)
     aiParsedData=_enrichAIData(_parsed,text);
     // Sanity check: ป้องกัน hallucination ค่าเกินจริง
@@ -4980,7 +4986,7 @@ async function _callGeminiAI(){
     aiCacheSet(_cacheKey,aiParsedData); // เก็บเมื่อผ่านทั้ง sanity check และวาดผลได้จริงแล้วเท่านั้น
     _logDbMiss((aiParsedData.items||[]).filter(it=>it._src!=='db').map(it=>it.name)); // v62: จดไว้ว่าอะไรยังไม่มีใน DB
     _logAITiming({src:'ai',totalMs:Date.now()-_t0,keyLoadMs:_keyMs,netMs:_netMs,parseMs:Date.now()-_tp0,ttfbMs:_ttfbMs,streamed:_streamed,
-      promptChars:_fullPrompt.length,respChars:_respChars,dbRefs:dbRefs.length,items:(aiParsedData.items||[]).length,ok:true,thinkLow:_sendThink,retry:_aiRetried,
+      promptChars:_fullPrompt.length,respChars:_respChars,dbRefs:dbRefs.length,items:(aiParsedData.items||[]).length,oilAdd:_oilAdd,ok:true,thinkLow:_sendThink,retry:_aiRetried,
       schema:_sendSchema}); // v102: ดูจาก aiTiming ได้เลยว่ารุ่นรับ responseSchema ไหม
   }catch(e){
     // v76: ล้างผลทิ้งเสมอเมื่อพลาด — ไม่ใช่แค่ผลของ "มื้อก่อน" (v46.1) แต่รวมผลของมื้อนี้ที่ sanity check ตีตกด้วย
@@ -4993,8 +4999,13 @@ async function _callGeminiAI(){
     // v122: v76 เคยเชื่อว่าหมดเวลาเพราะ prompt ยาว — aiTiming 611 ครั้งบอกว่าไม่ใช่ (r=+0.11)
     //   ตัวขับคือจำนวนรายการ (r=+0.67) และตอนนี้ตัดเฉพาะเมื่อ "เงียบ" จริง → ถ้ายังหมดเวลา = AI/เน็ตสะดุด ลองใหม่มักผ่าน
     const _abort=/abort|timeout|signal/i.test((e&&e.name||'')+' '+(e&&e.message||''));
-    const _emsg=_abort?'AI ตอบช้าผิดปกติ (ลองให้ 2 รอบแล้ว) — รอสักครู่แล้วกด ✨ อีกครั้ง หรือส่งแบบ Hand portion ไปก่อนนะคะ':escHtml(e.message||'ไม่ทราบสาเหตุ'); // v133
-    area.innerHTML=`<div class="ai-error">⚠️ ${_emsg}<br><span style="font-size:11px">กด ✨ ลองใหม่อีกครั้งนะคะ</span></div>`;
+    if(_AI_GEO.test(e&&e.message||'')){ // v141 ①
+      _aiGeoLog('ai',e.message);
+      area.innerHTML=`<div class="ai-error" style="color:#9A3412;line-height:1.6">${_aiGeoHtml()}</div>`;
+    }else{
+      const _emsg=_abort?'AI ตอบช้าผิดปกติ (ลองให้ 2 รอบแล้ว) — รอสักครู่แล้วกด ✨ อีกครั้ง หรือส่งแบบ Hand portion ไปก่อนนะคะ':escHtml(e.message||'ไม่ทราบสาเหตุ'); // v133
+      area.innerHTML=`<div class="ai-error">⚠️ ${_emsg}<br><span style="font-size:11px">กด ✨ ลองใหม่อีกครั้งนะคะ</span></div>`;
+    }
     area.style.display='block';
   }finally{
     clearInterval(_elTick); // v45: หยุดตัวนับเวลาเสมอ ทั้งกรณีสำเร็จและ error
@@ -5027,6 +5038,52 @@ function _noQtyLines(txt){
   return String(txt).replace(_REST_WORDS,' ').split(/[,\n、+·]|และ|กับ|พร้อม/).map(x=>x.trim())
     .filter(x=>x.length>=2&&!_hasQty(x))
     .slice(0,8);
+}
+// v141 ②: น้ำมันที่ AI "บอกว่าคิด" ในข้อสันนิษฐาน แต่ไม่มีในรายการ → เติมเป็นรายการให้ (คืนจำนวนกรัมที่เติม)
+const _OIL_ITEM=/น้ำมัน|เนย|มาการีน|oil|butter/i;
+const _OIL_DISH=/ผัด|ทอด|เจียว|ดาว|คั่ว|ข้น|ขยี้|ไข่คน|สเต๊ก|สเต็ก|สเตก|สปาเก|กะเพรา|กระเพรา|สุกี้|ข้าวมัน|มันบด|คลุก/; // รายการที่เป็น "จานปรุงแล้ว" — ไขมันของจานรวมน้ำมันไว้แล้ว
+const _OIL_NEG=/ตัด|ไม่ใส่|ไม่ใช้|ไม่มี|ไม่ได้|ไม่คิด|ไม่รวม|ไม่นับ|แล้ว|ในเมนู|ในจาน|ในค่า|ในฐาน/;
+// ★ เติมเฉพาะมื้อ "ประกอบเอง" (นักเรียนพิมพ์/AI เขียนว่าทำเอง หรือมีวัตถุดิบดิบ) — รายการเป็นวัตถุดิบล้วน น้ำมันจึงหายจริง
+//   ตรวจกับข้อมูลจริง 4,080 มื้อ: มื้อร้านที่รายการเป็น "ทั้งจาน" (สุกี้แห้ง กะเพราเนื้อ ไข่ขยี้ มันบด ข้าวมัน) ไขมันของจานรวมน้ำมันไว้แล้ว
+//   (โค้ชไม่ได้เพิ่มไขมันให้มื้อพวกนั้น) → ถ้าเติมจะนับซ้ำ จึงไม่แตะ
+const _OIL_HOME=/ทำเอง|ทำกินเอง|ทำที่บ้าน|ผัดเอง|ทอดเอง|ทำอาหารเอง/;
+function _aiOilFix(d,srcText){
+  try{
+    if(!d||!Array.isArray(d.items)||!Array.isArray(d.assumptions))return 0;
+    const items=d.items.filter(it=>it&&typeof it==='object');
+    if(!items.length)return 0;
+    if(items.some(it=>_OIL_ITEM.test(String(it.name||''))||_OIL_DISH.test(String(it.name||''))))return 0;
+    const _home=_OIL_HOME.test(String(srcText||''))||d.assumptions.some(a=>_OIL_HOME.test(String(a||'')))||items.some(it=>/ดิบ/.test(String(it.name||'')));
+    if(!_home)return 0;
+    let g=0;
+    for(const a of d.assumptions){
+      const t=String(a||'').replace(/น้ำมันหอย|เนยถั่ว|เนยแข็ง/g,'·').replace(/½/g,'1/2'); // น้ำมันหอย=ซอส · เนยถั่ว/เนยแข็ง ไม่ใช่น้ำมันปรุง
+      const m=t.match(/(?:น้ำมัน|เนย)[^\d]{0,25}?(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?\s*(กรัม|ก\.|g\b|ช้อนชา|ช้อนโต๊ะ)/i); // รับ 1/2 ช้อนชา
+      if(!m||_OIL_NEG.test(t))continue;
+      const n=m[2]?parseFloat(m[1])/(parseFloat(m[2])||1):parseFloat(m[1]),u=m[3].toLowerCase();
+      g+=u==='ช้อนชา'?n*5:u==='ช้อนโต๊ะ'?n*15:n; // หัวแม่โป้ง/ช้อนชา = 5 g · ช้อนโต๊ะ = 15 g (มาตรฐานคอร์สในพรอมต์)
+    }
+    g=Math.min(30,Math.round(g*10)/10);
+    if(!(g>0))return 0;
+    d.items.push({name:'น้ำมันปรุงอาหาร',amount:g+' กรัม',c:0,p:0,f:g,a:0,_auto:'oil'});
+    return g;
+  }catch(_){return 0;}
+}
+// v141 ①: Google ไม่เปิด Gemini API ในบางประเทศ (ตัดสินจาก IP ของเน็ตที่ใช้) เช่น ฮ่องกง มาเก๊า จีน
+const _AI_GEO=/location is not supported/i;
+let _aiGeoLogged=false;
+function _aiGeoLog(where,msg){
+  if(_aiGeoLogged)return;_aiGeoLogged=true;
+  try{if(typeof _reportError==='function')_reportError('ai-geo',String(msg||'').slice(0,150),'',where);}catch(_){}
+}
+// v141 ③: เครื่องที่เคยเจอ error ภูมิภาคตอนอยู่ต่างประเทศ ถูกตั้ง _dfnoschema='1' ผิดๆ ค้างไว้ → ล้างให้ครั้งเดียว
+//   (ถ้ารุ่นไม่รับ schema จริง แอปจะตั้งกลับเองหลังยิงพลาด 1 ครั้ง ตามกลไก v102 เดิม)
+try{if(!localStorage.getItem('_dfns141')){localStorage.removeItem('_dfnoschema');localStorage.setItem('_dfns141','1');}}catch(_){}
+// ไปโหมด Hand ตรงๆ — ไม่ถาม "ข้อมูลยังไม่ได้บันทึก" (ข้อความ AI ยังอยู่ในช่องเดิม แค่ไม่ได้ใช้)
+function _aiGoHand(){const t=document.querySelector('.mode-tab[data-mode=hand]');if(!t)return;try{_doSelMode(t);}catch(_){selMode(t);}}
+function _aiGeoHtml(){
+  return '🌏 <b>AI ใช้จากประเทศที่อยู่ตอนนี้ไม่ได้ค่ะ</b><br><span style="font-size:12px;color:#7C2D12">Google ยังไม่เปิดให้ใช้ในประเทศนี้ · บันทึกด้วย 👊 Hand portion หรือ 🏷️ ฉลาก ไปก่อนได้เลย<br>ถ้าใช้เน็ตโรมมิ่งซิมไทยอยู่ ลองปิด Wi-Fi แล้วกด ✨ อีกครั้ง</span>'+
+    '<br><button onclick="_aiGoHand()" style="margin-top:8px;padding:7px 16px;border-radius:9px;border:1.5px solid var(--primary);background:#fff;color:var(--primary-dark);font-weight:600;font-size:13px;font-family:\'Prompt\',sans-serif;cursor:pointer">👊 ไปที่ Hand portion</button>';
 }
 function _enrichAIData(data,srcText){
   if(!data)return data;
@@ -5153,7 +5210,7 @@ function renderAIResult(data){
       ตัวเลข C/P/F ด้านล่างบวกกันแล้วจะ<b>น้อยกว่าแคลรวม</b> — ไม่ใช่คำนวณผิดนะคะ ส่วนต่างคือแคลจากแอลกอฮอล์ค่ะ
     </div>`:'';
   const rows=_hint+_qtyHtml+_asmHtml+_alcHtml+_srcHtml+data.items.map((it,i)=>`<div class="ai-item-row" data-idx="${i}">
-    <div class="ai-item-name">${escHtml(it.name||'')}${it._src==='db'?`<span title="อ้างอิงฐานข้อมูล: ${escHtml(it._ref||'')}" style="font-size:9px;background:#DCFCE7;color:#166534;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">📚</span>`:`<span title="ไม่มีในฐานข้อมูล — AI ประมาณให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">🤖 ประมาณ</span>`}<br><input type="text" class="ai-amount-input" value="${escHtml(it.amount||'')}" placeholder="ปริมาณ" onchange="updateAIAmount(${i},this.value)"><br><span id="ai-kcal-${i}" style="font-size:10.5px;font-weight:700;color:var(--primary-dark)">⚡ ${it.kcal||0} kcal</span></div>
+    <div class="ai-item-name">${escHtml(it.name||'')}${it._auto==='oil'?'<span title="AI บอกว่าคิดน้ำมันแต่ไม่ได้ใส่เป็นรายการ แอปเลยเติมให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600;white-space:nowrap">🫙 เติมให้อัตโนมัติ</span>':''}${it._src==='db'?`<span title="อ้างอิงฐานข้อมูล: ${escHtml(it._ref||'')}" style="font-size:9px;background:#DCFCE7;color:#166534;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">📚</span>`:`<span title="ไม่มีในฐานข้อมูล — AI ประมาณให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">🤖 ประมาณ</span>`}<br><input type="text" class="ai-amount-input" value="${escHtml(it.amount||'')}" placeholder="ปริมาณ" onchange="updateAIAmount(${i},this.value)"><br><span id="ai-kcal-${i}" style="font-size:10.5px;font-weight:700;color:var(--primary-dark)">⚡ ${it.kcal||0} kcal</span></div>
     <div class="ai-item-mac" style="display:flex;align-items:center;gap:2px;flex-shrink:0">
       C<input type="number" class="ai-edit-input" value="${it.c}" step="0.1" min="0" oninput="updateAIItem(${i},'c',this.value)">
       P<input type="number" class="ai-edit-input" value="${it.p}" step="0.1" min="0" oninput="updateAIItem(${i},'p',this.value)">
@@ -7362,9 +7419,11 @@ function renderPlanPanel(){
       <div style="display:flex;align-items:center;gap:8px">
         <span style="font-size:12px;color:var(--gray)">วันที่วางแผน:</span>
         <input type="date" id="plan-date-input" value="${mealPlanDate}"
-          onchange="mealPlanDate=this.value;loadPlanFromFirestore()"
+          onchange="planGoDate(this.value)"
           style="border:1.5px solid var(--border);border-radius:8px;padding:4px 8px;font-size:12px;font-family:'Prompt',sans-serif;flex:1">
       </div>
+      <div id="plan-days">${_planDaysHtml()}</div>
+      <div id="plan-save-st" style="text-align:right;font-size:11px;min-height:15px;margin-top:4px;color:${_planSaveSt==='offline'?'#B45309':_planSaveSt==='saving'?'var(--gray)':'#059669'}">${_planStTxt()}</div>
     </div>
     <div class="plan-total-bar">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
@@ -7386,7 +7445,7 @@ function renderPlanPanel(){
           </div>
           <button onclick="removePlanItem(${i})" style="border:none;background:none;color:#9CA3AF;font-size:16px;cursor:pointer;padding:0 4px">✕</button>
         </div>
-      </div>`).join(''):`<div style="text-align:center;padding:24px 16px;color:var(--gray)">
+      </div>`).join(''):_planLoading?`<div style="text-align:center;padding:28px 16px;color:var(--gray);font-size:13px">⏳ กำลังโหลดแผนของวันนี้…</div>`:_planLoadFail?`<div style="text-align:center;padding:22px 16px;color:#92400E;font-size:13px;line-height:1.6">📡 โหลดแผนของวันนี้ไม่ได้ (เน็ตช้า)<br><button onclick="loadPlanFromFirestore()" style="margin-top:8px;padding:7px 18px;border-radius:9px;border:1.5px solid var(--primary);background:#fff;color:var(--primary-dark);font-weight:600;font-family:'Prompt',sans-serif">ลองใหม่</button></div>`:`<div style="text-align:center;padding:24px 16px;color:var(--gray)">
         <div style="font-size:28px;margin-bottom:8px">🍽️</div>
         <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">ยังไม่มีรายการค่ะ</div>
         <div style="font-size:12px">กดปุ่ม "+ เพิ่มมื้ออาหาร" ด้านล่าง<br>เพื่อวางแผนว่าจะกินอะไร</div>
@@ -7516,17 +7575,13 @@ function renderPlanPanel(){
         <button onclick="document.getElementById('add-plan-form').style.display='none'" style="padding:9px 14px;background:#F3F4F6;border:none;border-radius:8px;font-size:12px;font-family:'Prompt',sans-serif;cursor:pointer">ยกเลิก</button>
       </div>
     </div>
-    ${mealPlan.length?`<button onclick="savePlanToFirestore()"
-      style="width:100%;margin-top:10px;padding:10px;background:#059669;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;font-family:'Prompt',sans-serif;cursor:pointer">
-      💾 บันทึกแผนอาหาร
-    </button>
-    <button onclick="sendPlanToLine()"
-      style="width:100%;margin-top:6px;padding:10px;background:#06B6D4;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;font-family:'Prompt',sans-serif;cursor:pointer">
+    ${mealPlan.length?`<button onclick="sendPlanToLine()"
+      style="width:100%;margin-top:10px;padding:10px;background:#06B6D4;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;font-family:'Prompt',sans-serif;cursor:pointer">
       📤 ส่งแผนไป LINE
     </button>`:''}
-    <div id="plan-coach-comment" style="display:none;background:#EFF6FF;border-radius:10px;padding:12px;margin-top:10px;border:1px solid #BFDBFE">
+    <div id="plan-coach-comment" style="display:${_planCC?'block':'none'};background:#EFF6FF;border-radius:10px;padding:12px;margin-top:10px;border:1px solid #BFDBFE">
       <div style="font-size:11px;font-weight:700;color:#1D4ED8;margin-bottom:4px">💬 Feedback จากโค้ช</div>
-      <div id="plan-coach-comment-text" style="font-size:13px;color:#374151;line-height:1.6"></div>
+      <div id="plan-coach-comment-text" style="font-size:13px;color:#374151;line-height:1.6">${escHtml(_planCC)}</div>
     </div>`;
 }
 function showAddPlanItem(){
@@ -7685,11 +7740,13 @@ async function runPlanAI(){
     if(/api.?key/i.test(e.message||'')){GEMINI_KEY=null;try{localStorage.removeItem('_dfk');}catch(_){}} // key ถูก rotate → ล้างแล้วโหลดใหม่ครั้งหน้า
     _logAITiming({src:'plan',totalMs:Date.now()-_pt0,keyLoadMs:_pKeyMs,netMs:_pNetMs,
       vision:!!photoSrc,imgKB:_pImgKB,ok:false,err:e.message||''});
-    showToast('AI คำนวณไม่ได้: '+e.message);
+    if(_AI_GEO.test(e&&e.message||'')){_aiGeoLog('plan',e.message);showToast('🌏 AI ใช้จากประเทศที่อยู่ตอนนี้ไม่ได้ค่ะ — เพิ่มแบบ 👊 Hand หรือ ✍️ กรอก แทนได้เลย',6000);} // v141 ①
+    else showToast('AI คำนวณไม่ได้: '+e.message);
   }
   if(btn){btn.textContent='✨ AI คำนวณ';btn.disabled=false;}
 }
 function addPlanItem(){
+  if(_planBlocked())return; // v140
   const meal=document.getElementById('plan-meal')?.value||'';
   let c=0,p=0,f=0,autoName='';
   if(planAddMode==='hand'){
@@ -7712,7 +7769,7 @@ function addPlanItem(){
     c=planAIData.c;p=planAIData.p;f=planAIData.f;autoName=planAIData.name||'';
   }
   const name=document.getElementById('plan-name')?.value.trim()||autoName||'อาหาร';
-  mealPlan.push({name,meal,c,p,f,mode:planAddMode});_planDirty=true; // v86
+  mealPlan.push({name,meal,c,p,f,mode:planAddMode});_planDirty=true;_planAutoSave(); // v86 · v140
   // reset state
   planHandCarbQty=1.5;planHandProtQty=1.0;planCookMethod='none';planAIData=null;
   planHandCarbDensity='normal';planHandProtType='lean';planVisibleFat=0;
@@ -7720,8 +7777,9 @@ function addPlanItem(){
   FRUIT_ITEMS.forEach(f=>planFruitCounts[f.id]=0);
   renderPlanPanel();
 }
-function removePlanItem(i){mealPlan.splice(i,1);_planDirty=true;renderPlanPanel();} // v86
+function removePlanItem(i){mealPlan.splice(i,1);_planDirty=true;_planAutoSave();renderPlanPanel();} // v86 · v140
 function addSavedMenuToPlan(id){
+  if(_planBlocked())return; // v140
   const menu=(savedMenusCache||[]).find(m=>m.id===id);
   if(!menu)return;
   const c=Math.round(menu.total?.c||0);
@@ -7732,25 +7790,95 @@ function addSavedMenuToPlan(id){
   //   และเมนูที่เป็นเหล้าเพียวๆ (C0 P0 F0) โดน guard ตีตกว่า "ไม่มีข้อมูล macro" ทั้งที่มี 98 kcal
   const k=Math.round(menu.total?.kcal||0);
   if(!c&&!p&&!f&&!k){showToast('เมนูนี้ไม่มีข้อมูล macro ค่ะ');return;}
-  mealPlan.push({name:menu.name||'เมนู',c,p,f,mode:'saved',...(k>0?{kcal:k}:{})});_planDirty=true; // v86
+  mealPlan.push({name:menu.name||'เมนู',c,p,f,mode:'saved',...(k>0?{kcal:k}:{})});_planDirty=true;_planAutoSave(); // v86 · v140
   showToast('เพิ่ม '+escHtml(menu.name||'เมนู')+' แล้วค่ะ ✓');
   renderPlanPanel();
 }
-async function savePlanToFirestore(){
-  if(!mealPlan.length){showToast('ยังไม่มีรายการค่ะ');return;}
-  const btn=document.querySelector('#panel-plan button[onclick="savePlanToFirestore()"]');
-  if(btn){btn.textContent='⏳ กำลังบันทึก...';btn.disabled=true;}
+async function savePlanToFirestore(){return _planAutoSave();} // v140: บันทึกอัตโนมัติแล้ว ไม่มีปุ่ม
+// v140 ①: บันทึกแผน "ของวันนั้น" ทันทีที่แก้ — จับวันที่ + รายการไว้ตอนกด จึงเปลี่ยนวันระหว่างทางได้ไม่หาย
+function _planAutoSave(){
+  if(typeof user==='undefined'||!user||!user.userId||!mealPlanDate)return _planSaveChain;
+  const date=mealPlanDate,items=JSON.parse(JSON.stringify(mealPlan)),seq=++_planSaveSeq;
+  _planSetSt('saving');
+  _planSaveChain=_planSaveChain.then(()=>_planWrite(date,items,seq)).catch(()=>{});
+  return _planSaveChain;
+}
+async function _planWrite(date,items,seq){
+  const path=`mealPlans/${user.userId}/plans/${date}`;
+  const base={items,date,userId:user.userId};
+  let st='saved';
   try{
-    const _plPath=`mealPlans/${user.userId}/plans/${mealPlanDate}`;
-    const _plBase={items:mealPlan,date:mealPlanDate,userId:user.userId};
-    // v81: ใส่ merge กันไว้ก่อน — เดิม set() เขียนทับทั้งเอกสาร
-    // ถ้าวันหลังเพิ่มช่องให้โค้ชคอมเมนต์แผนได้จริง นักเรียนกดบันทึกครั้งเดียวคอมเมนต์จะหายทันที
-    const _r=await _fsWrite(db.doc(_plPath).set({..._plBase,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})); // W1
-    if(_r==='timeout')_queueBackup(_plPath,{..._plBase,updatedAt:{__ts:Date.now()}}); // W3
-    else _dropBackup(_plPath);
-    showToast(_r==='timeout'?'📡 เน็ตช้า — บันทึกแผนไว้ในเครื่องแล้ว จะซิงค์อัตโนมัติค่ะ':'บันทึกแผนอาหารแล้วค่ะ ✅',_r==='timeout'?4000:2500);
-  }catch(e){showToast('⚠️ บันทึกไม่ได้: '+e.message,4000);}
-  if(btn){btn.textContent='💾 บันทึกแผนอาหาร';btn.disabled=false;}
+    // v81: merge กันคอมเมนต์โค้ชในเอกสารเดียวกันหาย
+    const r=await _fsWrite(db.doc(path).set({...base,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})); // W1
+    if(r==='timeout'){_queueBackup(path,{...base,updatedAt:{__ts:Date.now()}});st='offline';} // W3
+    else _dropBackup(path);
+  }catch(e){
+    try{_queueBackup(path,{...base,updatedAt:{__ts:Date.now()}});}catch(_){}
+    st='offline';
+    try{if(typeof _reportError==='function')_reportError('plan-save',String(e&&e.message||e).slice(0,150),'',path);}catch(_){}
+  }
+  if(_planDays){if(items.length)_planDays.add(date);else _planDays.delete(date);}
+  if(seq===_planSaveSeq){if(st==='saved')_planDirty=false;if(date===mealPlanDate)_planSetSt(st);}
+  _planDaysPaint();
+}
+// v140: ระหว่างโหลด/โหลดไม่ได้ ห้ามเพิ่ม — ไม่งั้นบันทึกอัตโนมัติจะเขียน "รายการใหม่อย่างเดียว" ทับแผนเดิมของวันนั้น
+function _planBlocked(){
+  if(!_planLoading&&!_planLoadFail)return false;
+  showToast(_planLoading?'⏳ รอโหลดแผนของวันนี้แป๊บนึงนะคะ':'📡 ยังโหลดแผนวันนี้ไม่ได้ — แตะ "ลองใหม่" ก่อนนะคะ',3000);
+  return true;
+}
+// v140: คิวในเครื่องส่งขึ้น server สำเร็จแล้ว (flush) → สถานะ 📡 ค้างไม่ได้ เปลี่ยนเป็น ✓
+function _planSyncSt(){
+  try{
+    if(_planSaveSt!=='offline'||!user||!user.userId||!mealPlanDate)return;
+    const p=`mealPlans/${user.userId}/plans/${mealPlanDate}`;
+    if(!JSON.parse(localStorage.getItem('_dfq')||'[]').some(it=>it&&it.p===p)){_planDirty=false;_planSetSt('saved');}
+  }catch(_){}
+}
+function _planStTxt(){
+  return _planSaveSt==='saving'?'⏳ กำลังบันทึก…':_planSaveSt==='saved'?'✓ บันทึกแล้ว':_planSaveSt==='offline'?'📡 เน็ตช้า — เก็บไว้ในเครื่องแล้ว จะส่งให้เอง':'';
+}
+function _planSetSt(st){
+  _planSaveSt=st;
+  const el=document.getElementById('plan-save-st');
+  if(el){el.textContent=_planStTxt();el.style.color=st==='offline'?'#B45309':st==='saving'?'var(--gray)':'#059669';}
+}
+// v140 ③: แถบ 7 วัน — ย้อน 4 วัน · วันนี้ · ล่วงหน้า 2 วัน · จุดเขียว = มีแผน
+const _PLAN_WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
+function _planDayList(){const t=todayStr();const L=[];for(let k=-4;k<=2;k++)L.push(shiftYmd(t,k));return L;}
+function _planDaysHtml(){
+  const t=todayStr(),tm=shiftYmd(t,1);
+  return '<div style="display:flex;gap:4px;margin-top:8px">'+_planDayList().map(d=>{
+    const a=d.split('-').map(Number),wd=new Date(Date.UTC(a[0],a[1]-1,a[2],12)).getUTCDay();
+    const on=d===mealPlanDate,has=!!(_planDays&&_planDays.has(d));
+    const top=d===t?'วันนี้':d===tm?'พรุ่งนี้':_PLAN_WD[wd];
+    return `<button type="button" data-d="${d}" onclick="planGoDate('${d}')" style="flex:1;min-width:0;padding:5px 0 4px;border-radius:10px;border:1.5px solid ${on?'var(--primary)':d===t?'#F5D58A':'#E5E7EB'};background:${on?'var(--primary)':'#fff'};color:${on?'#fff':'var(--text)'};font-family:'Prompt',sans-serif;cursor:pointer;line-height:1.25">`+
+      `<div style="font-size:9.5px;line-height:1.7;${on?'':'color:var(--gray)'};white-space:nowrap">${top}</div>`+
+      `<div style="font-size:14px;font-weight:700">${a[2]}</div>`+
+      `<div class="pd-dot" style="width:5px;height:5px;border-radius:50%;margin:2px auto 0;background:${has?(on?'#fff':'#22C55E'):'transparent'}"></div></button>`;
+  }).join('')+'</div>';
+}
+function _planDaysPaint(){const el=document.getElementById('plan-days');if(el)el.innerHTML=_planDaysHtml();}
+async function _planLoadDays(){
+  try{
+    if(typeof user==='undefined'||!user||!user.userId)return;
+    const L=_planDayList(),key=user.userId+'|'+L[0];
+    if(_planDays&&_planDaysKey===key)return;
+    const q=db.collection('mealPlans').doc(user.userId).collection('plans').where('date','>=',L[0]).where('date','<=',L[L.length-1]);
+    let snap=await Promise.race([q.get().catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
+    if(!snap)snap=await q.get({source:'cache'}).catch(()=>null);
+    if(!snap)return; // ไม่มีจุดก็ใช้งานได้ปกติ
+    const S=new Set();snap.docs.forEach(d=>{const x=d.data()||{};if(Array.isArray(x.items)&&x.items.length)S.add(x.date||d.id);});
+    // ของที่ค้างในคิวในเครื่อง (ยังไม่ถึง server) ก็นับ
+    try{JSON.parse(localStorage.getItem('_dfq')||'[]').forEach(it=>{const m=String(it&&it.p||'').match(/^mealPlans\/([^/]+)\/plans\/(\d{4}-\d{2}-\d{2})$/);if(m&&m[1]===user.userId){if(it.d&&Array.isArray(it.d.items)&&it.d.items.length)S.add(m[2]);else S.delete(m[2]);}});}catch(_){}
+    _planDays=S;_planDaysKey=key;_planDaysPaint();
+  }catch(_){}
+}
+// v140 ②: เปลี่ยนวัน — ไม่ล้างอะไรที่ยังไม่บันทึก (บันทึกผูกกับวันเดิมไปแล้ว) แค่โหลดวันใหม่
+function planGoDate(v){
+  if(!isValidYmd(v)){const i=document.getElementById('plan-date-input');if(i)i.value=mealPlanDate;return;}
+  if(v===mealPlanDate)return;
+  mealPlanDate=v;loadPlanFromFirestore();
 }
 async function sendPlanToLine(){
   if(typeof liff==='undefined'||!liff.isInClient()){showToast('กรุณาเปิดในแอป LINE ค่ะ');return;}
@@ -7775,7 +7903,11 @@ async function loadPlanFromFirestore(){
   // v74 BUGFIX: ล็อกวันที่ที่กำลังโหลด — ผู้ใช้เปลี่ยนวันเร็วๆ คำตอบของวันเก่าจะมาถึงทีหลัง
   // เดิมไม่เช็ค → รายการของวันเก่าทับวันใหม่ ทั้งที่ช่องวันที่โชว์วันใหม่ → กดบันทึก = เขียนผิดวัน
   const _forDate=mealPlanDate;
-  mealPlan=[];_planDirty=false;renderPlanPanel(); // clear ทันทีก่อน query — ไม่ให้เห็นข้อมูลวันเก่า (v86: ล้างธง dirty ด้วย)
+  mealPlan=[];_planDirty=false;_planLoading=true;_planLoadFail=false;_planSaveSt='';_planCC='';renderPlanPanel(); // clear ทันทีก่อน query — ไม่ให้เห็นข้อมูลวันเก่า (v86: ล้างธง dirty ด้วย) · v140: ขึ้น "กำลังโหลด" ไม่ใช่ "ยังไม่มีรายการ"
+  _planLoadDays(); // v140 ③ (ครั้งแรกของ session เท่านั้นที่อ่านจริง)
+  // v140 ②: บันทึกที่ยังค้างอยู่ (เช่นเพิ่งเพิ่มแล้วกดเปลี่ยนวันทันที) ต้องเสร็จก่อนอ่าน ไม่งั้นได้ของเก่ากลับมา
+  await Promise.race([_planSaveChain,new Promise(r=>setTimeout(r,9000))]);
+  if(_forDate!==mealPlanDate)return;
   const _ccHide=()=>{const cc=document.getElementById('plan-coach-comment');if(cc)cc.style.display='none';};
   _ccHide(); // v74: ซ่อนคอมเมนต์โค้ชของวันก่อนไว้ก่อน แล้วค่อยโชว์ถ้าวันใหม่มีจริง
   try{
@@ -7785,17 +7917,24 @@ async function loadPlanFromFirestore(){
     if(_forDate!==mealPlanDate)return; // v74: ผู้ใช้เปลี่ยนวันไปแล้ว — ทิ้งผลนี้
     if(!doc){doc=await _ref.get({source:'cache'}).catch(()=>null);}
     if(_forDate!==mealPlanDate)return; // v74: เช็คซ้ำหลัง fallback cache
+    // v140 ②: วันนี้มีของค้างในคิวในเครื่อง (บันทึกตอนเน็ตแย่) → ของในคิวใหม่กว่า server เสมอ
+    let _qItems=null;
+    try{const _qp=`mealPlans/${user.userId}/plans/${_forDate}`;const _qe=JSON.parse(localStorage.getItem('_dfq')||'[]').find(it=>it&&it.p===_qp);if(_qe&&_qe.d&&Array.isArray(_qe.d.items))_qItems=_qe.d.items;}catch(_){}
+    _planLoading=false;
+    if(_qItems){mealPlan=_qItems;_planSaveSt='offline';}
+    else if(!doc)_planLoadFail=true; // v140: ไม่รู้ว่าวันนี้มีแผนไหม (server+cache ไม่ตอบ) ≠ "ไม่มีแผน" 
     if(doc&&doc.exists){
       const d=doc.data();
-      mealPlan=d.items||[];
+      if(!_qItems)mealPlan=d.items||[];
       // show coach comment if any
       const cc=document.getElementById('plan-coach-comment');
       const ct=document.getElementById('plan-coach-comment-text');
       // v74: มีคอมเมนต์ → โชว์ | ไม่มี → ซ่อน (เดิมตั้ง block ได้อย่างเดียว คอมเมนต์วันเก่าเลยค้างข้ามวัน)
+      _planCC=typeof d.coachComment==='string'?d.coachComment:''; // v140: วาดใน renderPlanPanel
       if(cc&&ct){if(d.coachComment){ct.textContent=d.coachComment;cc.style.display='block';}else{cc.style.display='none';}}
-    }else{mealPlan=[];}
+    }else if(!_qItems){mealPlan=[];}
     renderPlanPanel();
-  }catch(e){console.log('load plan err',e);if(_forDate!==mealPlanDate)return;mealPlan=[];renderPlanPanel();} // render even on error
+  }catch(e){console.log('load plan err',e);if(_forDate!==mealPlanDate)return;_planLoading=false;_planLoadFail=true;mealPlan=[];renderPlanPanel();} // render even on error · v140: พลาด = ให้ลองใหม่ ไม่ใช่ ว่าง
 }
 
 // ===== PROGRAM HELPERS =====
