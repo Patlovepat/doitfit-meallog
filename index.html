@@ -346,6 +346,7 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
 .card-name{font-size:14px;font-weight:600}
 .card-meta{font-size:12px;color:var(--gray)}
 .card-time{font-size:11px;color:var(--gray);margin-left:auto;white-space:nowrap}
+.ph-top{margin:0 0 10px!important;padding:10px 12px!important;border:1.5px dashed #F5A623!important;border-radius:12px!important;background:#FFFCF5!important;box-shadow:none!important} /* v143 ② */
 .mode-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:600;margin-left:6px}
 .mode-tag.hand{background:#DBEAFE;color:#1D4ED8}
 .mode-tag.label{background:#D1FAE5;color:#065F46}
@@ -984,7 +985,7 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
           <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:9px;padding:7px 10px;margin-bottom:8px;font-size:11px;line-height:1.75;color:#166534">
             <b>ไม่ได้ชั่ง → เทียบของสุกที่อยู่ในจาน</b><br>
             🍚 ข้าวเปล่า เส้นเปล่า → <b>ทัพพี</b> <span style="color:#15803D">· ชั่งข้าวสวย 1 ทัพพีให้ได้ 80g ครั้งเดียว แล้วจำปริมาตรไว้</span><br>
-            🍗 เนื้อสัตว์ → <b>ฝ่ามือ</b> <span style="color:#15803D">· สันมือไม่รวมนิ้ว ≈ อกไก่สุก 90g</span><br>
+            🍗 เนื้อสัตว์ → <b>บอกชนิด+ส่วน</b> แล้วตามด้วย<b>ฝ่ามือ</b> <span style="color:#15803D">· สันมือไม่รวมนิ้ว ≈ อกไก่สุก 90g</span><br>
             🫒 น้ำมัน → <b>หัวแม่โป้ง</b> <span style="color:#15803D">· = 1 ช้อนชา</span><br>
             🔢 นับได้ → <b>ชิ้น · ลูก · แผ่น · ฟอง</b>
           </div>
@@ -1004,11 +1005,12 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
           <div style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:9px;padding:7px 10px;margin-bottom:8px;font-size:11px;line-height:1.7;color:#075985">
             🍳 <b>ทำกินเอง → เติมคำว่า "ทำเอง"</b> <span style="color:#0C4A6E">· น้ำมันน้อยกว่าร้านครึ่งนึง ต่างกัน ~45 kcal</span><br><span style="color:#0C4A6E">เช่น <b>ผัดผักบุ้ง 1 จาน ทำเอง</b> · พิมพ์ตรงไหนของประโยคก็ได้</span>
           </div>
+          <div style="font-size:11px;line-height:1.7;color:#065F46;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:9px;padding:7px 10px;margin-bottom:8px">📷 <b>แนบรูปก่อนกด ✨</b> · กินไม่หมด/ไก่ลอกหนัง พิมพ์บอก</div>
           </div><!-- /ai-tips -->
           <textarea class="ai-food-textarea" id="ai-food-input" rows="5" maxlength="800" oninput="_aiStaleSync()" placeholder="ข้าวกล้อง 2 ทัพพี&#10;ไข่ดาว 1 ฟอง&#10;ผัดผักบุ้งครึ่งจาน&#10;นมจืด 1 กล่อง"></textarea>
           <button class="ai-calc-btn" id="ai-calc-btn" onclick="callGeminiAI()">✨ ให้ AI คำนวณ</button>
           <!-- v94: กันเคสแก้ข้อความแล้วส่งเลย = ชื่ออาหารใหม่ ตัวเลขเก่า -->
-          <div id="ai-stale-bar" style="display:none;margin-top:8px;padding:9px 12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:10px;font-size:11.5px;color:#92400E;line-height:1.6">✏️ ข้อความเปลี่ยนหลังคำนวณ — ตัวเลขด้านล่างยังเป็นของเดิม กด ✨ อีกครั้งก่อนส่งนะคะ</div>
+          <div id="ai-stale-bar" style="display:none;margin-top:8px;padding:9px 12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:10px;font-size:11.5px;color:#92400E;line-height:1.6">✏️ ข้อความหรือรูปเปลี่ยนหลังคำนวณ — ตัวเลขด้านล่างยังเป็นของเดิม กด ✨ อีกครั้งก่อนส่งนะคะ</div>
           <div id="ai-result-area" style="display:none"></div>
         </div>
       </div>
@@ -1024,7 +1026,7 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
       <input type="file" id="photo-input" accept="image/*"
         style="position:absolute;width:1px;height:1px;opacity:0;left:0;top:0"
         onchange="onPhoto(this)" oninput="onPhoto(this)">
-      <div style="font-size:11px;color:var(--gray);margin-top:6px">👊 วางมือไว้ข้างจาน · รูปจะถูกบีบอัดก่อนส่ง</div>
+      <div id="photo-hint" style="font-size:11px;color:var(--gray);margin-top:6px">👊 วางมือไว้ข้างจาน · รูปจะถูกบีบอัดก่อนส่ง</div>
     </div>
   </div><!-- /log-panels -->
 
@@ -1203,7 +1205,7 @@ function _slowMsg(okText){
 //   (loadSavedMenus ดึงมา .limit(40) อยู่แล้ว 20 จึงยังอยู่ใต้เพดานการอ่าน)
 //   ประกาศไว้บนสุด เพราะถูกใช้ทั้งใน loadStudentData / loadSavedMenus / saveCurrentMenu
 const MENU_CAP=20;
-const APP_VERSION='v141-2026-12-01'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
+const APP_VERSION='v143-2026-12-03'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
 const _errLogged=new Set();let _errCount=0;
 // ═════ v120: บันทึกเหตุการณ์คิวมื้ออาหาร ═════
 // ★ แยกโควตาจาก _reportError โดยตั้งใจ — idb-known/photo-fail ยิงถี่จนกินเพดาน 10 หมด
@@ -1444,6 +1446,7 @@ function openProfileForm(uid,pf){
   document.getElementById('pf-height').value=p.heightCm||'';
   document.getElementById('pf-cond').value=(p.conditions||'');
   document.getElementById('pf-allergy').value=(p.allergies||'');
+  const _pfa=document.getElementById('pf-aiphoto');if(_pfa)_pfa.checked=!p.aiPhotoOff; // v143 ②
   // chip เลือกโรคที่พบบ่อย
   document.getElementById('pf-chips').innerHTML=COND_CHIPS.map(c=>
     `<span class="pf-chip${conds.includes(c)?' on':''}" onclick="togglePfChip(this,'${c}')">${c}</span>`).join('');
@@ -1473,6 +1476,7 @@ async function saveProfile(){
     gender:g||null, birthDate:b||null, heightCm:h||null,
     conditions:(document.getElementById('pf-cond').value||'').trim(),
     allergies:(document.getElementById('pf-allergy').value||'').trim(),
+    aiPhotoOff:!(document.getElementById('pf-aiphoto')||{checked:true}).checked, // v143 ②
     tz:LOCAL_TZ||null, // v73: เก็บ timezone ไว้เป็น fallback เผื่อมื้อเก่ายังไม่มี tz
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   };
@@ -1482,7 +1486,7 @@ async function saveProfile(){
   try{
     const _r=await _fsWrite(db.collection('students').doc(uid).set({profile:pf},{merge:true}));
     const local={...pf,updatedAt:Date.now()};
-    if(!_pfTargetUid){studentProfile=local;const bn=document.getElementById('profile-banner');if(bn)bn.style.display='none';}
+    if(!_pfTargetUid){studentProfile=local;try{_photoPlace();}catch(_){} /* v143: คำใบ้ช่องรูปตามสวิตช์ */const bn=document.getElementById('profile-banner');if(bn)bn.style.display='none';}
     else{ // โค้ชแก้ให้ → อัปเดตหน้าที่เปิดอยู่
       if(_sdCache&&_sdCache[uid]&&_sdCache[uid].targets)_sdCache[uid].targets.profile=local;
       const el=document.getElementById('pf-view-'+uid);if(el)el.outerHTML=buildProfileSection(uid,local,_pfWeight[uid]); // v70.1 ต้องส่งน้ำหนักด้วย ไม่งั้น BMI หายหลังบันทึก
@@ -1576,7 +1580,8 @@ function _logAITiming(d){
       respChars:d.respChars||0,
       dbRefs:d.dbRefs||0,              // จำนวนรายการอ้างอิงที่แนบไป
       items:d.items||0,
-      oilAdd:d.oilAdd||0, // v141: กรัมน้ำมันที่แอปเติมให้เอง (AI บอกว่าคิดแต่ไม่ได้ใส่รายการ)
+      oilAdd:d.oilAdd||0,
+      photoN:d.photoN||0,fromPhotoN:d.fromPhotoN||0,shared:!!d.shared,missed:d.missed||0,brTag:d.brTag||0,force:!!d.force,missHint:d.missHint||0, // v143: รายการจากรูป · กินร่วม · AI อาจลืม · ป้ายวงเล็บ · กดคำนวณใหม่ // v141: กรัมน้ำมันที่แอปเติมให้เอง (AI บอกว่าคิดแต่ไม่ได้ใส่รายการ)
       schema:d.schema===undefined?null:!!d.schema, // v141: v102 ส่งค่านี้มาแต่ไม่เคยถูกเก็บ → ดูไม่ได้ว่าเครื่องไหนปิด responseSchema อยู่
       thinkLow:!!d.thinkLow, // v60: รอบนี้สั่งให้โมเดลคิดน้อยลงหรือเปล่า (ใช้เทียบว่าช่วยจริงไหม)
       vision:!!d.vision,               // true = ส่งรูปเข้า AI ด้วย (ใช้เทียบว่าโหมดรูปช้ากว่าโหมดพิมพ์แค่ไหน)
@@ -2007,7 +2012,10 @@ function _aiSrcTouch(t){if(aiParsedData)aiParsedData.__srcText=(t===undefined?_a
 function _aiSrcOk(){
   if(!aiParsedData)return true;
   if(typeof aiParsedData.__srcText!=='string')return true; // เมนูโปรดเก่าที่ไม่มีข้อความ — ไม่บล็อก
-  return aiParsedData.__srcText===_aiText();
+  if(aiParsedData.__srcText!==_aiText())return false;
+  // v143: ผลที่ AI ดูรูป แล้วเปลี่ยน/ลบรูปทีหลัง = ตัวเลขเก่า (รายการ "📷 จากรูป" อาจไม่มีจริงแล้ว) · ผลที่ไม่ได้ใช้รูป เพิ่มรูปทีหลังได้ไม่ต้องคิดใหม่
+  if(aiParsedData._photoH&&aiParsedData._photoH!==((_aiPhotoParts(aiParsedData.__srcText)||{}).h||''))return false;
+  return true;
 }
 function _aiStaleSync(){
   const b=document.getElementById('ai-stale-bar');
@@ -2365,6 +2373,108 @@ function toggleAiTips(){
   // จำเฉพาะตอน "พับ" — กางคือค่าเริ่มต้นอยู่แล้ว ไม่ต้องเก็บ
   try{ if(willOpen)localStorage.removeItem(_TIPS_KEY); else localStorage.setItem(_TIPS_KEY,_TIPS_VER); }catch(_){}
 }
+// v142 ①: ปุ่มลัด 5 ปุ่มเหนือช่องพิมพ์ AI — ดิบ · สุก · ทำเอง · ลอกหนัง · ที่เหลือตามปกติ
+//   เป้า: พิมพ์น้อยลง + เตือนคำที่ลืมบ่อย (ข้อมูลจริง: 1,094 บรรทัดบอกกรัมแต่ไม่บอกดิบ/สุก · 373 บรรทัดอกไก่ไม่บอกเรื่องหนัง)
+//   แตะ = เติมคำท้าย "รายการ" ที่เคอร์เซอร์อยู่ (คั่นลูกน้ำ/ขึ้นบรรทัด · ในวงเล็บ = รายการย่อย) · มีแล้วแตะอีกที = เอาออก · ดิบ↔สุก สลับกัน
+//   ต้นแบบ mock4/m7.py: agent รีวิว 3 รอบ + ทดสอบหน้าจริง 97 เคส (รวมแตะจอสัมผัส) · ⚠️ คีย์บอร์ดค้างบน LINE จริง ต้องลองบนเครื่อง
+function _qcInit(){
+
+ const ta=document.getElementById('ai-food-input');
+ if(!ta||document.getElementById('qchips'))return;
+ const W=['ดิบ','สุก','ทำเอง','ลอกหนัง','ที่เหลือตามปกติ'];
+ const RESTS='ที่เหลือตามปกติ|ที่เหลือปกติ|นอกนั้นตามปกติ|นอกนั้นปกติ';
+ const RESTRE=new RegExp(RESTS);
+ const NEGRE=/ไม่(?:ได้)?\s*(?:ดิบ|สุก|ลอกหนัง|ทำเอง|มีหนัง|ติดหนัง|กินหนัง)/g;
+ const NEG={'ดิบ':/ไม่(?:ได้)?\s*(?:ดิบ|สุก)/,'สุก':/ไม่(?:ได้)?\s*(?:ดิบ|สุก)/,'ลอกหนัง':/ไม่(?:ได้)?\s*ลอกหนัง/,'ทำเอง':/ไม่(?:ได้)?\s*ทำเอง/};
+ const PRES={'ดิบ':/ดิบ/,'สุก':/สุก(?!ี้|ียา|ร)/,'ทำเอง':/ทำเอง|ทำกินเอง|ทำที่บ้าน/,'ลอกหนัง':/ลอกหนัง|ไม่มีหนัง|ไม่เอาหนัง|ไม่กินหนัง|ไม่ติดหนัง/,'ที่เหลือตามปกติ':RESTRE};
+ const pres=(s,w)=>w==='ลอกหนัง'?PRES[w].test(s):PRES[w].test(s.replace(NEGRE,' '));
+ const skin=s=>/หนังไก่/.test(s)||/มีหนัง|ติดหนัง|กินหนัง/.test(s.replace(NEGRE,' '));
+ const B='(^|[\\s(,])',E='(?=$|[\\s),])';
+ const tok=(w,g)=>new RegExp(B+w+'(?:\\s*ๆ)?'+E,g?'g':'');
+ const clean=l=>l.replace(/[ \t]{2,}/g,' ').replace(/\s+,/g,',').replace(/,(\s*,)+/g,',').replace(/\(\s*,\s*/g,'(').replace(/,\s*\)/g,')').replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\s*\(\)/g,'').replace(/[\s,]+$/,'').trim();
+ const NUM='(?:[\\d๐-๙]+(?:[.,/][\\d๐-๙]+)?|ครึ่ง)';
+ const UNIT='(?:กรัม|g\\b|gm|ก\\.(?![ก-๙])|กก\\.?|kg|ขีด|มล\\.?|ml|ซีซี|cc|ลิตร|ทัพพี|ฝ่ามือ|ฟอง|ชิ้น|ลูก|ผล|จาน|ชาม|ถ้วย|แผ่น|ช้อนโต๊ะ|ช้อนชา|ช้อน|กล่อง|แก้ว|ตัว|ไม้|ขวด|ห่อ|ก้อน)';
+ const QTY=new RegExp(NUM+'\\s*'+UNIT,'gi');
+ const multi=s=>{if(/หรือ|=/.test(s))return false;const t=s.replace(/\([^)]*\)/g,m=>' '.repeat(m.length));let n=0,end=-1,m;QTY.lastIndex=0;
+   while((m=QTY.exec(t))){const gap=end<0?null:t.slice(end,m.index);if(gap===null||!/^\s*(?:ประมาณ|ราว|~|≈)?\s*$/.test(gap))n++;end=m.index+m[0].length;}return n>=2;}; // "2 ฟอง 100 กรัม" = อย่างเดียว
+ const row=document.createElement('div');row.id='qchips';row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px';
+ row.innerHTML='<span style="font-size:12.5px;color:#374151;font-weight:600">อย่าลืมบอก 👉</span>'+W.map(w=>`<button type="button" data-w="${w}" style="min-height:36px;border:1.5px solid #E5E7EB;background:#fff;color:#374151;border-radius:99px;padding:6px 12px 6px 8px;font-size:13.5px;font-family:Prompt,sans-serif;touch-action:manipulation"><span class="ck" style="display:inline-block;width:1em;text-align:center"></span>${w}</button>`).join('');
+ ta.parentNode.insertBefore(row,ta);
+ let lastPos=ta.value.length,lastVal=ta.value;
+ const sync=()=>{if(ta.value!==lastVal){lastPos=ta.value.length;lastVal=ta.value;}};       // แอปเปลี่ยนข้อความเอง (เมนูโปรด/ล้างหลังส่ง) → ใช้ท้ายข้อความ
+ const track=()=>{if(document.activeElement===ta){lastPos=ta.selectionStart;lastVal=ta.value;}else sync();};
+ const lineAt=pos=>{const v=ta.value;pos=Math.max(0,Math.min(pos,v.length));
+   const s=pos>0?v.lastIndexOf('\n',pos-1)+1:0;let e=v.indexOf('\n',pos);if(e<0)e=v.length;
+   if(v.slice(s,e).trim())return {s,e,pos};
+   const L=v.split('\n');let a=0;const idx=v.slice(0,s).split('\n').length-1;const st=[];for(const x of L){st.push(a);a+=x.length+1;}
+   for(let i=idx-1;i>=0;i--)if(L[i].trim())return {s:st[i],e:st[i]+L[i].length,pos:st[i]+L[i].length};
+   for(let i=idx+1;i<L.length;i++)if(L[i].trim())return {s:st[i],e:st[i]+L[i].length,pos:st[i]+L[i].length};
+   return null;};
+ // ★ หน่วยที่ปุ่มทำงาน = "รายการ" ที่เคอร์เซอร์อยู่: คั่นด้วยลูกน้ำ (นอกวงเล็บ) หรือขึ้นบรรทัดใหม่ — แอปสอนให้คั่นด้วยลูกน้ำ
+ //   ถ้าเคอร์เซอร์อยู่ "ในวงเล็บ" = รายการย่อยในวงเล็บนั้น · ท่อนที่เป็นแค่ "ที่เหลือตามปกติ" ไม่ใช่รายการ → ถอยไปท่อนก่อนหน้า
+ const segAt=pos=>{const L=lineAt(pos);if(!L)return null;const v=ta.value;const p=L.pos;
+   let lo=L.s,hi=L.e,inside=false;const st=[];
+   for(let i=L.s;i<L.e;i++){const ch=v[i];if(ch==='('){st.push(i);}else if(ch===')'){if(i>=p&&st.length){const o=st.pop();if(o<p){lo=o+1;hi=i;inside=true;break;}}else st.pop();}}
+   if(!inside&&st.length){const o=st[st.length-1];if(o<p){lo=o+1;hi=L.e;inside=true;}}            // วงเล็บยังไม่ปิด แต่เคอร์เซอร์อยู่ข้างใน
+   const parts=[];let d=0,a=lo;for(let i=lo;i<hi;i++){const ch=v[i];if(ch==='(')d++;else if(ch===')')d=Math.max(0,d-1);else if(ch===','&&d===0){parts.push([a,i]);a=i+1;}}parts.push([a,hi]);
+   let k=parts.findIndex(([x,y])=>p>=x&&p<=y);if(k<0)k=parts.length-1;
+   const real=([x,y])=>{const t=v.slice(x,y).trim();return t&&!new RegExp('^('+RESTS+')$').test(t);};
+   while(k>0&&!real(parts[k]))k--;if(!real(parts[k])){const j=parts.findIndex(real);if(j<0)return null;k=j;}
+   let [x,y]=parts[k];while(x<y&&/\s/.test(v[x]))x++;while(y>x&&/\s/.test(v[y-1]))y--;
+   return {s:x,e:y,inside,many:parts.filter(real).length>1};};
+ const paint=()=>{track();const off=ta.disabled||ta.readOnly;row.style.opacity=off?'.45':'1';row.style.pointerEvents=off?'none':'';
+   const S=off?null:segAt(lastPos);const seg=S?ta.value.slice(S.s,S.e):'';
+   row.querySelectorAll('button').forEach(b=>{const w=b.dataset.w,on=!!seg&&pres(seg,w)&&!(NEG[w]&&NEG[w].test(seg));
+     b.style.background=on?'#FFF7E6':'#fff';b.style.borderColor=on?'#F5A623':'#E5E7EB';b.style.color=on?'#92400E':'#374151';b.querySelector('.ck').textContent=on?'✓':'';});};
+ const apply=(S,ns,w,many)=>{const v=ta.value;let a=S.s,bb=S.e;
+   if(!ns){const pre=v.slice(0,a).match(/,\s*$/),post=v.slice(bb).match(/^\s*,\s*/);if(pre)a-=pre[0].length;else if(post)bb+=post[0].length;} // รายการหายทั้งท่อน → เอาลูกน้ำออกด้วย
+   const nv=v.slice(0,a)+ns+v.slice(bb);const max=ta.maxLength>0?ta.maxLength:800;
+   if(nv.length>max){showToast('ข้อความยาวเกิน '+max+' ตัวอักษรแล้วค่ะ',3000);return 'toolong';}
+   try{ta.focus({preventScroll:true});}catch(_){ta.focus();}
+   ta.setSelectionRange(a,bb);let ok=false;
+   try{ok=ns?document.execCommand('insertText',false,ns):document.execCommand('delete');}catch(_){}   /* insertText ด้วยข้อความว่าง ทำให้ Chromium พิมพ์ต่อไม่ติด (เจอตอนทดสอบ) → ใช้ delete */
+   if(!ok||ta.value!==nv){ta.value=nv;ta.dispatchEvent(new Event('input',{bubbles:true}));}
+   const np=a+ns.length;ta.setSelectionRange(np,np);lastPos=np;lastVal=ta.value;paint();
+   if(many&&w)showToast('✓ '+w+' → '+(ns.length>28?ns.slice(0,28)+'…':ns),1800);          // บรรทัดมีหลายรายการ → บอกว่าไปลงที่ไหน
+   return 'ok';};
+ const matchOpen=s=>{if(!/\)\s*$/.test(s))return -1;let d=0;for(let i=s.replace(/\s*$/,'').length-1;i>=0;i--){if(s[i]===')')d++;else if(s[i]==='('){d--;if(d===0)return i;}}return -1;};
+ window._qcTap=(w,pos)=>{
+   if(ta.disabled||ta.readOnly)return 'disabled';
+   if(pos!==undefined){lastPos=pos;lastVal=ta.value;}else track();
+   const S=segAt(lastPos);if(!S){showToast('พิมพ์อาหารก่อน แล้วค่อยกดนะคะ',2500);return 'empty';}
+   const seg=ta.value.slice(S.s,S.e);
+   if(NEG[w]&&NEG[w].test(seg)){showToast('รายการนี้มีคำว่า "'+seg.match(NEG[w])[0]+'" อยู่แล้ว แก้ในข้อความได้เลยค่ะ',3500);return 'neg';}
+   if(w==='ที่เหลือตามปกติ'){
+     const rm=new RegExp('(,\\s*)?('+RESTS+')(\\s*,)?');
+     if(rm.test(seg))return apply(S,clean(seg.replace(rm,(m0,a,b,c)=>a&&c?', ':'')),null,false);
+     const o=matchOpen(seg);
+     if(o<0){if(S.inside){const v=ta.value,le=v.indexOf('\n',S.e)<0?v.length:v.indexOf('\n',S.e);const closed=v.slice(S.e,le).includes(')');return apply({s:S.e,e:S.e},', ที่เหลือตามปกติ'+(closed?'':')'),null,false);}   // เคอร์เซอร์อยู่ในวงเล็บ
+       showToast('ใช้คู่กับวงเล็บ เช่น ข้าวมันไก่ 1 จาน (ไก่ 1 ฝ่ามือ, ที่เหลือตามปกติ)',4500);return 'nobracket';}
+     const c=seg.replace(/\s*$/,'').length-1;
+     return apply(S,seg.slice(0,c).replace(/[\s,]*$/,'')+', ที่เหลือตามปกติ'+seg.slice(c),null,false);
+   }
+   if(tok(w).test(seg))return apply(S,clean(seg.replace(tok(w,true),'$1')),w,false);            // กดซ้ำ = เอาออก
+   if(pres(seg,w)){showToast('มีคำว่า "'+w+'" ในรายการนี้แล้วค่ะ',2500);return 'already';}
+   if(w==='ลอกหนัง'&&skin(seg)){showToast('รายการนี้บอกว่ากินหนังด้วย — ถ้าลอกหนังแล้ว แก้ในข้อความได้เลยค่ะ',3500);return 'conflict';}
+   if(w==='ดิบ'||w==='สุก'){
+     const o=w==='ดิบ'?'สุก':'ดิบ';
+     if(multi(seg)){showToast('รายการนี้มีหลายอย่าง — คั่นด้วยลูกน้ำ (,) ก่อน แล้วค่อยกด '+w,4000);return 'multi';}
+     if(tok(o).test(seg))return apply(S,clean(seg.replace(tok(o,true),'$1'+w)),w,S.many);
+     if(pres(seg,o)){showToast('รายการนี้บอกว่า "'+o+'" อยู่แล้ว ถ้าไม่ใช่ แก้ในข้อความได้เลยค่ะ',3500);return 'conflict';}
+   }
+   const o=S.inside?-1:matchOpen(seg);
+   if(o<0)return apply(S,seg.replace(/\s*$/,'')+' '+w,w,S.many);
+   const c=seg.replace(/\s*$/,'').length-1,inner=seg.slice(o+1,c),m=inner.match(new RegExp('(,\\s*)?('+RESTS+')'));
+   const core=m?inner.slice(0,m.index):inner;
+   {let d=0;for(const ch of core){if(ch==='(')d++;else if(ch===')')d--;else if(ch===','&&d===0){showToast('ในวงเล็บมีหลายอย่าง — แตะต่อท้ายอย่างที่ต้องการก่อน แล้วค่อยกด '+w,4000);return 'ambig';}}}
+   const ni=m?(core.replace(/[\s,]*$/,'')+(core.trim()?' ':'')+w+', '+inner.slice(m.index+(m[1]||'').length)):(inner.trim()?inner.replace(/\s*$/,'')+' '+w:w);
+   return apply(S,seg.slice(0,o+1)+ni+seg.slice(c),w,S.many);};
+ row.querySelectorAll('button').forEach(b=>{b.addEventListener('mousedown',ev=>ev.preventDefault());b.addEventListener('click',()=>window._qcTap(b.dataset.w));});
+ ['input','keyup','click','focus','select'].forEach(t=>ta.addEventListener(t,paint));
+ document.addEventListener('selectionchange',()=>{if(document.activeElement===ta)paint();});
+ window._qcPaint=paint;window._qcSync=()=>{sync();paint();};   // เรียกหลัง applySavedMenu / ล้างช่องหลังส่ง / ล็อก-ปลดล็อกช่อง (_applyBasicsGate)
+ paint();
+}
 function initAiTips(){
   // ★ localStorage throw ได้ (โหมดส่วนตัว/บล็อกคุกกี้) — พังเมื่อไหร่ให้ "กาง" ซึ่งปลอดภัยกว่า
   let seen=null; try{ seen=localStorage.getItem(_TIPS_KEY); }catch(_){}
@@ -2381,6 +2491,8 @@ function startStudent(){
   initFruitGrid();
   renderProtHint(); // v92: ไม่งั้นกล่องตัวอย่างโปรตีนว่างเปล่าจนกว่าจะกดปุ่มสักครั้ง
   initAiTips();     // v118: ตั้งสถานะพับ/กางตามที่นักเรียนเลือกไว้
+  try{_qcInit();}catch(e){console.warn('qc',e);} // v142 ①
+  try{_photoPlace();}catch(_){} // v143 ②
   _renderPendingBar(); // v119: มีมื้อค้างจากรอบก่อนไหม
   updateHandSummary();
   buildDateStrip();
@@ -2455,6 +2567,7 @@ async function loadStudentData(){
       showToast(_lsdRetry>=_LSD_MAX?'📡 โหลดข้อมูลไม่สำเร็จ — แตะปุ่มลองใหม่ในแท็บประวัติได้ค่ะ':'📡 โหลดข้อมูลไม่สำเร็จ — กำลังลองใหม่ให้ค่ะ',3500);
     }
     applyTargets(td);
+    if(td)window._spLoaded=true; // v143: อ่านเอกสารนักเรียนสำเร็จ (มีหรือไม่มีโปรไฟล์ก็ตาม) → สวิตช์ส่งรูปใช้ค่าจริงได้
     if(td&&td.exists){const d=td.data();studentProgramData={programStart:d.programStart||'',programEnd:d.programEnd||'',programWeeks:d.programWeeks||12,pausedDays:d.pausedDays||0,isPaused:d.isPaused||false,discountCode:d.discountCode||'',discountPercent:d.discountPercent||0};
       studentProfile=d.profile||null; // v70
       studentCycle=d.cycle||null;studentWaterGoal=+d.waterGoalMl||0; // v134
@@ -4540,7 +4653,7 @@ function getLabelData(){
 // v87: คอลัมน์ kcal ของทุกแถวต้องตรงกับ 4·4·9 ของมาโครในแถวเดียวกัน
 //   เพราะทั้งแอปคิดพลังงานด้วย macroKcal() — ถ้าแถวไหนไม่ตรง AI จะได้ค่าอ้างอิงที่ขัดกันเอง
 //   (ทุเรียน: ค่าห้องแล็บ USDA = 147 kcal ต่ำกว่า 4·4·9 เพราะใยอาหารสูง แต่ยึดโมเดลของแอปเป็นหลัก)
-const THAI_FOOD_DB=[["ข้าวสวย","1 ทัพพี 80g",22,2,0,96],["ข้าวกล้อง","1 ทัพพี 80g",20,2,0.7,94],["ข้าวเหนียว","1 ทัพพี 60g",31,2,0,132],["ข้าวต้ม","1 ชาม 250ml",18,2,0,80],["โจ๊ก","1 ชาม 250ml",16,3,1,85],["เส้นหมี่","1 ทัพพี 60g",11,2,0,52],["เส้นเล็ก","1 ทัพพี 60g",12,2,0,56],["เส้นใหญ่","1 ทัพพี 60g",12,2,0,56],["บะหมี่","1 ก้อน 60g",15,4,1,85],["วุ้นเส้น","1 ทัพพี 60g",22,0,0,88],["มักกะโรนี","1 ทัพพี 60g",16,4,1,89],["ขนมปังขาว","1 แผ่น 30g",15,2.5,1,79],["ขนมปังโฮลวีต","1 แผ่น 30g",13,3,1,73],["มันต้ม","1 หัวกลาง 150g",26,3,0,117],["มันเทศต้ม","1 ถ้วย 150g",29,2,0,124],["เผือกต้ม","1 ถ้วย 120g",23,2,0,100],["ข้าวโพดต้ม","1 ฝัก 160g",29,5,2,154],["ข้าวโอ๊ตดิบ","30g (ตวงแล้ว ~5-6 ช้อนโต๊ะ)",20,5,2,118],["ข้าวโอ๊ตหุงสุก","100g (= ดิบ ~35g)",23,5,2.5,135],["โจ๊กข้าวโอ๊ต","1 ถ้วย 200g",24,5,3,143],["ฟักทองนึ่ง","1 ถ้วย 120g",12,2,0,56],["อกไก่ต้ม","1 ฝ่ามือ 90g",0,28,3,139],["อกไก่ย่าง","1 ฝ่ามือ 90g",0,29,3,143],["ไก่ต้มไม่มีหนัง","1 ฝ่ามือ 90g",0,24,5,141],["ปลาแซลมอน","1 ชิ้น 100g",0,20,13,197],["ปลาทูน่า","1/2 กระป๋อง 80g",0,22,1,97],["ปลาทะเลนึ่ง","1 ชิ้น 100g",0,20,3,107],["ปลาทูทอด","1 ตัวกลาง 80g",0,19,14,202],["ปลาดุกย่าง","1 ชิ้น 100g",0,18,5,117],["กุ้งต้ม","10 ตัวกลาง 90g",0,22,1,97],["กุ้งทอด","10 ตัว 90g",8,18,8,176],["ปู","1/2 ตัว 90g",0,18,1,83],["หมูสันใน","1 ฝ่ามือ 90g",0,26,6,158],["หมูสับผัด","1 ฝ่ามือ 90g",0,22,16,234],["เนื้อวัวย่าง","1 ฝ่ามือ 90g",0,26,12,216],["เต้าหู้แข็ง","1/2 ก้อน 100g",2,8,4,76],["เต้าหู้ทอด","100g",4,12,12,172],["ไข่ต้ม","1 ฟอง 50g",1,6,5,68],["ไข่ดาว","1 ฟอง 50g",0.4,6,7,82],["ไข่เจียว","1 ฟอง 60g",1,7,10,120],["ลูกชิ้นหมู","5 ลูก 80g",8,14,6,142],["ไก่มีหนัง","1 ฝ่ามือ 90g",0,22,14,218],["หมูสามชั้น","1 ฝ่ามือ 90g",0,15,28,314],["เนื้อวัวสับ","1 ฝ่ามือ 90g",0,22,17,245],["ผักบุ้งลวก","1 ถ้วย 100g",4,3,0.5,32],["บร็อคโคลีนึ่ง","1 ถ้วย 100g",7,3,0.5,35],["แตงกวา","1/2 ผล 100g",4,1,0,16],["มะเขือเทศ","1 ลูกกลาง 120g",5,1,0,22],["กะหล่ำปลี","1 ถ้วย 90g",5,1,0,23],["แครอท","1 หัว 80g",9,1,0,40],["ผักกาดขาว","1 ถ้วย 70g",2,1,0,12],["เห็ดหอม","5 ดอก 70g",8,2,0.5,44],["ถั่วลันเตา","1 ถ้วย 100g",8,3,0.5,42],["หน่อไม้ฝรั่ง","5 ต้น 75g",3,2,0.5,20],["น้ำมันพืช","1 ช้อนชา 5g",0,0,5,44],["เนย","1 ช้อนชา 5g",0,0,4,36],["กะทิ","1/4 ถ้วย 60ml",3,1,13,130],["อะโวคาโด","1/4 ลูก 50g",4,1,8,88],["ถั่วลิสง","1 ช้อนโต๊ะ 15g",4,4,7,96],["น้ำมันปลา","1 ช้อนโต๊ะ 15g",0,0,15,135],["น้ำตาลทราย","1 ช้อนชา 5g",5,0,0,20],["น้ำพริกเผา","1 ช้อนโต๊ะ 16g",5,1,3,49],["ผักบุ้งไฟแดง","1 จาน 150g",8,3,10,130],["บร็อคโคลีหมูผัด","1 จาน 200g",8,18,10,190],["ผักรวมผัดน้ำมันหอย","1 จาน 200g",10,6,8,132],["หมูกระเพรา","1 จาน 150g",5,22,14,230],["ไก่กระเพรา","1 จาน 150g",5,24,10,206],["กระเพราไข่ดาว (ไม่มีข้าว)","200g (กะเพราหมู 150g + ไข่ดาว 1 ฟอง)",5.4,28,21,323],["แกงเขียวหวานไก่","1 ถ้วย 250ml",15,22,18,302],["แกงเผ็ดหมู","1 ถ้วย 250ml",12,20,18,284],["แกงมัสมั่น","1 ถ้วย 250ml",22,18,22,354],["แกงส้ม","1 ถ้วย 250ml",10,20,5,165],["แกงจืด","1 ชาม 300ml",6,15,4,120],["ต้มยำกุ้ง","1 ชาม 300ml",8,25,8,200],["ต้มยำไก่","1 ชาม 300ml",8,22,6,174],["ต้มข่าไก่","1 ชาม 300ml",10,18,16,252],["ส้มตำไทย","1 จาน 200g",25,4,3,143],["ส้มตำปูปลาร้า","1 จาน 200g",25,10,4,176],["ผัดไทยกุ้ง","1 จาน 300g",58,22,14,446],["ผัดไทยไก่","1 จาน 300g",58,20,14,434],["ผัดซีอิ๊ว","1 จาน 300g",62,22,14,458],["ผัดขี้เมา","1 จาน 300g",60,20,15,451],["ก๋วยเตี๋ยวน้ำใสหมู","1 ชาม 400ml",44,20,6,308],["ก๋วยเตี๋ยวน้ำตกเนื้อ","1 ชาม 400ml",44,22,8,332],["บะหมี่น้ำ","1 ชาม 400ml",48,18,8,340],["ก๋วยเตี๋ยวคั่วไก่","1 จาน 300g",55,20,10,390],["ข้าวผัดหมู","1 จาน 350g",60,20,18,478],["ข้าวผัดไก่","1 จาน 350g",60,22,16,470],["ข้าวผัดกุ้ง","1 จาน 350g",60,20,16,464],["ข้าวมันไก่","1 จาน 380g",65,30,14,498],["ข้าวหน้าเป็ด","1 จาน 380g",65,28,22,562],["ข้าวกะเพราหมูไข่ดาว","1 จาน 440g (ข้าว 250 + กะเพราหมู 130 + ไข่ดาว 60)",80,32,28,700],["ไก่ย่าง","1 ชิ้น 120g",2,28,12,228],["หมูปิ้ง","3 ไม้ 90g",8,20,10,198],["คอหมูย่าง","1 ชิ้น 150g",4,30,22,334],["ยำวุ้นเส้น","1 จาน 200g",32,12,6,230],["ยำทะเล","1 จาน 200g",12,22,5,181],["ไก่ทอด","1 ชิ้น 100g",8,22,16,264],["ปลาทอด","1 ชิ้น 100g",8,20,14,234],["ข้าวเกรียบ","10 ชิ้น 15g",9,1,4.5,81],["ทอดมันกุ้ง","2 ชิ้น 60g",10,10,8,152],["สปริงโรล","2 ชิ้น 80g",20,6,8,176],["ไข่พะโล้","2 ไข่+หมู 200g",10,24,18,290],["ลาบหมู","1 จาน 180g",10,24,14,254],["น้ำพริกกะปิ","พร้อมผัก 200g",15,8,10,178],["มะม่วงสุก","1 ผลกลาง 200g",35,2,1,157],["มะม่วงเขียว","1/4 ผล 75g",9,1,0,40],["กล้วยน้ำว้า","1 ผล 90g",20,1,0.5,88],["กล้วยหอม","1 ผล 120g",27,1,0.5,116],["สับปะรด","8 ชิ้น 150g",20,1,0,84],["แตงโม","8 ชิ้น เล็ก 200g",15,1,0,60],["ส้ม","1 ผล 100g",12,1,0,47],["ลำไย","10 ผล 100g",15,1,0,60],["ลิ้นจี่","10 ผล 100g",16,1,0,66],["มะละกอสุก","8 ชิ้น 150g",17,1,0,68],["แอปเปิ้ล","1 ลูกกลาง 150g",21,0.5,0,86],["มังคุด","4 ผล 100g",18,1,0.5,73],["ทุเรียน","1 พู 100g",28,2,5,165],["นมวัวพร่องไขมัน","1 กล่อง 200ml",10,7,3,95],["โยเกิร์ตรสธรรมชาติ","1 ถ้วย 150g",9,8,4,104],["นมถั่วเหลือง","1 กล่อง 200ml",10,7,4,104],["นมอัลมอนด์","1 แก้ว 240ml",2,1,2,30],["ชาเขียวไม่หวาน","1 แก้ว 250ml",0,0,0,2],["มะม่วงข้าวเหนียว","1 จาน 300g",80,6,10,434],["ข้าวเหนียวมะม่วง+กะทิ","1 จาน 300g",82,6,12,454],["ขนมครก","6 ชิ้น 80g",20,4,8,164],["ทับทิมกรอบ","1 ถ้วย 200ml",40,2,8,236],["วุ้นมะพร้าว","100g",14,0,0,56],["ข้าวกะเพราไก่","1 จาน 350g",45,28,14,418],["ข้าวกะเพราหมู","1 จาน 350g",45,26,16,428],["ข้าวต้มหมู","1 ชาม 300ml",20,16,4,180],["ข้าวหมูกรอบ","1 จาน 350g",60,22,20,508],["ข้าวหมูแดง","1 จาน 350g",60,26,14,470],["ก๋วยเตี๋ยวหมูสับ","1 ชาม 400ml",42,20,8,320],["กรีกโยเกิร์ต ไขมันเต็ม","1 ถ้วย 150g",6,13,8,148],["กรีกโยเกิร์ตไขมันต่ำ","1 ถ้วย 150g",6,15,1,93],["นมวัวไขมันเต็ม","1 กล่อง 200ml",10,6,7,127],["ครีมชีส","1 ช้อนโต๊ะ 15g",1,1,5.5,58],["ชีสเชดดาร์","1 แผ่น 20g",1,4,7,83],["ชีสแผ่น","1 แผ่น 20g",1,3.5,6.5,77],["เวย์โปรตีน","1 สกู๊ป 30g",2,23,1,109],["ซอสหอยนางรม","1 ช้อนโต๊ะ 18g",2,0,0,8],["น้ำปลา","1 ช้อนโต๊ะ 18g",1,1,0,8],["ซีอิ๊วขาว","1 ช้อนโต๊ะ 18g",1,1,0,8],["มายองเนส","1 ช้อนโต๊ะ 14g",0,0,11,99],["ซอสมะเขือเทศ","1 ช้อนโต๊ะ 17g",5,0,0,20],["น้ำจิ้มไก่","1 ช้อนโต๊ะ 20g",11,0,0,44],["พริกแกงเผ็ด","1 ช้อนโต๊ะ 15g",4,1,1,29],["เมล็ดเจีย","1 ช้อนโต๊ะ 12g",5,2,4,64],["ควินัวสุก","1 ทัพพี 45g",10,2,1,57],["ควินัวดิบ","30g (ตวงแล้ว ~2 ช้อนโต๊ะ)",20,4,2,114],["อัลมอนด์","10 เม็ด 12g",3,2,6,74],["งาขาว","1 ช้อนโต๊ะ 9g",2,1.5,4.5,55],["เนยถั่ว","1 ช้อนโต๊ะ 16g",4,3.5,8.5,107],["กีวี","1 ลูก 75g",11,1,0.5,53],["ฝรั่ง","1 ลูกกลาง 150g",22,3,1.5,114],["องุ่น","15 ผล 100g",18,1,0,76],["แก้วมังกร","1 ถ้วย 150g",24,1,0.5,105],["สตรอเบอร์รี่","10 ลูก 120g",9,1,0.5,45],["แคนตาลูป","8 ชิ้น 160g",13,1,0.5,61],["สาลี่","1 ลูก 180g",27,1,0.5,117],["บลูเบอร์รี่","1 ถ้วย 150g",22,1,0.5,97],["น้ำมะพร้าว","1 แก้ว 250ml",10,1,0.5,49]];
+const THAI_FOOD_DB=[["ข้าวสวย","1 ทัพพี 80g",22,2,0,96],["ข้าวกล้อง","1 ทัพพี 80g",20,2,0.7,94],["ข้าวเหนียว","1 ทัพพี 60g",31,2,0,132],["ข้าวต้ม","1 ชาม 250ml",18,2,0,80],["โจ๊ก","1 ชาม 250ml",16,3,1,85],["เส้นหมี่","1 ทัพพี 60g (สุก)",14.4,1.1,0.1,65],["เส้นหมี่ขาว","1 ทัพพี 60g (สุก)",14.4,1.1,0.1,65],["หมี่ขาว","1 ทัพพี 60g (สุก)",14.4,1.1,0.1,65],["เส้นเล็ก","1 ทัพพี 60g (สุก)",14.4,1.1,0.1,65],["เส้นใหญ่","1 ทัพพี 60g",12,2,0,56],["บะหมี่","1 ก้อน 60g",15,4,1,85],["วุ้นเส้น","1 ทัพพี 60g (สุก)",12.4,0,0,50],["วุ้นเส้นสุก","1 ทัพพี 60g",12.4,0,0,50],["วุ้นเส้นลวก","1 ทัพพี 60g",12.4,0,0,50],["วุ้นเส้นแช่น้ำ","1 ทัพพี 60g",12.4,0,0,50],["วุ้นเส้นแห้ง","100g (ยังไม่แช่น้ำ)",86.1,0.2,0.1,351],["วุ้นเส้นดิบ","100g (ยังไม่แช่น้ำ)",86.1,0.2,0.1,351],["มักกะโรนี","1 ทัพพี 60g",16,4,1,89],["ขนมปังขาว","1 แผ่น 30g",15,2.5,1,79],["ขนมปังโฮลวีต","1 แผ่น 30g",13,3,1,73],["มันต้ม","1 หัวกลาง 150g",26,3,0,117],["มันเทศต้ม","1 ถ้วย 150g",29,2,0,124],["เผือกต้ม","1 ถ้วย 120g",23,2,0,100],["ข้าวโพดต้ม","1 ฝัก 160g",29,5,2,154],["ข้าวโอ๊ตดิบ","30g (ตวงแล้ว ~5-6 ช้อนโต๊ะ)",20,5,2,118],["ข้าวโอ๊ตหุงสุก","100g (= ดิบ ~35g)",23,5,2.5,135],["โจ๊กข้าวโอ๊ต","1 ถ้วย 200g",24,5,3,143],["ฟักทองนึ่ง","1 ถ้วย 120g",12,2,0,56],["อกไก่ต้ม","1 ฝ่ามือ 90g",0,28,3,139],["อกไก่ย่าง","1 ฝ่ามือ 90g",0,29,3,143],["ไก่ต้มไม่มีหนัง","1 ฝ่ามือ 90g",0,24,5,141],["ปลาแซลมอน","1 ชิ้น 100g",0,20,13,197],["ปลาทูน่า","1/2 กระป๋อง 80g",0,22,1,97],["ปลาทะเลนึ่ง","1 ชิ้น 100g",0,20,3,107],["ปลาทูทอด","1 ตัวกลาง 80g",0,19,14,202],["ปลาดุกย่าง","1 ชิ้น 100g",0,18,5,117],["กุ้งต้ม","10 ตัวกลาง 90g",0,22,1,97],["กุ้งทอด","10 ตัว 90g",8,18,8,176],["ปู","1/2 ตัว 90g",0,18,1,83],["หมูสันใน","1 ฝ่ามือ 90g",0,26,6,158],["หมูสับผัด","1 ฝ่ามือ 90g",0,22,16,234],["เนื้อวัวย่าง","1 ฝ่ามือ 90g",0,26,12,216],["เต้าหู้แข็ง","1/2 ก้อน 100g",2,8,4,76],["เต้าหู้ทอด","100g",4,12,12,172],["ไข่ต้ม","1 ฟอง 50g",1,6,5,68],["ไข่ดาว","1 ฟอง 50g",0.4,6,7,82],["ไข่เจียว","1 ฟอง 60g",1,7,10,120],["ลูกชิ้นหมู","5 ลูก 80g",8,14,6,142],["ไก่มีหนัง","1 ฝ่ามือ 90g",0,22,14,218],["หมูสามชั้น","1 ฝ่ามือ 90g",0,15,28,314],["เนื้อวัวสับ","1 ฝ่ามือ 90g",0,22,17,245],["ผักบุ้งลวก","1 ถ้วย 100g",4,3,0.5,32],["บร็อคโคลีนึ่ง","1 ถ้วย 100g",7,3,0.5,35],["แตงกวา","1/2 ผล 100g",4,1,0,16],["มะเขือเทศ","1 ลูกกลาง 120g",5,1,0,22],["กะหล่ำปลี","1 ถ้วย 90g",5,1,0,23],["แครอท","1 หัว 80g",9,1,0,40],["ผักกาดขาว","1 ถ้วย 70g",2,1,0,12],["เห็ดหอม","5 ดอก 70g",8,2,0.5,44],["ถั่วลันเตา","1 ถ้วย 100g",8,3,0.5,42],["หน่อไม้ฝรั่ง","5 ต้น 75g",3,2,0.5,20],["น้ำมันพืช","1 ช้อนชา 5g",0,0,5,44],["เนย","1 ช้อนชา 5g",0,0,4,36],["กะทิ","1/4 ถ้วย 60ml",3,1,13,130],["อะโวคาโด","1/4 ลูก 50g",4,1,8,88],["ถั่วลิสง","1 ช้อนโต๊ะ 15g",4,4,7,96],["น้ำมันปลา","1 ช้อนโต๊ะ 15g",0,0,15,135],["น้ำตาลทราย","1 ช้อนชา 5g",5,0,0,20],["น้ำพริกเผา","1 ช้อนโต๊ะ 16g",5,1,3,49],["ผักบุ้งไฟแดง","1 จาน 150g",8,3,10,130],["บร็อคโคลีหมูผัด","1 จาน 200g",8,18,10,190],["ผักรวมผัดน้ำมันหอย","1 จาน 200g",10,6,8,132],["หมูกระเพรา","1 จาน 150g",5,22,14,230],["ไก่กระเพรา","1 จาน 150g",5,24,10,206],["กระเพราไข่ดาว (ไม่มีข้าว)","200g (กะเพราหมู 150g + ไข่ดาว 1 ฟอง)",5.4,28,21,323],["แกงเขียวหวานไก่","1 ถ้วย 250ml",15,22,18,302],["แกงเผ็ดหมู","1 ถ้วย 250ml",12,20,18,284],["แกงมัสมั่น","1 ถ้วย 250ml",22,18,22,354],["แกงส้ม","1 ถ้วย 250ml",10,20,5,165],["แกงจืด","1 ชาม 300ml",6,15,4,120],["ต้มยำกุ้ง","1 ชาม 300ml",8,25,8,200],["ต้มยำไก่","1 ชาม 300ml",8,22,6,174],["ต้มข่าไก่","1 ชาม 300ml",10,18,16,252],["ส้มตำไทย","1 จาน 200g",25,4,3,143],["ส้มตำปูปลาร้า","1 จาน 200g",25,10,4,176],["ผัดไทยกุ้ง","1 จาน 300g",58,22,14,446],["ผัดไทยไก่","1 จาน 300g",58,20,14,434],["ผัดซีอิ๊ว","1 จาน 300g",62,22,14,458],["ผัดขี้เมา","1 จาน 300g",60,20,15,451],["ก๋วยเตี๋ยวน้ำใสหมู","1 ชาม 400ml",44,20,6,308],["ก๋วยเตี๋ยวน้ำตกเนื้อ","1 ชาม 400ml",44,22,8,332],["บะหมี่น้ำ","1 ชาม 400ml",48,18,8,340],["ก๋วยเตี๋ยวคั่วไก่","1 จาน 300g",55,20,10,390],["ข้าวผัดหมู","1 จาน 350g",60,20,18,478],["ข้าวผัดไก่","1 จาน 350g",60,22,16,470],["ข้าวผัดกุ้ง","1 จาน 350g",60,20,16,464],["ข้าวมันไก่","1 จาน 380g",65,30,14,498],["ข้าวหน้าเป็ด","1 จาน 380g",65,28,22,562],["ข้าวกะเพราหมูไข่ดาว","1 จาน 440g (ข้าว 250 + กะเพราหมู 130 + ไข่ดาว 60)",80,32,28,700],["ไก่ย่าง","1 ชิ้น 120g",2,28,12,228],["หมูปิ้ง","3 ไม้ 90g",8,20,10,198],["คอหมูย่าง","1 ชิ้น 150g",4,30,22,334],["ยำวุ้นเส้น","1 จาน 200g",32,12,6,230],["ยำทะเล","1 จาน 200g",12,22,5,181],["ไก่ทอด","1 ชิ้น 100g",8,22,16,264],["ปลาทอด","1 ชิ้น 100g",8,20,14,234],["ข้าวเกรียบ","10 ชิ้น 15g",9,1,4.5,81],["ทอดมันกุ้ง","2 ชิ้น 60g",10,10,8,152],["สปริงโรล","2 ชิ้น 80g",20,6,8,176],["ไข่พะโล้","2 ไข่+หมู 200g",10,24,18,290],["ลาบหมู","1 จาน 180g",10,24,14,254],["น้ำพริกกะปิ","พร้อมผัก 200g",15,8,10,178],["มะม่วงสุก","1 ผลกลาง 200g",35,2,1,157],["มะม่วงเขียว","1/4 ผล 75g",9,1,0,40],["กล้วยน้ำว้า","1 ผล 90g",20,1,0.5,88],["กล้วยหอม","1 ผล 120g",27,1,0.5,116],["สับปะรด","8 ชิ้น 150g",20,1,0,84],["แตงโม","8 ชิ้น เล็ก 200g",15,1,0,60],["ส้ม","1 ผล 100g",12,1,0,47],["ลำไย","10 ผล 100g",15,1,0,60],["ลิ้นจี่","10 ผล 100g",16,1,0,66],["มะละกอสุก","8 ชิ้น 150g",17,1,0,68],["แอปเปิ้ล","1 ลูกกลาง 150g",21,0.5,0,86],["มังคุด","4 ผล 100g",18,1,0.5,73],["ทุเรียน","1 พู 100g",28,2,5,165],["นมวัวพร่องไขมัน","1 กล่อง 200ml",10,7,3,95],["โยเกิร์ตรสธรรมชาติ","1 ถ้วย 150g",9,8,4,104],["นมถั่วเหลือง","1 กล่อง 200ml",10,7,4,104],["นมอัลมอนด์","1 แก้ว 240ml",2,1,2,30],["ชาเขียวไม่หวาน","1 แก้ว 250ml",0,0,0,2],["มะม่วงข้าวเหนียว","1 จาน 300g",80,6,10,434],["ข้าวเหนียวมะม่วง+กะทิ","1 จาน 300g",82,6,12,454],["ขนมครก","6 ชิ้น 80g",20,4,8,164],["ทับทิมกรอบ","1 ถ้วย 200ml",40,2,8,236],["วุ้นมะพร้าว","100g",14,0,0,56],["ข้าวกะเพราไก่","1 จาน 350g",45,28,14,418],["ข้าวกะเพราหมู","1 จาน 350g",45,26,16,428],["ข้าวต้มหมู","1 ชาม 300ml",20,16,4,180],["ข้าวหมูกรอบ","1 จาน 350g",60,22,20,508],["ข้าวหมูแดง","1 จาน 350g",60,26,14,470],["ก๋วยเตี๋ยวหมูสับ","1 ชาม 400ml",42,20,8,320],["กรีกโยเกิร์ต ไขมันเต็ม","1 ถ้วย 150g",6,13,8,148],["กรีกโยเกิร์ตไขมันต่ำ","1 ถ้วย 150g",6,15,1,93],["นมวัวไขมันเต็ม","1 กล่อง 200ml",10,6,7,127],["ครีมชีส","1 ช้อนโต๊ะ 15g",1,1,5.5,58],["ชีสเชดดาร์","1 แผ่น 20g",1,4,7,83],["ชีสแผ่น","1 แผ่น 20g",1,3.5,6.5,77],["เวย์โปรตีน","1 สกู๊ป 30g",2,23,1,109],["ซอสหอยนางรม","1 ช้อนโต๊ะ 18g",2,0,0,8],["น้ำปลา","1 ช้อนโต๊ะ 18g",1,1,0,8],["ซีอิ๊วขาว","1 ช้อนโต๊ะ 18g",1,1,0,8],["มายองเนส","1 ช้อนโต๊ะ 14g",0,0,11,99],["ซอสมะเขือเทศ","1 ช้อนโต๊ะ 17g",5,0,0,20],["น้ำจิ้มไก่","1 ช้อนโต๊ะ 20g",11,0,0,44],["พริกแกงเผ็ด","1 ช้อนโต๊ะ 15g",4,1,1,29],["เมล็ดเจีย","1 ช้อนโต๊ะ 12g",5,2,4,64],["ควินัวสุก","1 ทัพพี 45g",10,2,1,57],["ควินัวดิบ","30g (ตวงแล้ว ~2 ช้อนโต๊ะ)",20,4,2,114],["อัลมอนด์","10 เม็ด 12g",3,2,6,74],["งาขาว","1 ช้อนโต๊ะ 9g",2,1.5,4.5,55],["เนยถั่ว","1 ช้อนโต๊ะ 16g",4,3.5,8.5,107],["กีวี","1 ลูก 75g",11,1,0.5,53],["ฝรั่ง","1 ลูกกลาง 150g",22,3,1.5,114],["องุ่น","15 ผล 100g",18,1,0,76],["แก้วมังกร","1 ถ้วย 150g",24,1,0.5,105],["สตรอเบอร์รี่","10 ลูก 120g",9,1,0.5,45],["แคนตาลูป","8 ชิ้น 160g",13,1,0.5,61],["สาลี่","1 ลูก 180g",27,1,0.5,117],["บลูเบอร์รี่","1 ถ้วย 150g",22,1,0.5,97],["น้ำมะพร้าว","1 แก้ว 250ml",10,1,0.5,49],["ขนมปังซาวโดว์","1 แผ่น 50g",26,4.4,1.5,137],["ขนมปังซาวโดว","1 แผ่น 50g",26,4.4,1.5,137],["ขนมปังซาวโด","1 แผ่น 50g",26,4.4,1.5,137],["ขนมปังซาวด์โดว์","1 แผ่น 50g",26,4.4,1.5,137],["ซาวโดว์","1 แผ่น 50g",26,4.4,1.5,137],["ซาวโดว","1 แผ่น 50g",26,4.4,1.5,137],["ซาวโด","1 แผ่น 50g",26,4.4,1.5,137],["sourdough","1 แผ่น 50g",26,4.4,1.5,137],["sourdough bread","1 แผ่น 50g",26,4.4,1.5,137],["ขนมปัง sourdough","1 แผ่น 50g",26,4.4,1.5,137]];
 // fuzzy lookup: return row [name,serving,c,p,f,kcal] or null
 let _dbNormIdx=null; // v111: แคชชื่อแถวที่ normalize แล้ว (สร้างครั้งเดียวตอนเรียกครั้งแรก)
 function dbLookup(query){
@@ -4610,7 +4723,7 @@ function _isNoiseSeg(s){
 //   ★ ปลอดภัยเพราะ "ต้องมีหน่วยตามหลัง" เท่านั้น — "หมูสามชั้น" ไม่โดนตัด เพราะ "ชั้น" ไม่ใช่หน่วย
 //   ไล่เทียบทั้ง 163 แถวและชื่อจริงจากนักเรียน 787 ชื่อแล้ว ไม่มีชื่อไหนโดนกินโดยไม่ตั้งใจ
 const _QTY_TH='ครึ่ง|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|โหล';
-const _DBQTY='(?:\\d+(?:\\.\\d+)?|'+_QTY_TH+')\\s*(?:จาน|ชาม|ฝ่ามือ|ทัพพี|ฟอง|ชิ้น|ลูก|ถ้วย|ก้อน|ผล|ไม้|กรัม|กก|ขีด|ตัว|แผ่น|ช้อนโต๊ะ|ช้อนชา|ฝัก|กระป๋อง|ขวด|ถุง|กล่อง|เม็ด|แก้ว|สกู๊ป|สคูป|หัวแม่โป้ง|หัวแม่มือ|หัว|ดอก|ต้น|พู|กำมือ|กำปั้น|อุ้งมือ|gram\\(s\\)|grams|gram|kgs|kg|tsp\\(s\\)|tsps|tsp|tbsp\\(s\\)|tbsps|tbsp|teaspoons|teaspoon|tablespoons|tablespoon|cups|cup|oz|ml|slices|slice|scoops|scoop|pieces|piece|pcs|servings|serving|pouch|bags|bag|boxes|box|g\\b)';
+const _DBQTY='(?:\\d+(?:\\.\\d+)?\\s*/\\s*\\d+(?:\\.\\d+)?|[½¼¾]|\\d+(?:\\.\\d+)?|'+_QTY_TH+')\\s*(?:จาน|ชาม|ฝ่ามือ|ทัพพี|ฟอง|ชิ้น|ลูก|ถ้วย|ก้อน|ผล|ไม้|กรัม|กก|ขีด|ตัว|แผ่น|ช้อนโต๊ะ|ช้อนชา|ฝัก|กระป๋อง|ขวด|ถุง|กล่อง|เม็ด|แก้ว|สกู๊ป|สคูป|หัวแม่โป้ง|หัวแม่มือ|หัว|ดอก|ต้น|พู|กำมือ|กำปั้น|อุ้งมือ|gram\\(s\\)|grams|gram|kgs|kg|tsp\\(s\\)|tsps|tsp|tbsp\\(s\\)|tbsps|tbsp|teaspoons|teaspoon|tablespoons|tablespoon|cups|cup|oz|ml|slices|slice|scoops|scoop|pieces|piece|pcs|servings|serving|pouch|bags|bag|boxes|box|g\\b)';
 // แปลงข้อความ 1 ท่อน → รายชื่ออาหารที่สะอาดแล้ว
 // v46.1: ตัดด้วย "เว้นวรรค 2 ช่องขึ้นไป" — นักเรียนมักพิมพ์ติดกันไม่ใส่ลูกน้ำ
 //   "ข้าวสวย 2 ทัพพี ไก่ย่าง 100g" พอตัดตัวเลข/หน่วยออกจะเหลือช่องว่างคู่ ตรงนั้นคือรอยต่อระหว่างเมนู
@@ -4625,7 +4738,7 @@ const _COOK_WORDS=/ทำเองที่บ้าน|ทำกินเอง
 //   ★ เรียงยาวก่อนสั้น เหมือน _COOK_WORDS
 const _REST_WORDS=/ที่เหลือตามปกติ|ที่เหลือปกติ|นอกนั้นตามปกติ|นอกนั้นปกติ/g;
 function _dbSegs(seg){
-  const clean=s=>s.replace(new RegExp(_DBQTY,'gi'),'')
+  const clean=s=>s.replace(new RegExp(_DBQTY,'gi'),'').replace(/\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?|[½¼¾]/g,' ') // v143: "1/2" ที่ไม่มีหน่วย
              .replace(/\d+(\.\d+)?/g,'')                              // ลบตัวเลขที่เหลือ
              .replace(/[\u2022\u00b7]/g,' ').replace(/\s{2,}/g,' ').trim()
              // v110: ตัดหัวรายการที่คนพิมพ์บันทึกทั้งวันมักใส่ — "- ข้าวสวย" เคยได้ 0 รายการ
@@ -4675,7 +4788,13 @@ function buildDBContext(text){
   }
   const refs=[];const seen=new Set();
   for(const food of items){
-    const row=dbLookup(food);
+    let row=dbLookup(food);
+    // v143: "วุ้นเส้น 40 กรัม ดิบ" / "อกไก่ย่าง 100 กรัม ลอกหนัง" — คำขยายอยู่หลังปริมาณ ถูกตัดเป็นอีกท่อน → เคยได้แถวผิด (วุ้นเส้นต่าง 4 เท่า)
+    //   ★ ใช้แถวดิบ/แห้ง/ลอกหนัง เฉพาะเมื่อคำนั้นอยู่ติดชื่อนี้ (คั่นได้แค่ปริมาณ/สุก/ชั่ง/ทำเอง) และมีแถวนั้นจริง
+    if(row){const _e=food.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const _m=String(text||'').match(new RegExp(_e+'\\s*(?:'+_DBQTY+')?(?:\\s*(?:สุก|ชั่ง|ทำเอง))*\\s*(ดิบ|แห้ง|ลอกหนัง|ไม่มีหนัง)','i'));
+      if(_m&&row[0].indexOf(_m[1])<0){const _alt={'ดิบ':['ดิบ','แห้ง'],'แห้ง':['แห้ง','ดิบ'],'ลอกหนัง':['ลอกหนัง','ไม่มีหนัง'],'ไม่มีหนัง':['ไม่มีหนัง','ลอกหนัง']}[_m[1]];
+        for(const a of _alt){const r2=dbLookup(food+a);if(r2){row=r2;break;}}}}
     // v101: ตัดคอลัมน์ kcal ออกจากบรรทัดอ้างอิง
     //   กฎข้อ 4 สั่งไว้เองว่า "ห้ามคำนวณ kcal — ระบบคำนวณเอง" ตัวเลขนี้จึงไม่มีใครใช้
     //   แต่ 64/134 แถวมันไม่ตรงกับ 4·4·9 ของมาโครในแถวเดียวกัน (บร็อคโคลีนึ่ง C7P3F0.5 เขียน 35 จริง 45)
@@ -4686,14 +4805,14 @@ function buildDBContext(text){
 }
 // WEIGH (AI only)
 let _lastQtyWarn='',_aiBusy=false; // v71 จำข้อความที่เตือนไปแล้ว จะได้ไม่ถามซ้ำ
-async function callGeminiAI(){
+async function callGeminiAI(force){
   if(_aiBusy)return; // v71.1 กดรัวๆ เคยยิง API ซ้อนกันได้ (มี await 2 จุดก่อนปุ่มจะถูกปิด)
   _aiBusy=true;
-  try{ await _callGeminiAI(); } finally { _aiBusy=false; }
+  try{ await _callGeminiAI(force===true); } finally { _aiBusy=false; }
 }
-async function _callGeminiAI(){
+async function _callGeminiAI(force){
   let _t0=Date.now(); // v45: จับเวลาตั้งแต่นักเรียนกดปุ่ม
-  const text=document.getElementById('ai-food-input').value.trim();
+  let text=document.getElementById('ai-food-input').value.trim(); // v143 ③: let — ปุ่ม "เติมที่เหลือ" แก้ข้อความ
   if(!text){showToast('กรุณาพิมพ์รายการอาหารก่อนค่ะ');return;}
   // v71: บรรทัดที่ไม่ได้บอกปริมาณ = AI ต้องเดา → ชวนเติมก่อน แต่ไม่บังคับ (เตือนซ้ำข้อความเดิมไม่ต้องถามอีก)
   const _nq=_noQtyLines(text);
@@ -4707,11 +4826,26 @@ async function _callGeminiAI(){
     _lastQtyWarn=text; // v71.1 ตั้งธงหลังเลือก "ส่งเลย" เท่านั้น — ตั้งก่อนถาม = กดกลับไปเติมแล้วส่งซ้ำจะไม่เตือนอีก
     _t0=Date.now(); // v71: เวลาที่นักเรียนอ่านกล่องเตือน ห้ามนับเป็นเวลารอ AI ไม่งั้นสถิติความเร็วเพี้ยน
   }
+  // v143 ③: วงเล็บที่ยังไม่บอกว่านับยังไง → ถามครั้งเดียวต่อข้อความ
+  let _aiTxt=text,_brTag=0;
+  const _brL=_aiBrLines(text);
+  if(_brL.length){
+    if(_lastBrWarn.t!==text){
+      const fill=await askConfirm('วงเล็บนี้ให้นับยังไงคะ?\n\n'+_brL.map(x=>'• '+x).join('\n')+'\n\n"เติมที่เหลือ" = นับของในวงเล็บ + ส่วนอื่นของจานตามปกติ\n"นับแค่ในวงเล็บ" = นับเฉพาะที่เขียนไว้',{icon:'( )',okText:'เติมที่เหลือ',cancelText:'นับแค่ในวงเล็บ'});
+      _lastBrWarn={t:text,fill:!!fill};
+    }
+    if(_lastBrWarn.fill){
+      const nt=_aiBrApply(text,'fill');const _ta=document.getElementById('ai-food-input');if(_ta){_ta.value=nt;try{_ta.dispatchEvent(new Event('input',{bubbles:true}));}catch(_){}}
+      if(_lastQtyWarn===text)_lastQtyWarn=nt;_lastBrWarn={t:nt,fill:true};text=nt;_aiTxt=nt;
+    }else{_aiTxt=_aiBrApply(text,'tag');_brTag=_brL.length;}
+    _t0=Date.now();
+  }
+  const _ph=_aiPhotoParts(text); // v143 ②
   // เช็ค cache ก่อน — cache hit ไม่ต้องโหลด key ไม่ต้องยิง API (v45: ย้ายมาก่อน _ensureGeminiKey เพื่อไม่เสียเวลารอ key ฟรีๆ)
   // v101 (#17): เดิม key ไม่มีเลขเวอร์ชัน — พอแก้กฎในพรอมต์ คนที่เคยพิมพ์เมนูนั้นจะยัง
   //   ได้คำตอบตามกฎเก่าไปอีก 30 วัน (cache hit ไม่ยิง API เลย) กฎใหม่จึงไม่มีผลกับคนเดิม
-  const _cacheKey=APP_VERSION+'|'+text.toLowerCase().replace(/\s+/g,' ');
-  const _cached=aiCacheGet(_cacheKey);
+  const _cacheKey=APP_VERSION+'|'+_aiTxt.toLowerCase().replace(/\s+/g,' ')+(_ph?'|p'+_ph.h:''); // v143: ข้อความ(+ป้ายวงเล็บ) + รูป
+  const _cached=force?null:aiCacheGet(_cacheKey); // v143 ①: ปุ่ม "คำนวณใหม่" ข้าม cache
   if(_cached){
     // v101 (#7): เดิมช่วงนี้ไม่มี try/catch เลย — ถ้า renderAIResult throw
     //   aiParsedData ถูกตั้งค่าไปแล้ว (บรรทัดบน) แต่จอยังเป็นของเก่า และ _aiSrcOk() ก็ผ่าน
@@ -4773,20 +4907,24 @@ async function _callGeminiAI(){
 หน่วยมือทุกชนิด (ทัพพี ฝ่ามือ หัวแม่โป้ง) หมายถึง "ของสุกที่อยู่ในจาน" เสมอ
 กำมือ/กำปั้น/อุ้งมือ ไม่ใช่หน่วยมาตรฐานของคอร์ส — ถ้าผู้ใช้ใช้ ให้ประมาณตามสมควร และใส่ assumption ว่า "กำมือ/กำปั้น ไม่ใช่หน่วยมาตรฐาน แนะนำใช้ทัพพี/ฝ่ามือ"
 1 หัวแม่โป้ง = 1 ช้อนชา = ไขมัน 5g | 1 ช้อนโต๊ะ = 15g | ไข่ 1 ฟอง = 50g
-1 ถ้วย = 100-150g | 1 ชาม = 250-300ml | 1 จาน = 300-350g
+1 ถ้วย = 150g (ของเหลว 250ml) | 1 ชาม (ก๋วยเตี๋ยว/แกง/ต้ม) = 300ml รวมน้ำ | 1 จาน (ข้าวราด/ข้าวผัด/ผัด) = 330g | 1 กล่อง (ข้าวกล่อง) = 330g | 1 ชิ้น = น้ำหนักต่อชิ้นปกติของอาหารนั้น — ใช้ค่าเดียวนี้เสมอ ไม่เลือกขึ้นลงเอง
+★ ทุกรายการที่ผู้ใช้ไม่ได้บอกกรัม ให้ใส่กรัมที่สมมติในวงเล็บของ amount เสมอ เช่น "1 ถ้วย (~150 กรัม)" "1 ชิ้น (~60 กรัม)"
+1 ทัพพี เส้นสุก (เส้นเล็ก เส้นหมี่ วุ้นเส้น) = 60g | ขนมปังซาวโดว์ทุกแบบ 1 แผ่น = 50g
 
 [ค่ามาตรฐานคอร์ส — ใช้เมื่ออาหารเข้าหมวดนี้จริงเท่านั้น ห้ามฝืนจับคู่]
-คาร์บ ต่อ 1 ฝ่ามือ/ทัพพี: ผัก C2 P1 F0 | เบา (วุ้นเส้น โจ๊ก ข้าวต้ม) C7 P1 F0 | ปกติ (ข้าวสวย ข้าวกล้อง มันต้ม เส้นเล็ก ขนมปัง 1 แผ่น) C22 P2 F0 | แน่น (พาสต้า ธัญพืช ข้าวโอ๊ตแห้ง) C20 P2 F0.5 | ตัวตึง (ข้าวเหนียว เส้นใหญ่ บะหมี่) C34 P3 F1
+คาร์บ ต่อ 1 ฝ่ามือ/ทัพพี: ผัก C2 P1 F0 | เบา (โจ๊ก ข้าวต้ม) C7 P1 F0 | ปกติ (ข้าวสวย ข้าวกล้อง มันต้ม) C22 P2 F0 | แน่น (พาสต้า ธัญพืช ข้าวโอ๊ตแห้ง) C20 P2 F0.5 | ตัวตึง (ข้าวเหนียว เส้นใหญ่ บะหมี่) C34 P3 F1
 โปรตีน ต่อ 1 ฝ่ามือ (เนื้อสุก ~90g) มี 4 ชั้น ต้องเลือกให้ตรงชั้น:
-  lean (อกไก่ สันในไก่ หมูสันใน ปลาเนื้อขาว กุ้ง ปู ทูน่าในน้ำ) C0 P28 F3
-  semi-lean (ไก่มีหนัง แซลมอน เนื้อวัว ปลาทู) C0 P22 F14
-  มันเยอะ (หมูสามชั้น คอหมู ซี่โครง หมูสับ ไส้กรอก กุนเชียง เบคอน หมูกรอบ) C0 P22 F25
-  แปรรูปผสมแป้ง (ลูกชิ้น ปูอัด หมูยอ) C9 P16 F7 — เนื้อผสมแป้ง ได้โปรตีนน้อยกว่าเนื้อจริงเกือบครึ่ง และมีคาร์บด้วย
+  lean (อกไก่ สันในไก่ หมูสันใน ปู ทูน่าในน้ำ) C0 P28 F3
+  semi-lean (ไก่ส่วนที่มีหนัง เช่น น่อง สะโพก ปีก · เนื้อวัว ปลาทู) C0 P22 F14
+  มันเยอะ (หมูสามชั้น คอหมู ไส้กรอก กุนเชียง เบคอน หมูกรอบ) C0 P22 F25
+  ค่าเฉพาะ (USDA เนื้อสุก 90g ใช้แทนชั้นข้างบน): กุ้ง C1.4 P20.5 F1.5 · ปลาเนื้อขาว (ปลานิล ดอลลี่ กะพง) P23.5 F2.4 · แซลมอน P20 F11 · หมูสับ P23 F19 · ซี่โครงหมู P26 F27 · ปูอัด C13.5 P7 F0.4
+  แปรรูปผสมแป้ง (ลูกชิ้น หมูยอ) C9 P16 F7 — เนื้อผสมแป้ง ได้โปรตีนน้อยกว่าเนื้อจริงเกือบครึ่ง และมีคาร์บด้วย
   ★ เต้าหู้ไม่เข้าชั้นไหนข้างบน — โปรตีนต่ำกว่าเนื้อสัตว์ ~3 เท่า ห้ามคิดเป็น "ฝ่ามือ" แบบเนื้อสัตว์
     เต้าหู้ขาว/เต้าหู้แข็ง 100g = C2 P8 F4 · เต้าหู้ทอด 100g = C4 P12 F12 · เต้าหู้หลอด/ไข่ ใกล้เคียงเต้าหู้ขาว
 ไข่ทั้งฟอง C0.6 P6 F5 | ไข่ขาว 1 ฟอง C0 P3.6 F0 | น้ำมัน/เนย 1 ช้อนชา F5
 
 กฎเหล็ก:
+0. ลำดับความเชื่อ: ข้อความที่ผู้ใช้พิมพ์ > ป้าย [นับเฉพาะของในวงเล็บ] / "ที่เหลือตามปกติ" > รูป (ถ้ามี — ใช้เพิ่มของที่ไม่ได้พิมพ์ และดูชนิด/วิธีปรุงเท่านั้น) > ค่าจาก Database > ค่าตั้งต้นในคำสั่งนี้
 1. ถ้ามีค่าจาก Database ให้ใช้เป็นฐาน แต่ต้อง scale สัดส่วนตามปริมาณที่ผู้ใช้ระบุ เช่น DB บอก กุ้งต้ม(90g)→P22 ถ้าผู้ใช้บอก 130g → P≈31.8 (ใส่ตัวเลขผลลัพธ์ใน JSON เท่านั้น ห้ามใส่สูตรหรือ function call)
    ★ ค่าในตารางอ้างอิงเป็นค่าของ "จานที่ปรุงเสร็จแล้ว" รวมน้ำมันที่ใช้ผัด/ทอดไว้ในตัวเลข F แล้ว — ห้ามเอากฎข้อ 7 ไปบวกน้ำมันทับอีก จะกลายเป็นนับสองรอบ
 2. ถ้าไม่มีใน Database ให้ประมาณจากส่วนประกอบ ใช้ค่ากลางที่สมเหตุสมผล
@@ -4794,7 +4932,8 @@ async function _callGeminiAI(){
 4. ห้ามคำนวณ kcal หรือยอดรวม — ระบบคำนวณเอง ตอบแค่ c/p/f ต่อรายการพอ (SPEED v45: ตัดออกเพื่อให้คำตอบสั้นลง ~25%)
 5. ถ้าผู้ใช้ไม่ระบุปริมาณ ให้ใช้ขนาด serving ใน Database หรือขนาดปกติร้านอาหารไทย
 6. ถ้าไม่ระบุวิธีปรุง ให้ใช้ค่ากลาง — ไก่ไม่ระบุ=ย่าง/นึ่ง (ไม่ใช่ทอด), ปลาไม่ระบุ=นึ่ง (ไม่ใช่ทอด), หมูไม่ระบุ=ย่าง/ต้ม (ไม่ใช่สามชั้น)
-7. น้ำมันจากการปรุง — ตั้งต้น "ผัด" = น้ำมัน 10g (2 ช้อนชา) ต่อจาน เพราะอาหารตามสั่งใช้น้ำมันมาก · ถ้าผู้ใช้บอก "ผัดเอง" "ทำเอง" "ทำกินเอง" "ทำเองที่บ้าน" "ทำที่บ้าน" "น้ำมันน้อย" "กระทะเปล่า" ใช้ 5g · "ทอดน้ำมันท่วม" ใช้ 20g · "ไม่ใช้น้ำมัน" "ต้ม" "นึ่ง" "ลวก" "ย่าง" "อบ" ใช้ 0g (ค่าตั้งต้น 10g ตรงกับโหมด Hand portion เพื่อให้สองโหมดไม่ขัดกัน)
+   ★ ไก่ส่วนที่ปกติมีหนัง (น่อง สะโพก ปีก ไก่ย่างเป็นชิ้น ไก่ทอด ไก่ต้มข้าวมันไก่) ถ้าผู้ใช้ไม่ได้บอกว่าลอกหนัง/ไม่มีหนัง ให้คิดแบบมีหนัง · อกไก่และสันในไก่ที่ไม่ได้บอก ถือว่าไม่มีหนัง
+7. น้ำมันจากการปรุง — ตั้งต้น "ผัด" = น้ำมัน 10g (2 ช้อนชา) ต่อจาน เพราะอาหารตามสั่งใช้น้ำมันมาก · ถ้าผู้ใช้บอก "ผัดเอง" "ทำเอง" "ทำกินเอง" "ทำเองที่บ้าน" "ทำที่บ้าน" "น้ำมันน้อย" "กระทะเปล่า" ใช้ 5g · "ทอดน้ำมันท่วม" ใช้ 20g · "ไม่ใช้น้ำมัน" "ต้ม" "นึ่ง" "ลวก" "ย่าง" "อบ" ใช้ 0g
    ★ ถ้ามีหลายคำขัดกันในประโยคเดียว คำที่เจาะจงกว่าชนะ — "ทำเอง" + "ทอดน้ำมันท่วม" ใช้ 20g ไม่ใช่ 5g
    ★★ ถ้าผู้ใช้ระบุน้ำมัน/เนย/น้ำตาล/เครื่องปรุงเป็นรายการเอง (เช่น "น้ำมัน 1 ช้อนชา" ในวงเล็บหรือในบรรทัด) ให้ใช้ค่าที่ผู้ใช้บอกเป็น item ของมันเอง และ "ห้ามบวกค่าตั้งต้นของข้อนี้ทับอีก" — นับน้ำมันรอบเดียวเสมอ
 8. ถ้าผู้ใช้บอก "ไม่มี X" หรือ "ไม่ใส่ X" ให้คำนวณโดยตัด X ออก อย่าใช้ค่า DB ที่รวม X อยู่ด้วย
@@ -4805,8 +4944,9 @@ async function _callGeminiAI(){
 9. ถ้าผู้ใช้ระบุส่วนประกอบในวงเล็บ เช่น "เกาเหลา 1 ชาม (สันในหมู 70g หมูสับ 20g ลูกชิ้น 2 ลูก ไข่ขาว 1 ฟอง กะหล่ำปลี)" ให้แตก items ออกมาทีละส่วนประกอบในวงเล็บ ห้ามรวมเป็น item เดียวชื่อเมนู — เพราะโค้ชต้องตรวจ macro แยกทีละชิ้นส่วน ถ้าส่วนประกอบไม่ระบุกรัม ให้ประมาณปริมาณสมเหตุสมผลแล้วระบุใน amount
 9.1 เมื่อเข้าเงื่อนไขข้อ 9.0 แล้วเท่านั้น: วงเล็บ = "คิดเฉพาะที่เขียน" ห้ามเติมส่วนประกอบที่ผู้ใช้ไม่ได้เขียนเอง (น้ำซุป น้ำจิ้ม เครื่องเคียง ฯลฯ) และต้องใส่ข้อสันนิษฐาน "คิดเฉพาะส่วนประกอบที่ระบุ" — ห้ามใส่ข้อสันนิษฐานข้อนี้ถ้าวงเล็บเป็นแค่คำขยายตามข้อ 9.0 (จะไปกินโควตา 4 ข้อของข้อ 11 ฟรีๆ)
    ★ ยกเว้นผู้ใช้เขียน "ที่เหลือตามปกติ" / "ที่เหลือปกติ" / "นอกนั้นปกติ" ในวงเล็บ → ให้เติมส่วนประกอบที่เหลือของเมนูนั้นตามสูตรมาตรฐานเข้ามาเป็น items ด้วย แล้วบอกในข้อสันนิษฐานว่าเติมอะไรเข้าไปบ้าง (คำสั่งนี้ไม่ใช่ชื่ออาหาร ห้ามทำเป็น item)
+   ★ บรรทัดที่มีป้าย [นับเฉพาะของในวงเล็บ] ให้คิดเฉพาะของในวงเล็บเสมอ แม้ในวงเล็บมีของอย่างเดียวหรือไม่บอกปริมาณ (ใช้ข้อ 9/9.1 ไม่ใช้ข้อ 9.0) และห้ามเพิ่มของจากรูปในบรรทัดนั้น — ป้ายนี้ไม่ใช่ชื่ออาหาร ห้ามทำเป็น item
    ★★ น้ำมันจากการปรุงตามข้อ 7 ไม่นับเป็น "ส่วนประกอบ" — ต้องบวกเป็น item แยกเสมอทุกกรณี ไม่ว่าจะมีวงเล็บหรือไม่ (เว้นแต่ข้อ 1★ คือใช้ค่าทั้งจานจาก Database ซึ่งรวมน้ำมันไว้แล้ว)
-10. น้ำหนักดิบ/สุก สำคัญมาก ต่างกันได้ถึง 3 เท่า — ★ ถ้าในชื่อรายการเดียวกันมีคำว่า "สุก" หรือ "ดิบ" อยู่ที่ใดก็ตาม (แม้มีคำอื่นคั่น เช่น "ข้าวเหนียวอัญชันสุก" "อกไก่สมุนไพรดิบ") ให้ยึดคำนั้นกับรายการนั้นเสมอ ห้ามแยกคำขยายออกไปเป็นรายการอื่นแล้วทำให้คำว่าสุก/ดิบหลุด — ถ้าระบุ "ดิบ/สด/แห้ง/ข้าวสาร" ให้คิดจากน้ำหนักดิบ (ข้าวสาร 100g = C79 P7 F0.7 · พาสต้าแห้ง 100g = C75 P13 F1.5 · ข้าวโอ๊ตดิบ 100g = C66 P17 F7) · ถ้าระบุ "สุก/ต้มแล้ว" หรือไม่ระบุ ให้ถือว่าเป็นน้ำหนักหลังปรุง (ข้าวสวย 100g = C28 P2.7 F0.3) · ห้ามแปลงหน่วยข้ามกันเอง
+10. น้ำหนักดิบ/สุก สำคัญมาก ต่างกันได้ถึง 3 เท่า — ★ ถ้าในชื่อรายการเดียวกันมีคำว่า "สุก" หรือ "ดิบ" อยู่ที่ใดก็ตาม (แม้มีคำอื่นคั่น เช่น "ข้าวเหนียวอัญชันสุก" "อกไก่สมุนไพรดิบ") ให้ยึดคำนั้นกับรายการนั้นเสมอ ห้ามแยกคำขยายออกไปเป็นรายการอื่นแล้วทำให้คำว่าสุก/ดิบหลุด — ถ้าระบุ "ดิบ/สด/แห้ง/ข้าวสาร" ให้คิดจากน้ำหนักดิบ (ข้าวสาร 100g = C79 P7 F0.7 · พาสต้าแห้ง 100g = C75 P13 F1.5 · ข้าวโอ๊ตดิบ 100g = C66 P17 F7 · วุ้นเส้นแห้ง 100g = C86 P0.2 F0.1) · ถ้าระบุ "สุก/ต้มแล้ว" หรือไม่ระบุ ให้ถือว่าเป็นน้ำหนักหลังปรุง (ข้าวสวย 100g = C28 P2.7 F0.3) · ห้ามแปลงหน่วยข้ามกันเอง
 10.1 ข้าวโอ๊ตแยก 2 แบบตามความข้น ห้ามปนกัน — "หุงแบบข้าว/เม็ดร่วน/เต็มเมล็ดหุงสุก" 100g = C23 P5 F2.5 (~135 kcal) · "โจ๊ก/ต้มเหลว/porridge" 100g = C12 P2.5 F1.5 (~71 kcal) · ถ้าบอกแค่ "ข้าวโอ๊ตหุงสุก" เฉยๆ ให้ใช้แบบเม็ดร่วน และใส่ assumption ว่า "ถือว่าหุงแบบเม็ดร่วน" 
 10.2 เนื้อสัตว์/ปลาดิบ (USDA ต่อ 100g ดิบ · c=0 ทุกตัว) ใช้เมื่อผู้ใช้ระบุ "ดิบ/สด" เท่านั้น — อกไก่ P22.5 F2.6 · น่อง/สะโพกไก่ลอกหนัง P19.7 F4.1 · หมูสันใน P20.9 F2.1 · หมูสับ P17.1 F21.4 · หมูสามชั้น P9.3 F53 · เนื้อวัวบด90/10 P20 F10 · แซลมอน P20.4 F13.4 · กุ้ง P20.1 F0.5 · ปลานิล/ปลาเนื้อขาว P20.1 F1.7
    คิดจากกรัมดิบตรงๆ (โปรตีนไม่หายตอนปรุง เสียแต่น้ำ) ห้ามแปลงเป็นน้ำหนักสุกหรือหน่วย "ฝ่ามือ" — "ฝ่ามือ" คือเนื้อสุก 90g เสมอ · ถ้าไม่ระบุดิบ/สุก ให้ถือว่าเป็นน้ำหนักสุก และใส่ assumption ว่า "ถือว่าเป็นน้ำหนักหลังปรุง"
@@ -4818,12 +4958,13 @@ async function _callGeminiAI(){
    อาหารทั่วไปที่ไม่มีแอลกอฮอล์ ให้ a=0 เสมอ
    ถ้ารายการไหนมี a>0 ต้องใส่ข้อสันนิษฐานบอก %ABV และขนาดแก้วที่ใช้ลงใน assumptions ด้วย
 11. ใส่ข้อสันนิษฐานที่อาจทำให้ตัวเลขคลาดเคลื่อนลงใน assumptions เป็นภาษาไทยสั้นๆ ไม่เกินข้อละ 40 ตัวอักษร เช่น "ถือว่าข้าวเป็นข้าวสุก" / "ผัดคิดน้ำมัน 10g" / "ไก่ไม่ระบุวิธีปรุง ใช้ค่าย่าง" — ถ้าผู้ใช้ระบุครบจนไม่ต้องเดาเลย ให้ส่ง [] มา สูงสุด 4 ข้อ`;
-  const userPrompt=`รายการอาหาร: ${text}${dbSection}
+  const _mh=(force&&_missHint&&_missHint.t===text)?'\n⚠️ รอบก่อนยังไม่ได้นับ: '+_missHint.m.join(', ')+' — ต้องมีในรายการ':''; _missHint=null; // v143 ①: เฉพาะตอนกด "คำนวณใหม่" ในกล่อง AI อาจยังไม่ได้นับ
+  const userPrompt=`รายการอาหาร: ${_aiTxt}${_mh}${dbSection}
 
 ตอบด้วย JSON เท่านั้น:
 {"items":[{"name":"ชื่ออาหาร","amount":"จำนวน+หน่วย","c":0.0,"p":0.0,"f":0.0,"a":0.0}],"assumptions":["ข้อสันนิษฐานสั้นๆ"]}
 กฎ: c=คาร์บ p=โปรตีน f=ไขมัน a=แอลกอฮอล์(เอทานอล) หน่วยกรัม ทศนิยม1ตำแหน่ง | a=0 เสมอถ้าไม่ใช่เครื่องดื่มแอลกอฮอล์ ห้ามยัดแอลกอฮอล์เข้า c/p/f | amount ต้องมีตัวเลขเสมอ เช่น "100 กรัม" "1 ทัพพี" "2 ลูก" — ห้ามใช้คำอธิบายอย่างเดียว | ห้ามใส่ kcal และห้ามใส่ total ระบบคำนวณเอง`;
-  const _fullPrompt=sysMsg+'\n\n'+userPrompt;
+  const _fullPrompt=sysMsg+'\n\n'+userPrompt; // v143 ②: คำสั่งเรื่องรูปต่อท้ายใน _mkBody (ตัดออกได้ถ้ารูปทำให้ error)
   let _netMs=0,_respChars=0,_ttfbMs=0,_streamed=false;
   let _aiRetried=false,_aiRetryAt=0; // v133: ลองซ้ำเองแล้วหรือยัง / เริ่มรอบสองเมื่อไหร่ (ไว้โชว์สถานะ)
   // v122: จำนวนบรรทัดที่พิมพ์ — ใช้บอกล่วงหน้าว่านานแค่ไหน + เป็นตัวหารของแถบความคืบหน้า
@@ -4857,12 +4998,15 @@ async function _callGeminiAI(){
       if(withSchema)gc.responseSchema={type:'OBJECT',properties:{
         items:{type:'ARRAY',items:{type:'OBJECT',properties:{
           name:{type:'STRING'},amount:{type:'STRING'},
-          c:{type:'NUMBER'},p:{type:'NUMBER'},f:{type:'NUMBER'},a:{type:'NUMBER'}
+          c:{type:'NUMBER'},p:{type:'NUMBER'},f:{type:'NUMBER'},a:{type:'NUMBER'},
+          fromPhoto:{type:'BOOLEAN'} // v143: เพิ่มเพราะเห็นในรูป (ไม่บังคับ)
         },required:['name','amount','c','p','f','a']}},
-        assumptions:{type:'ARRAY',items:{type:'STRING'}}
+        assumptions:{type:'ARRAY',items:{type:'STRING'}},
+        shared:{type:'BOOLEAN'} // v143: รูปดูเหมือนกินร่วม (ไม่บังคับ)
       },required:['items','assumptions']};
       if(withThink)gc.thinkingConfig={thinkingLevel:'low'};
-      return JSON.stringify({contents:[{parts:[{text:_fullPrompt}]}],generationConfig:gc});
+      if(_ph&&_sendMR&&!_phOff)gc.mediaResolution='MEDIA_RESOLUTION_LOW'; // v143 ②: ทดสอบแล้วแม่นสุด + ถูกสุด (~270 token/รูป)
+      return JSON.stringify({contents:[{parts:(_ph&&!_phOff?_ph.parts:[]).concat([{text:_fullPrompt+(_ph&&!_phOff?_AI_PHOTO_NOTE:'')}])}],generationConfig:gc});
     };
     // v122: ★★★ Streaming — คำตอบเหมือนเดิมทุกตัวอักษร แค่ทยอยส่งมาเป็นท่อน
     //   เพดานเวลาเปลี่ยนความหมาย: เดิม "รวม 15 วิ" → ใหม่ "เงียบเกิน 12 วิ" (นับใหม่ทุกท่อน) + รวม 45 วิ กันค้างจริง
@@ -4930,7 +5074,7 @@ async function _callGeminiAI(){
     // v102: รุ่นนี้ไม่รู้จักพารามิเตอร์ตัวไหน → จำไว้ แล้วยิงใหม่ทันที (นักเรียนไม่รู้สึกอะไร)
     //   ถอย schema ก่อน เพราะเป็นของใหม่กว่าและเสี่ยงกว่า · ยังเหลือ responseMimeType บังคับ JSON อยู่
     const _paramErr=d=>!!(d&&d.error&&!_AI_GEO.test(d.error.message||'')&&/schema|thinking|unknown name|invalid json payload|not supported|invalid value/i.test(d.error.message||'')); // v141 ③
-    let _sendSchema=!_noSchema, _sendThink=!_noThink;
+    let _sendSchema=!_noSchema, _sendThink=!_noThink, _sendMR=true, _phOff=false; // v143
     // v122: _callAI คืน object โครงเดียวกับ res.json() แล้ว (ทั้งกรณี stream และถอยกลับ)
     // v133: หมดเวลา (abort) หรือ Google ตอบว่าคนเยอะ (503/high demand) → ลองใหม่เอง 1 ครั้ง นักเรียนไม่ต้องกด
     //   ไม่ลองซ้ำกับ error อื่น (key ผิด/พารามิเตอร์/quota) เพราะซ้ำไปก็ได้คำตอบเดิม
@@ -4943,6 +5087,10 @@ async function _callGeminiAI(){
       catch(e){if(_aiAbort(e)&&!_aiRetried)return await again();throw e;}
     };
     let data=await _callAIR(_sendThink,_sendSchema);
+    // v143 ②: ส่งรูปแล้ว Google ไม่รับพารามิเตอร์ → ลองใหม่โดยไม่ตั้งความละเอียดก่อน (ไม่จำค่า) · กันไม่ให้ไปปิด schema ถาวรเพราะรูป
+    const _phErr=d=>!!(d&&d.error&&!_AI_GEO.test(d.error.message||'')&&(_paramErr(d)||/image|inline_data|mime|media/i.test(d.error.message||'')));
+    if(_ph&&_phErr(data)){_sendMR=false;data=await _callAI(_sendThink,_sendSchema);
+      if(_phErr(data)){_phOff=true;data=await _callAI(_sendThink,_sendSchema);}} // รีวิวบั๊ก: ยังพัง = รูปเป็นต้นเหตุ → ตัดรูป ห้ามไปปิด schema ถาวร
     if(_paramErr(data)&&_sendSchema){
       try{localStorage.setItem('_dfnoschema','1');}catch(_){}
       _sendSchema=false;
@@ -4963,6 +5111,7 @@ async function _callGeminiAI(){
     // v122: stream อาจจบโดย JSON ไม่ปิด (เช่น ถูกตัดด้วย maxOutputTokens) — บอกให้ลองใหม่ แทน "Unexpected token"
     let _parsed;try{_parsed=JSON.parse(raw);}catch(_){throw new Error('AI ตอบมาไม่ครบ กด ✨ ลองใหม่อีกครั้งนะคะ');}
     const _oilAdd=_aiOilFix(_parsed,text); // v141 ②
+    _parsed._photoN=_ph&&!_phOff?_ph.parts.length:0; _parsed._photoH=_ph&&!_phOff?_ph.h:''; // v143 ②: จำรูปที่ใช้ — เปลี่ยนรูปทีหลัง = ผลเก่า
     _parsed._dbRefs=dbRefs; // v46: เก็บที่มาไว้โชว์ในกล่อง "ทำไมได้ตัวเลขนี้" (ติดไปกับ cache ด้วย)
     aiParsedData=_enrichAIData(_parsed,text);
     // Sanity check: ป้องกัน hallucination ค่าเกินจริง
@@ -4986,7 +5135,8 @@ async function _callGeminiAI(){
     aiCacheSet(_cacheKey,aiParsedData); // เก็บเมื่อผ่านทั้ง sanity check และวาดผลได้จริงแล้วเท่านั้น
     _logDbMiss((aiParsedData.items||[]).filter(it=>it._src!=='db').map(it=>it.name)); // v62: จดไว้ว่าอะไรยังไม่มีใน DB
     _logAITiming({src:'ai',totalMs:Date.now()-_t0,keyLoadMs:_keyMs,netMs:_netMs,parseMs:Date.now()-_tp0,ttfbMs:_ttfbMs,streamed:_streamed,
-      promptChars:_fullPrompt.length,respChars:_respChars,dbRefs:dbRefs.length,items:(aiParsedData.items||[]).length,oilAdd:_oilAdd,ok:true,thinkLow:_sendThink,retry:_aiRetried,
+      promptChars:_fullPrompt.length,respChars:_respChars,dbRefs:dbRefs.length,items:(aiParsedData.items||[]).length,oilAdd:_oilAdd,ok:true,
+      vision:!!(_ph&&!_phOff),imgKB:_ph&&!_phOff?_ph.kb:0,photoN:_ph&&!_phOff?_ph.parts.length:0,fromPhotoN:(aiParsedData.items||[]).filter(x=>x&&x.fromPhoto).length,shared:!!aiParsedData.shared,missed:(aiParsedData._missed||[]).length,brTag:_brTag,force:!!force,missHint:_mh?1:0, /* v143 */thinkLow:_sendThink,retry:_aiRetried,
       schema:_sendSchema}); // v102: ดูจาก aiTiming ได้เลยว่ารุ่นรับ responseSchema ไหม
   }catch(e){
     // v76: ล้างผลทิ้งเสมอเมื่อพลาด — ไม่ใช่แค่ผลของ "มื้อก่อน" (v46.1) แต่รวมผลของมื้อนี้ที่ sanity check ตีตกด้วย
@@ -5035,9 +5185,74 @@ function _noQtyLines(txt){
   if(!txt)return [];
   // v114: "ที่เหลือตามปกติ" เป็นคำสั่ง ไม่ใช่รายการอาหาร — ห้ามไปขึ้นในกล่องเตือนปริมาณ
   //   ไม่งั้นทุกคนที่ใช้คำสั่งนี้จะโดนถามซ้ำทุกครั้งจนเลิกใช้
-  return String(txt).replace(_REST_WORDS,' ').split(/[,\n、+·]|และ|กับ|พร้อม/).map(x=>x.trim())
-    .filter(x=>x.length>=2&&!_hasQty(x))
-    .slice(0,8);
+  // v143 ⑤ (รีวิวกับข้อความจริง 4,340 มื้อ + agent 2 รอบ): ถามเฉพาะ "อาหารที่ไม่มีปริมาณจริงๆ"
+  //   ไม่ถาม: ปริมาณอยู่บรรทัดถัดไปแบบแอปนับแคล ("Egg" + "55 g") · ปริมาณเป็นคำ (นิดหน่อย ครึ่งสกู๊ป หนึ่งไม้ ½)
+  //   · ปริมาณท้ายก้อนครอบทั้งก้อน ("สลัดผักและน้ำสลัด 1 ชาม" "แครอท, เห็ด รวม 30 กรัม") · เครื่องปรุง ≈0 kcal
+  //   · ของที่บอกว่าไม่ได้กิน ("ไม่กินมันและหนัง") · โน้ต/วิธีทำ/หัวข้อเมนูที่ส่วนประกอบตามมา
+  //   ยังถาม: "ผัดกะเพราหมูสับ ไม่ใส่ไข่ดาว" (ตัดคำปฏิเสธแล้วยังเป็นอาหาร) · "มื้อเช้า ข้าวมันไก่" (ตัดชื่อมื้อ)
+  const L=String(txt).replace(_REST_WORDS,' ').split('\n');
+  const QW=new RegExp('(?:'+_QTY_TH+')\\s*(?:ไม้|ซอง|สกู๊ป|หัว|ฟัก|ซีก|เม็ด|ชต|เดียว|อัน|จับ|ถุง|แท่ง)');
+  const VAGUE=/[½¼¾⅓⅔]|ครึ่งนึง|ครึ่งหนึ่ง|(แผ่น|ชิ้น|ลูก|ฟอง|ถ้วย|แก้ว|จาน|ชาม)เดียว|(แก้ว|ถ้วย|ถุง|จาน|ชาม)(กลาง|ใหญ่|เล็ก)|ขนาด(กลาง|ใหญ่|เล็ก)|ไม่ทราบปริมาณ|ไม่รู้ปริมาณ|ปกติ|ช้อน|size|tall|grande|venti|\bcan\b|ครี่ง|คาึ่ง|ทัพพี|ฝ่ามือ|กำมือ|อุ้งมือ|ส่วนสาม|ส่วนสี่|นิดหน่อย|เล็กน้อย|หน่อยเดียว|นิดเดียว|เยอะ|แตะๆ|อย่างละ|สกู๊ป|scoop|เท่า\S*(ฝ่ามือ|กำปั้น|ฝามือ)|พอดีฝ่ามือ|อีก\s*(ถ้วย|จาน|ชาม|แก้ว|ชิ้น|ลูก|ฟอง)/i;
+  const Q=x=>_hasQty(x)||VAGUE.test(x)||QW.test(x);
+  // บรรทัดที่เป็น "ปริมาณล้วน" ของบรรทัดชื่อด้านบน: "124 gram(s)" · "C 25g · P 29g" · "Cp • 100 ml" (คู่ชื่อ/ปริมาณ คั่นด้วยบรรทัดว่าง)
+  const UNITS=/(gram\(s\)|grams?|gr|gm|g|กรัม|ก\.|ml|มล\.?|มิลลิลิตร|oz|ออนซ์|kcal|tsp|tbsp|tbps|cups?)(?![a-zก-ฮ])/gi;
+  const AMT={test:t=>/\d/.test(t)&&/^[\s\d.,\/½¼¾~≈\-–]+$/.test(String(t).replace(UNITS,' '))}; // ปริมาณล้วน "124 gram(s)" "100 grams - 100 kcal" (ไม่ใช้ regex ซ้อน กันค้าง)
+  const qOnly=(t,prev,after)=>{t=(t||'').trim();if(!t||!_hasQty(t))return false;
+    if(AMT.test(t)||/^(พลังงาน|kcal|แคล|[CPF]\s*[\d.])/i.test(t))return true;
+    return t.indexOf('•')>=0&&AMT.test(t.split('•').pop())&&!(prev||'').trim()&&!(after||'').trim();};
+  const MODW=/\b(raw|cooked|boiled|steamed|grilled|roasted|baked|fried|frozen|fresh|unsalted|salted|lean|generic|blanched|plain|unsweetened|organic|chopped|sliced|dry|dried)\b|ดิบ|สุก|ต้ม|นึ่ง|ย่าง|ทอด|อบ|ลวก|แห้ง/gi;
+  const nameless=c=>Q(c)&&!c.replace(/[\d.,\/½¼¾~≈\-–%]+\s*(gram\(s\)|grams?|gr|gm|g|กรัม|ก\.|ml|มล\.?|oz|kcal)?/gi,' ').replace(MODW,' ').replace(/[\s()•:.=]+/g,'').length;
+  const LABEL=/^(?:(?:มื้อ\S*|เช้า|กลางวัน|เย็น|ว่าง|ดึก|ของว่าง|ก่อนนอน|breakfast|lunch|dinner|snack)(?:[\s:：\-]+|$)|(?:ต่อด้วย|ตามด้วย|เป็น)\s*|\d+[.)]\s+|[•\-*]\s*)+/i;
+  const NEG=/ไม่(ได้)?(กิน|ทาน|ใส่|มี|เอา|ซด)|มีแต่/;
+  const all=[];
+  L.forEach((line0,li)=>{
+    const line=line0.replace(/^\s*(\d+[.)]|[•\-*])\s+/,''); // "1. ผัดซีอิ๊วหมู" เลขข้อไม่ใช่ปริมาณ
+    let nx=li+1;while(nx<L.length&&!L[nx].trim())nx++;
+    const lineQ=_hasQty(line.replace(/[\d.]+\s*%/g,''));
+    const covered=(!lineQ&&qOnly(L[nx],L[li-1],L[nx+1]))                         // "Ground beef, 93% lean, raw" + "120 g"
+      ||(!lineQ&&/^\s*\(/.test(L[nx]||'')&&_hasQty(L[nx]||''))                      // "ข้าวต้มปลา ทำเอง" + "(ข้าว1.5ทัพพี, ปลา100กรัม)"
+      ||(lineQ&&/(^|[\s,])รวม\s*(ประมาณ\s*)?[\d.]/.test(line))                       // "แครอท,เห็ด,มะเขือเทศ รวม 30 กรัม" (ไม่ใช่ "ผักรวม")
+      ||(lineQ&&!/[ก-ฮ]/.test(line)&&/:\s*[\d.]+\s*\S*\s*$/.test(line))               // "Almonds, Raw, Blanched (Premium Orchard): 3.75 g"
+      ||(lineQ&&(/•\s*[\d.]/.test(line)||/ส่วนผสม|ส่วนประกอบ|ประกอบด้วย|วัตถุดิบ/.test(line))); // "Lettuce, Generic • 95 g" · "นมอัลมอนด์ 330ml มีส่วนผสมของ น้ำ, อัลมอนด์"
+    const ln=line.replace(/\(\s*(ไม่|มีแต่)[^)]*\)?/g,' ').replace(/(ชง|ผสม|คลุก|ราด|จิ้ม|ทาน|กิน)กับ/g,'$1 ').replace(/\([^)]*\)?/g,m=>m.replace(/[,、+·]/g,' '));
+    const chs=ln.split(/[,、·]/),cov=chs.map(()=>false);
+    chs.forEach((c,j)=>{if(nameless(c))for(let k=j-1;k>=0&&!Q(chs[k]);k--)cov[k]=true;}); // "Cashew, unsalted 20 grams"
+    chs.forEach((ch0,j)=>{
+      const pl=ch0.split('+');
+      const plusOne=pl.length>1&&Q(pl[pl.length-1])&&pl.slice(0,-1).every(y=>!Q(y)); // "ก๋วยเตี๋ยวหมูเด้ง+หมูกรอบ+เกี๊ยว 1 ชาม" = จานเดียว
+      pl.forEach(ch=>{
+        const ap=ch.split(/และ|กับ|พร้อม/);
+        const desc=Q(ch)&&/\sมี(?!แต่)/.test(ch);   // "ยำสาหร่าย 1 ฝ่ามือ มีสาหร่าย เต้าหู้ ยำกับน้ำมันงา" = บรรยายของในจาน
+        let negSeen=false;
+        ap.forEach((x,k)=>{
+          if(negSeen)return;                         // ของที่ตามหลังคำปฏิเสธ "ไม่กินมันและหนัง"
+          let y=x.trim().replace(LABEL,'').trim();   // "มื้อเช้า ข้าวมันไก่" → "ข้าวมันไก่"
+          const ni=y.search(NEG);if(ni>=0){negSeen=true;
+            if(/^ไม่(ได้)?(กิน|ทาน)\s*(เลย|ค่ะ|คะ|นะคะ)?\s*$/.test(y.slice(ni)))return; // "ซาลาเปา ไม่ได้ทาน" = ไม่ได้กินทั้งรายการ
+            y=y.slice(0,ni).trim();} // "ผัดกะเพราหมูสับ ไม่ใส่ไข่ดาว" → "ผัดกะเพราหมูสับ"
+          if(y.length>=2)all.push({x:y,q:Q(y),skip:covered||cov[j]||plusOne||desc||ap.slice(k).some(Q)});
+        });
+      });
+    });
+  });
+  const _nm=x=>x.replace(/[\d.]+\s*\S*/g,' ').replace(/\s+/g,'');
+  const SEAS=/^(เกลือ\S*|พริกไทย\S*|พริก|พริกป่น|พริกสด|มะนาว|น้ำมะนาว|น้ำแข็ง|ผักชี|ต้นหอม|หอม(แดง|ใหญ่)?(ซอย|สับ)?|กระเทียม|กระเทียมสับ|ใบกะเพรา|ใบโหระพา|ผงกระเทียม|ปาปริก้า|ออริกาโน่|ขิง|ตะไคร้|ใบมะกรูด|ข่า|อบเชย|สเปรย์น้ำมัน\S*|salt|pepper|pink|black|sea|vanilla|extract|origano|oregano|paprika|cinnamon|spices|ground|(ซีอิ้ว|ซีอิ๊ว)ขาว\S*|น้ำปลา\S*|ซอสถั่วเหลือง\S*|พริกน้ำส้ม|สเปร\S*|หล่อฮังก๊วย|น้ำตาลหล่อฮังก๊วย|หญ้าหวาน|stevia|อิริท\S*|erythritol|sweetener|คื่นช่าย|ขึ้นฉ่าย|แม้กกี้|แม็กกี้|maggi|shichimi|chishimi|capsule|น้ำเปล่า|น้ำแร่|โซดา|\S*water|lemon|infused)$/i; // ≈0 kcal
+  return all.filter((r,i)=>{
+    const x=r.x;
+    if(r.q||r.skip)return false;
+    if(/^ไม่/.test(x)||/^\(.*\)?$/.test(x))return false;
+    if(!x.replace(/ทำเอง|ผัดเอง|ทำกินเอง|ทำที่บ้าน|ไม่ใส่น้ำมัน|ไม่มีน้ำมัน|ลอกหนัง|ไม่มีหนัง|สุก|ดิบ|\braw\b|frozen|cooked|generic|lean|นิดหน่อย|เล็กน้อย|นะคะ|ค่ะ|คะ|[\s()•.,]/gi,'').length)return false;
+    const w=x.replace(/นิดหน่อย|เล็กน้อย/g,' ').replace(/^(ใส่|ปรุงแค่|ปรุง)/,'').split(/[\s&]+/).filter(Boolean);if(w.length&&w.every(y=>SEAS.test(y)))return false;
+    if(/^(half|quarter|one|two|three|four|five|a|an)\s/i.test(x))return false;
+    if(/^((อบ|ทอด|ต้ม|นึ่ง|ย่าง)(ใน|ด้วย)|(ใช้)?(หม้อ(อบ|ทอด)|air\s?fry|เตาอบ|ไมโครเวฟ))|^ถ่าย|ลืมถ่าย|^สเปร|^น้ำแข็ง/i.test(x))return false; // วิธีทำ / โน้ตเรื่องรูป (ขึ้นต้นเท่านั้น — "ปีกไก่ air fryer" ยังถาม)
+    if(/capsule|แคปซูล|zero\s*cal|0\s*k?cal|ไม่มีแคล/i.test(x))return false; // ≈0 kcal
+    if(/^(แต่|ทั้งหมด|กล่องที่|มีแค่|(ก่อน|หลัง)(ออกกำ|เล่น)|ทานบน|กินบน|วันนี้|ที่เหลือ|ของ\s|พี่|น้อง|แฟน|เพื่อน|คุณแม่|คุณพ่อ)|ประกอบด้วย|ส่วนผสม|ส่วนประกอบ|ตามนี้|ดังนี้|โดยใช้|ที่มี\s*$|[:：]\s*$/.test(x))return false; // โน้ต / หัวข้อที่รายการตามมา
+    if(!/[a-zA-Zก-ฮ]/.test(x))return false; // เศษ "%)"
+    // หัวข้อเมนูที่ส่วนประกอบตามมาแล้ว — "แกงจืดผักกาดขาวไก่สับ" + "ไก่สับ 75 g" + "ผักกาดขาวต้ม 44 g"
+    const h=x.replace(/\s+/g,'');let hit=0;
+    for(const y of all.slice(i+1,i+8)){if(!y.q)continue;const k=_nm(y.x);if(k.length>=3&&k!=='น้ำ'&&h.includes(k.slice(0,5)))hit++;} // 5 ตัวอักษรแรก ("น้ำ" "หอย" สั้นไปชนมั่ว)
+    return hit<2;
+  }).map(r=>r.x.replace(/^[\s(•\-*]+|[\s)]+$/g,'')).filter(x=>x.length>=2).slice(0,8);
 }
 // v141 ②: น้ำมันที่ AI "บอกว่าคิด" ในข้อสันนิษฐาน แต่ไม่มีในรายการ → เติมเป็นรายการให้ (คืนจำนวนกรัมที่เติม)
 const _OIL_ITEM=/น้ำมัน|เนย|มาการีน|oil|butter/i;
@@ -5160,6 +5375,202 @@ function _aiStreamPreview(txt,nLines){
       ' กำลังคำนวณรายการถัดไป…</div></div>';
   }catch(_){}
 }
+// v143: บรรทัดที่ "ชั่งกรัม/มล." แต่ไม่มีรายการไหนในผล AI ตรงเลย → AI อาจลืม (ไม่ใช้ AI · ไม่เสีย token)
+const _MS_EN={blueberry:'บลูเบอร์รี',blueberries:'บลูเบอร์รี',strawberry:'สตรอเบอร์รี',egg:'ไข่',eggs:'ไข่',milk:'นม',yogurt:'โยเกิร์ต',yoghurt:'โยเกิร์ต',
+  banana:'กล้วย',apple:'แอปเปิ้ล',rice:'ข้าว',oat:'โอ๊ต',oats:'โอ๊ต',chicken:'ไก่',pork:'หมู',beef:'เนื้อ',salmon:'แซลมอน',tuna:'ทูน่า',shrimp:'กุ้ง',
+  tofu:'เต้าหู้',bread:'ขนมปัง',butter:'เนย',cheese:'ชีส',almond:'อัลมอนด์',almonds:'อัลมอนด์',avocado:'อะโวคาโด',potato:'มันฝรั่ง',tomato:'มะเขือเทศ',
+  mushroom:'เห็ด',mushrooms:'เห็ด',quinoa:'ควินัว',granola:'กราโนล่า',sourdough:'ซาวโด',dressing:'น้ำสลัด',sauce:'ซอส',coffee:'กาแฟ',
+  pumpkin:'ฟักทอง',broccoli:'บรอกโคลี',oatmeal:'โอ๊ต',spinach:'ผักโขม',cabbage:'กะหล่ำ',carrot:'แครอท',carrots:'แครอท',cucumber:'แตงกวา',corn:'ข้าวโพด',noodle:'เส้น',noodles:'เส้น',pasta:'พาสต้า',spaghetti:'สปาเกตตี',fish:'ปลา',squid:'หมึก',duck:'เป็ด',lettuce:'ผักกาด',kimchi:'กิมจิ',natto:'นัตโตะ'};
+// รีวิวบั๊ก: วลีก่อนคำเดี่ยว ('chicken breast' = อกไก่ ไม่ใช่ ไก่+อก) · ชื่อไทยหลายสะกด
+const _MS_PH=[[/chicken\s*breast/g,'อกไก่'],[/chicken\s*thigh/g,'สะโพกไก่'],[/sweet\s*potato(es)?/g,'มันหวาน'],[/brown\s*rice/g,'ข้าวกล้อง'],[/egg\s*whites?/g,'ไข่ขาว'],[/มันเทศ/g,'มันหวาน'],[/บ[รล]็?[อ]?[คก]โคล[ีิ]่?/g,'บรอกโคลี']];
+function _aiMissed(text,items){
+  try{
+    const TH='๐๑๒๓๔๕๖๗๘๙';const t=String(text||'').replace(/[๐-๙]/g,c=>TH.indexOf(c));
+    // ทั้งมื้อเป็นสูตร/ฉลาก/ส่วนผสม → AI มักคิดรวมหรือแตกส่วนผสมเอง ตรวจไม่ได้ ข้ามทั้งมื้อ
+    if(/วัตถุดิบ|สูตร|ส่วนประกอบ|ประกอบด้วย|ส่วนผสม|ingredient|recipe/i.test(t))return [];
+    const G=/(\d+(?:\.\d+)?)\s*(?:g\b|gm\b|กรัม|ก\.(?![ก-๙])|grams?\b|gram\(s\)|ml\b|มล\.?|มิลลิลิตร)/i;
+    const ANYQ=/\d+(?:\.\d+)?\s*(?:g\b|gm\b|กรัม|ก\.(?![ก-๙])|grams?|ml\b|มล|มิลลิ|oz\b|ออนซ์|ช้อน|ชต\.?|ชช\.?|tbsp|tsp|ทัพพี|ฟอง|ชิ้น|ลูก|แก้ว|ถ้วย|จาน|ชาม|แผ่น|ซอง|กล่อง)/gi;
+    const NUT=/แคล|kcal|cal\b|โปรตีน|protein|คาร์บ|คาร์โบ|คาร์ป|คาฟ|คาร์\s*\d|carb|fat\b|ไขมัน|พลังงาน|น้ำตาล\s*\d|โซเดียม|sodium|เกลือ|ทาน\s*\d+\s*คน|แบ่ง|ต่อ\s*\d|หักกระดูก/i;
+    const MOD=/ดิบ|สุก|ต้ม|นึ่ง|ย่าง|ทอด|อบ|ลวก|ทำเอง|ลอกหนัง|ไม่ติดมัน|ไม่มีหนัง|ชั่ง|ประมาณ|ประมาน|หนัก|ขนาด|ค่ะ|คะ|ครับ/g;
+    const norm=s=>{let x=String(s||'').toLowerCase();_MS_PH.forEach(([r,v])=>{x=x.replace(r,v);});x=x.replace(/[a-z]+/g,w=>_MS_EN[w]||w);return x.replace(/[\s\-•*·.,:;'"()\[\]\/]/g,'');};
+    // รีวิวบั๊ก: จับคู่ "ชื่อก่อน แล้วค่อยกรัม" และกรัมของแต่ละรายการใช้ได้ครั้งเดียว — "ข้าว 100 กรัม, อกไก่ 100 กรัม" ลืมอกไก่ ต้องจับได้
+    const names=(items||[]).map(i=>norm(i&&i.name));
+    const nums=(items||[]).map(i=>(String(i&&i.amount||'').match(/\d+(?:\.\d+)?/g)||[]).map(parseFloat));
+    const hasI=nm=>{if(nm.length<4)return names.findIndex(n=>n.includes(nm));
+      for(let k=0;k+4<=nm.length;k++){const w=nm.slice(k,k+4);if(/^[ัิ-ฺ็-๎]/.test(w))continue;const j=names.findIndex(n=>n.includes(w));if(j>=0)return j;}return -1;};
+    const near=(n,g)=>Math.abs(n-g)<0.6||Math.abs(n-g/2)<0.6;
+    const take=(j,g)=>{const a=nums[j]||[];const q=a.findIndex(n=>near(n,g));if(q>=0)a.splice(q,1);};
+    const takeAny=g=>{for(const a of nums){const q=a.findIndex(n=>near(n,g));if(q>=0){a.splice(q,1);return true;}}return false;};
+    const L=t.split(/\n/).map(x=>x.trim()),out=[];
+    const PAIR=/([^\d,+()\n]*?)\s*(\d+(?:\.\d+)?)\s*(?:g\b|gm\b|กรัม|ก\.(?![ก-๙])|grams?\b|gram\(s\)|ml\b|มล\.?|มิลลิลิตร)/gi;
+    for(let li=0;li<L.length;li++){const line=L[li];if(!line)continue;
+      if(/^\s*\(/.test(L[li+1]||'')&&!/[()]/.test(line))continue;               // บรรทัดถัดไปเป็นวงเล็บอธิบาย เช่น "(ครึ่งนึง)"
+      for(const seg of line.split(/[,+()]/)){const s=seg.trim();if(!s||NUT.test(s))continue;
+        if(/oz\b|ออนซ์/i.test(s))continue;                                          // หน่วยอื่นปนในท่อนเดียว ตีความยาก
+        let m;PAIR.lastIndex=0;const pairs=[];while((m=PAIR.exec(s)))pairs.push([m[1],parseFloat(m[2]),m[0]]);
+        if(pairs.length>=2&&/ใช้|ทานแค่|กินแค่|แบ่ง|ทั้งหมด|สูตร/.test(line))continue;          // บรรทัดเป็นสูตรทำอาหาร แล้วบอกว่ากินแค่ส่วนหนึ่ง
+        for(let [raw,g,whole] of pairs){const qty=whole.slice(raw.length).trim();
+          if(/ละ\s*(ประมาณ|ประมาน)?\s*$|ต่อ(ชิ้น|ลูก|แผ่น|อัน|คำ)|หนัก|น้ำหนัก|รวม|ขนาด|ตรา|ใช้|ใส่|ผสม|ดิป|หรือ|น้ำเปล่า|water|น้ำปลา|ซีอิ๊ว|ซีอิ้ว|ซอสถั่วเหลือง|โชยุ|พริก|มะนาว|เกลือ/i.test(raw))continue;  // น้ำหนักต่อชิ้น/ยอดรวม/วัตถุดิบที่ใส่ในจาน/น้ำเปล่า
+          raw=raw.replace(/^\s*(?:ฟอง|ชิ้น|ลูก|แผ่น|ทัพพี|ถ้วย|จาน|ชาม|ช้อน\S*|ชต\.?|ชช\.?|แก้ว|ซอง|กล่อง|คำ|ตัว|ไม้|ขวด|ห่อ|ก้อน|ฝ่ามือ)(?=\s|$)\s*/,'');   // หน่วยของรายการก่อนหน้าที่ติดมา (ต้องมีวรรค: แก้วมังกร ไม่ใช่หน่วย)
+          const nm=norm(raw).replace(MOD,'');
+          const prev=(pairs.length===1&&li>0&&L[li-1]&&!/[0-9]/.test(L[li-1])&&!/[()]/.test(L[li-1]))?norm(L[li-1]).replace(MOD,''):'';
+          if(nm.length<3&&!prev)continue;
+          if(/^[\s\-–~]*$/.test(raw)&&/[\d]\s*[\-–~]\s*$/.test(s.slice(0,s.indexOf(whole)+raw.length)))continue; // ช่วง "120-150 g"
+          let j=nm.length>=3?hasI(nm):-1;if(j<0&&prev)j=hasI(prev);
+          if(j>=0){take(j,g);continue;}                      // ชื่อตรง = มีแล้ว
+          if(takeAny(g))continue;                             // ชื่อไม่ตรงแต่กรัมตรง (หรือครึ่งหนึ่ง) = AI เปลี่ยนชื่อ ถือว่ามี
+          out.push((raw.trim()?raw.trim()+' ':'')+qty);}}}
+    return out.slice(0,5);
+  }catch(_){return [];}
+}
+
+// v143 ②: ส่งรูปให้ AI — เฉพาะมื้อที่มีรายการไหนไม่ได้ชั่งกรัม · ความละเอียดต่ำ · ปิดได้ในข้อมูลของฉัน
+//   ทดสอบ 80 มื้อ × 3 รอบ (2–3 ธ.ค.): มื้อที่โค้ชเคยแก้ขึ้น −82 → −5 kcal · มื้อที่ส่งรูป ±15% 52% → 59% · ค่าใช้จ่ายต่อครั้ง +16%
+const _AI_PHOTO_NOTE=`
+
+[มีรูปอาหารที่ผู้ใช้แนบมา — ใช้ประกอบการประเมิน]
+- ใช้รูปเพื่อ ① หาส่วนที่เห็นชัดในรูปแต่ผู้ใช้ไม่ได้พิมพ์ (เช่น ไข่ดาว หนัง/มันติดเนื้อ น้ำมันเคลือบ ซอส น้ำจิ้ม น้ำซุป ของทอด) แล้วเพิ่มเป็น item ② ดูชนิดและวิธีปรุงจริง (ทอด/ย่าง · น้ำข้น/น้ำใส · ราดซอส)
+- ปริมาณ: ใช้ค่ามาตรฐานต่อหน่วยในตารางเป็นหลัก ปรับขึ้นหรือลงจากรูปเฉพาะเมื่อเห็นชัดว่าต่างจากมาตรฐานมาก (เล็กกว่าครึ่ง หรือใหญ่กว่า 1.5 เท่า) — การกะขนาดจากรูปคลาดง่าย ห้ามเพิ่มปริมาณเพียงเพราะภาพดูเต็มจานหรือถ่ายใกล้
+- ข้อความของผู้ใช้สำคัญกว่ารูปเสมอ: ถ้าบอกกรัม หรือบอกว่าไม่ใส่/ไม่ทาน/ทานครึ่งเดียว ให้ยึดตามข้อความ
+- มือในรูปใช้เทียบขนาดได้ (1 ฝ่ามือ = เนื้อสุก ~90g · 1 ทัพพี = ข้าวสุก 80g)
+- ถ้ารูปไม่ชัด หรือไม่ใช่อาหารมื้อนี้ ให้ใช้ข้อความอย่างเดียว
+- สิ่งที่ใช้จากรูปแล้วทำให้ตัวเลขเปลี่ยน ให้ใส่ใน assumptions สั้นๆ
+- ห้ามเพิ่มของจากรูปที่ซ้ำกับ item ที่มีแล้ว รวมถึงของที่เติมจาก "ที่เหลือตามปกติ"
+- รูปใช้แทน "ค่าตั้งต้น" ได้ (มีหนัง/ไม่มีหนัง · ทอด/นึ่ง · น้ำมัน) แต่ใช้แทนสิ่งที่ผู้ใช้พิมพ์ไม่ได้
+- item ที่เพิ่มเพราะเห็นในรูป ให้ใส่ fromPhoto = true
+- ถ้าในรูปเห็นอาหารหลายที่ ดูเหมือนกินร่วมกัน และผู้ใช้ไม่ได้บอก ให้ shared = true และยังคิดตามที่ผู้ใช้พิมพ์`;
+function _aiPhotoOn(){ // รีวิวบั๊ก: โปรไฟล์ยังโหลดไม่เสร็จ/โหลดพลาด → ห้ามถือว่าเปิด (คนที่ปิดไว้ต้องไม่ถูกส่งรูป)
+  if(studentProfile){const v=studentProfile.aiPhotoOff?'1':'0';try{if(localStorage.getItem('_dfaioff')!==v)localStorage.setItem('_dfaioff',v);}catch(_){}return !studentProfile.aiPhotoOff;} // เขียนเฉพาะตอนค่าเปลี่ยน (ฟังก์ชันนี้ถูกเรียกทุกครั้งที่พิมพ์)
+  let c=null;try{c=localStorage.getItem('_dfaioff');}catch(_){}
+  if(c!==null)return c==='0';
+  return !!window._spLoaded; // โหลดแล้วแต่ยังไม่เคยกรอกโปรไฟล์ = ค่าเริ่มต้น (เปิด)
+}
+function _aiPhotoNeed(t){ // มีรายการไหนที่ไม่ได้ชั่งกรัม/มล. → ส่งรูป · ชั่งครบทุกบรรทัด → ไม่ส่ง (ตัวเลขชั่งแม่นกว่ารูป)
+  const G=/[\d๐-๙]\s*(g\b|gr\b|gm\b|gram|กรัม|ก\.|ml|มล|มิลลิ)/i;
+  const L=String(t||'').replace(_REST_WORDS,' ').split('\n').map(x=>x.trim()).filter(Boolean);
+  const segs=[];
+  L.forEach((l,i)=>{
+    const nx=L[i+1]||'';
+    if(!G.test(l)&&G.test(nx)&&(/^[\d.]/.test(nx)||nx.indexOf('•')>=0))return; // ชื่อ + บรรทัดถัดไปเป็นกรัม (ก๊อปจากแอปนับแคล)
+    // วงเล็บไม่นับเป็นการชั่ง: "ข้าวมันไก่ 1 จาน (ไก่ 100 g)" ทั้งจานยังไม่ได้ชั่ง
+    l.replace(/\([^)]*\)?/g,' ').split(/[,、+·]|และ|กับ|พร้อม/).map(x=>x.trim()).filter(x=>x.length>=2&&!/^ไม่/.test(x)).forEach(x=>segs.push(x));
+  });
+  return segs.length>0&&!segs.every(x=>G.test(x));
+}
+function _aiPhotoParts(t){
+  try{
+    if(!_aiPhotoOn()||typeof photoBase64List==='undefined'||!Array.isArray(photoBase64List)||!photoBase64List.length||!_aiPhotoNeed(t))return null;
+    const parts=[];let kb=0,h=2166136261>>>0;
+    for(const src of photoBase64List.slice(0,3)){
+      if(typeof src!=='string'||src.indexOf('base64,')<0)continue;
+      const mime=src.slice(5,src.indexOf(';'))||'image/jpeg',data=src.slice(src.indexOf(',')+1);
+      parts.push({inline_data:{mime_type:mime,data}});kb+=data.length*0.75/1024;
+      for(let i=0;i<data.length;i+=7){h^=data.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}h^=data.length;h>>>=0;
+    }
+    return parts.length?{parts,kb:Math.round(kb),h:h.toString(36)+'x'+parts.length}:null;
+  }catch(_){return null;}
+}
+// v143 ③: วงเล็บที่ยังไม่บอกว่านับยังไง เช่น "ข้าวมันไก่ 1 จาน (ไก่ 1 ฝ่ามือ)" — นับแค่ไก่ หรือทั้งจาน?
+//   ไม่ถาม: ฉลาก/ขนาด/คำอธิบาย · ปริมาณล้วน "(2 ฟอง)" "(ครึ่งฝ่ามือ)" · ของเสริม · สูตรครบ · แตกส่วนของรายการเดียวกัน · บอกแล้วว่า "ปกติ/ที่เหลือ"
+const _REST_RE=/ที่เหลือ|นอกนั้น|นอกนัน|ปกติ/; // "อย่างอื่นปกติ" "เห็ดตามปกติ" "ปรุงรสปกติ" = บอกแล้วว่าส่วนอื่นนับปกติ
+function _aiBrGroup(line){ // คืน [เปิด,ปิด] ของวงเล็บที่กำกวม หรือ null
+  const l=String(line||''),G=/[\d๐-๙]\s*(g\b|gr\b|gm\b|gram|กรัม|ก\.|ml|มล|มิลลิ)/i;
+  if(_REST_RE.test(l)||/ทำเอง|ทำกินเอง|ทำที่บ้าน|ส่วนผสม|ส่วนประกอบ|ประกอบด้วย|สูตร|ดังนี้|\[นับเฉพาะ/.test(l))return null;
+  const QW=new RegExp('(?:'+_QTY_TH+')\\s*[^\\s,]*','g');
+  const nameOf=x=>x.replace(/[๐-๙\d.,\/½¼¾–\-~≈]+\s*[^\s,]*/g,' ').replace(QW,' ')
+    .replace(/ประมาณ|ประมาน|ราว|สุก|ดิบ|ใหญ่|เล็ก|กลาง|ฝ่ามือ|ฝามือ|ทัพพี|ฟอง|ชิ้น|ลูก|ถ้วย|จาน|ชาม|ช้อน\S*|แผ่น|กำมือ|อุ้งมือ/g,' ').replace(/\s+/g,'');
+  const re=/\(([^)]*)(\)|$)/g;let m,found=null;
+  while((m=re.exec(l))){
+    const o=m.index,c=m[2]?o+m[0].length-1:-1,inner=m[1].trim();
+    const outside=(l.slice(0,o)+' '+(c>o?l.slice(c+1):'')).replace(/\([^)]*\)?/g,' ').trim();
+    if(nameOf(outside).length<2)continue;                 // ทั้งบรรทัดอยู่ในวงเล็บ / วงเล็บเป็นบรรทัดต่อ
+    if(G.test(outside))continue;                           // ข้างนอกชั่งกรัมแล้ว → วงเล็บคือของเสริม "อกไก่ 150 กรัม (น้ำมัน 1 ช้อนชา)"
+    if(/kcal|แคล|cal\b|nutrition|โภชนา|\b[FPC]\s*\d|=|ต่อ\s*\d|เบอร์\s*[\d๐-๙]|ไซส์|ขนาด|ยี่ห้อ|ตรา|%|oz|รูป|ร้าน|หวาน\s*[\d๐-๙]|หวานน้อย|ไม่หวาน|เส้นผ่า|นิ้ว|นิ่ว|ซม\.?|cm|หยด|แบ่ง|เอา.*ออก|^ประมาณ|\beach\b|ไขมัน|โปรตีน\s*\d|คาร์บ|น้ำตาล\s*\d|ละ\s*(ประมาณ\s*)?\d/i.test(inner))continue; // ฉลาก/ขนาด/คำอธิบาย
+    if(/^(เพิ่ม|ใส่|ราด|โรย|ผสม|จิ้ม|กินแค่|ทานแค่|ไม่|มีแต่)/.test(inner))continue;   // ของเสริม/คำอธิบาย/ไม่ได้กิน
+    const parts=inner.split(/,|、|\+/).map(x=>x.trim()).filter(x=>x&&!/^ไม่/.test(x));
+    if(!parts.length)continue;
+    if(parts.every(x=>/^(ทอด|ผัด)?(ใช้)?(น้ำมัน|น้ำสลัด|ซอส|น้ำจิ้ม|เนย|มายองเนส|mayo|น้ำปลา|ซีอิ๊ว|ซีอิ้ว)/i.test(x)))continue; // แค่น้ำมัน/ซอสเสริม
+    if(parts.some(x=>_hasQty(x)&&/น้ำมัน|กะทิ|เนย|butter|oil|mayo|มายองเนส/i.test(x))||parts.filter(x=>_hasQty(x)).length>=4||inner.split(/\s+/).filter(x=>_hasQty(x)).length>=4)continue; // สูตรครบ
+    const named=parts.filter(x=>nameOf(x).length>=2);
+    if(!named.length)continue;                             // "(2 ฟอง)" "(ครึ่งฝ่ามือ)" "(๒ ฟอง)" = แค่ปริมาณ
+    const head=nameOf(outside).slice(0,3);
+    if(named.every(x=>nameOf(x).startsWith(head)))continue; // "ไข่ต้ม 2 ฟอง (ไข่ขาว 2, ไข่แดง 1)" = แตกส่วนของรายการเดียวกัน
+    if(!named.some(x=>_hasQty(x)))continue;                // "(เส้นเล็ก, น้ำใส)" = คำอธิบาย ไม่มีปริมาณ
+    found=[o,c];
+  }
+  return found;
+}
+function _aiBrLines(t){
+  const out=[];
+  for(const line of String(t||'').split('\n')){const l=line.trim();if(l&&_aiBrGroup(l))out.push(l);}
+  return out.slice(0,5);
+}
+function _aiBrApply(t,mode){ // mode 'fill' = ใส่ "ที่เหลือตามปกติ" ในวงเล็บนั้นให้เห็น · 'tag' = ป้ายซ่อนส่งให้ AI เท่านั้น
+  return String(t||'').split('\n').map(line=>{const l=line.trim();const g=l?_aiBrGroup(l):null;if(!g)return line;
+    if(mode==='tag')return line.replace(/\s*$/,'')+' [นับเฉพาะของในวงเล็บ]';
+    const off=line.indexOf(l),o=off+g[0],c=g[1]>=0?off+g[1]:-1;
+    return c>o?line.slice(0,c).replace(/[\s,]*$/,'')+', ที่เหลือตามปกติ'+line.slice(c):line.replace(/[\s,]*$/,'')+', ที่เหลือตามปกติ)';}).join('\n');
+}
+let _lastBrWarn={t:null,fill:false};
+// v143 ④: ช่องปริมาณโชว์แค่ "1 ฟอง" · กรัมย้ายไปบรรทัดล่าง "≈ 50 กรัม · ⚡ kcal"
+const _AMT_PAREN=/\s*\(\s*(?:~|ประมาณ)?\s*\d+(?:\.\d+)?\s*(?:กรัม|g|ก\.|มล\.?|ml|มิลลิลิตร)\s*\)\s*$/i;
+function _amtHead(a){const s=String(a||'');const h=s.replace(_AMT_PAREN,'').trim();return h||s;}
+function _amtLine(it){const s=String(it&&it.amount||''),q=_aiParenQ(s);
+  return (q.g>0&&_AMT_PAREN.test(s)?`<span style="color:#6B7280;font-weight:500">≈ ${q.g} ${q.u==='ml'?'มล.':'กรัม'} · </span>`:'')+'⚡ '+((it&&it.kcal)||0)+' kcal';}
+// v143 ①: ปุ่มในกล่อง "AI อาจยังไม่ได้นับ"
+let _missHint=null; // v143 ①: ปุ่ม "คำนวณใหม่" บอก AI ว่ารอบก่อนลืมอะไร (ใช้ครั้งเดียว · เฉพาะข้อความเดิม)
+function _aiMissRecalc(){const m=(aiParsedData&&aiParsedData._missed)||[];_missHint=(m.length&&typeof aiParsedData.__srcText==='string')?{t:aiParsedData.__srcText,m:m.slice(0,5)}:null;
+  try{_logAITiming({src:'miss',ok:true,err:'recalc',missed:m.length});}catch(_){}callGeminiAI(true);}
+const _missAckSet=new Set(); // รีวิวบั๊ก: กดข้ามแล้ว กด ✨ ข้อความเดิม (cache) ต้องไม่เตือนซ้ำ
+function _aiMissSkip(){if(!aiParsedData)return;aiParsedData._missAck=true;if(typeof aiParsedData.__srcText==='string')_missAckSet.add(aiParsedData.__srcText);try{_logAITiming({src:'miss',ok:true,err:'skip',missed:(aiParsedData._missed||[]).length});}catch(_){}renderAIResult(aiParsedData);}
+// v143 ②: ช่องรูปขึ้นไปอยู่เหนือช่องพิมพ์ในโหมด AI (กลับที่เดิมในโหมดอื่น) + แจ้งนักเรียนเก่าครั้งเดียว
+let _phHome=null;
+function _photoPlace(){
+  try{
+    const thumbs=document.getElementById('photo-thumbs'),ta=document.getElementById('ai-food-input');if(!thumbs||!ta)return;
+    const card=thumbs.closest('.section-card');if(!card)return;
+    if(!_phHome){_phHome=document.createComment('photo-home');card.parentNode.insertBefore(_phHome,card);}
+    const t=card.querySelector('.section-title'),h=document.getElementById('photo-hint');
+    if(curMode==='weigh'){
+      const anchor=document.getElementById('qchips')||ta;anchor.parentNode.insertBefore(card,anchor);card.classList.add('ph-top');
+      if(t)t.innerHTML='📸 แนบรูปก่อน <span style="font-size:11px;color:var(--gray);font-weight:400">(ถ้ามี · สูงสุด 3 รูป)</span>';
+      if(h)h.textContent=_aiPhotoOn()?'👊 วางมือไว้ข้างจาน · AI ดูรูปช่วยกะปริมาณ · โค้ชเห็นทุกรูป':'👊 วางมือไว้ข้างจาน · โค้ชเห็นทุกรูป';
+      _photoNotice();
+    }else{
+      if(_phHome.parentNode&&card.previousSibling!==_phHome)_phHome.parentNode.insertBefore(card,_phHome.nextSibling);
+      card.classList.remove('ph-top');
+      if(t)t.innerHTML='📸 รูปอาหาร <span style="font-size:11px;color:var(--gray);font-weight:400">(สูงสุด 3 รูป)</span>';
+      if(h)h.textContent='👊 วางมือไว้ข้างจาน · รูปจะถูกบีบอัดก่อนส่ง';
+    }
+  }catch(_){}
+}
+let _phNoticed=false;
+function _photoNotice(){
+  try{
+    if(_phNoticed||!user||user.isCoach||!_aiPhotoOn())return;
+    try{if(localStorage.getItem('_dfphoto143'))return;}catch(_){}
+    const _ta=document.getElementById('ai-food-input');if(!_ta||_ta.disabled)return; // ช่องยังล็อก (ยังไม่ผ่านปรับพื้นฐาน)
+    // รีวิวบั๊ก: ห้ามเปิดทับกล่องอื่นที่ค้างอยู่ (_dfAsk ทับ = กล่องเดิมถูกยกเลิก) · จำว่าเห็นแล้วต่อเมื่อกด "เข้าใจแล้ว" จริง
+    const _bx=document.getElementById('df-ask');
+    if(_dfAskPending||(_bx&&_bx.style.display==='flex'))return;
+    _phNoticed=true;
+    askOK('ใหม่: AI ดูรูปช่วยกะปริมาณ\n\n• แนบรูปก่อนกด ✨ (ช่องรูปย้ายขึ้นไปด้านบนแล้ว)\n• รูปช่วยได้ แต่ข้อความสำคัญที่สุด — พิมพ์เหมือนเดิม ชั่งได้ใส่กรัม กินไม่หมดพิมพ์บอก\n• เห็น 📷 จากรูป แต่ไม่ได้กิน กดถังขยะลบได้\n\nไม่อยากให้ AI ดูรูป ปิดได้ที่ "ข้อมูลของฉัน"',{icon:'📷'}).then(v=>{if(v)try{localStorage.setItem('_dfphoto143','1');}catch(_){}});
+  }catch(_){}
+}
+// v143: การ์ดโค้ช — ป้ายรูป/รายการที่ AI อาจไม่ได้นับ/กินร่วม
+function _aiCoachBadge(s){
+  const wd=s&&s.mode==='weigh'&&s.weighData;if(!wd)return '';
+  let b='';
+  if(Array.isArray(wd.aiMissed)&&wd.aiMissed.length)b+=`<span style="margin-left:6px;font-size:10.5px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;border-radius:99px;padding:1px 8px;font-weight:700">⚠️ AI อาจไม่ได้นับ ${wd.aiMissed.length} รายการ</span>`;
+  if(wd.aiPhoto)b+=`<span style="margin-left:6px;font-size:10.5px;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;border-radius:99px;padding:1px 8px;font-weight:600">📷 AI ดูรูป</span>`;
+  return b;
+}
+function _aiCoachExtra(wd){
+  let h='';
+  if(wd&&wd.aiShared)h+=`<span class="est-chip gram" style="background:#FFFBEB;color:#92400E;border:1px dashed #F59E0B">📷 รูปดูเหมือนกินร่วม — AI คิดตามที่พิมพ์</span>`;
+  if(wd&&Array.isArray(wd.aiMissed))h+=wd.aiMissed.slice(0,5).map(x=>`<span class="est-chip gram" style="background:#FFFBEB;color:#92400E;border:1.5px dashed #F59E0B">⚠️ ${escHtml(x)} — AI อาจไม่ได้นับ${wd.aiMissedAck?' · นักเรียนกดว่านับแล้ว':''}</span>`).join('');
+  return h;
+}
 function renderAIResult(data){
   const area=document.getElementById('ai-result-area');
   if(!data||!Array.isArray(data.items)){area.innerHTML='<div class="ai-error">ไม่สามารถวิเคราะห์ได้ค่ะ</div>';area.style.display='block';return;}
@@ -5210,7 +5621,7 @@ function renderAIResult(data){
       ตัวเลข C/P/F ด้านล่างบวกกันแล้วจะ<b>น้อยกว่าแคลรวม</b> — ไม่ใช่คำนวณผิดนะคะ ส่วนต่างคือแคลจากแอลกอฮอล์ค่ะ
     </div>`:'';
   const rows=_hint+_qtyHtml+_asmHtml+_alcHtml+_srcHtml+data.items.map((it,i)=>`<div class="ai-item-row" data-idx="${i}">
-    <div class="ai-item-name">${escHtml(it.name||'')}${it._auto==='oil'?'<span title="AI บอกว่าคิดน้ำมันแต่ไม่ได้ใส่เป็นรายการ แอปเลยเติมให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600;white-space:nowrap">🫙 เติมให้อัตโนมัติ</span>':''}${it._src==='db'?`<span title="อ้างอิงฐานข้อมูล: ${escHtml(it._ref||'')}" style="font-size:9px;background:#DCFCE7;color:#166534;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">📚</span>`:`<span title="ไม่มีในฐานข้อมูล — AI ประมาณให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">🤖 ประมาณ</span>`}<br><input type="text" class="ai-amount-input" value="${escHtml(it.amount||'')}" placeholder="ปริมาณ" onchange="updateAIAmount(${i},this.value)"><br><span id="ai-kcal-${i}" style="font-size:10.5px;font-weight:700;color:var(--primary-dark)">⚡ ${it.kcal||0} kcal</span></div>
+    <div class="ai-item-name">${escHtml(it.name||'')}${it.fromPhoto?'<span title="AI เพิ่มเพราะเห็นในรูป — ถ้าไม่ได้กิน กดถังขยะลบได้" style="font-size:9px;background:#DBEAFE;color:#1D4ED8;border-radius:4px;padding:1px 5px;margin-left:4px;font-weight:600;white-space:nowrap">📷 จากรูป</span>':''}${it._auto==='oil'?'<span title="AI บอกว่าคิดน้ำมันแต่ไม่ได้ใส่เป็นรายการ แอปเลยเติมให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600;white-space:nowrap">🫙 เติมให้อัตโนมัติ</span>':''}${it._src==='db'?`<span title="อ้างอิงฐานข้อมูล: ${escHtml(it._ref||'')}" style="font-size:9px;background:#DCFCE7;color:#166534;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">📚</span>`:`<span title="ไม่มีในฐานข้อมูล — AI ประมาณให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">🤖 ประมาณ</span>`}<br><input type="text" class="ai-amount-input" value="${escHtml(_amtHead(it.amount))}" placeholder="ปริมาณ" onchange="updateAIAmount(${i},this.value)"><br><span id="ai-kcal-${i}" style="font-size:10.5px;font-weight:700;color:var(--primary-dark)">${_amtLine(it)}</span></div>
     <div class="ai-item-mac" style="display:flex;align-items:center;gap:2px;flex-shrink:0">
       C<input type="number" class="ai-edit-input" value="${it.c}" step="0.1" min="0" oninput="updateAIItem(${i},'c',this.value)">
       P<input type="number" class="ai-edit-input" value="${it.p}" step="0.1" min="0" oninput="updateAIItem(${i},'p',this.value)">
@@ -5219,8 +5630,17 @@ function renderAIResult(data){
     </div>
     <button class="ai-del-btn" onclick="deleteAIItem(${i})">🗑️</button>
   </div>`).join('');
+  // v143 ①: เทียบบรรทัดที่ชั่งกรัมกับรายการ — คิดใหม่ทุกครั้งที่วาด (ลบแถวเองก็เตือน)
+  if(typeof data.__srcText==='string'&&_missAckSet.has(data.__srcText))data._missAck=true;
+  const _miss=(data._missAck||typeof data.__srcText!=='string')?[]:_aiMissed(data.__srcText,data.items);data._missed=_miss;
+  const _missHtml=_miss.length?`<div id="ai-miss" style="margin:8px 0;padding:10px 12px;background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:12px;font-size:13px;color:#92400E;line-height:1.6">
+      <div style="font-weight:700;margin-bottom:2px">⚠️ AI อาจยังไม่ได้นับ</div>${_miss.map(x=>'<div>• <b>'+escHtml(x)+'</b></div>').join('')}
+      <div style="display:flex;gap:8px;margin-top:8px"><button onclick="_aiMissRecalc()" style="flex:1;min-height:36px;border:0;border-radius:10px;background:#F5A623;color:#fff;font-weight:700;font-family:'Prompt',sans-serif">✨ คำนวณใหม่</button><button onclick="_aiMissSkip()" style="min-height:36px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#374151;padding:0 12px;font-family:'Prompt',sans-serif">นับแล้ว ข้ามได้</button></div>
+    </div>`:'';
+  const _phHtml=(data._photoN>0)?`<div style="display:inline-block;font-size:11.5px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:99px;padding:3px 10px;margin:0 0 6px">📷 <b>AI ดูรูปด้วย</b></div>`
+    +(data.shared?`<div style="font-size:12px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:9px;padding:7px 10px;margin:0 0 6px;line-height:1.5">📷 <b>ในรูปดูเหมือนกินร่วมกัน</b> — AI คิดตามที่พิมพ์ ถ้ากินไม่หมด แก้ปริมาณด้านล่างได้เลย</div>`:''):'';
   area.innerHTML=`<div style="background:var(--light);border-radius:10px;padding:8px 12px;margin-top:4px">
-    ${rows}
+    ${_phHtml}${rows}${_missHtml}
     <div class="ai-total-bar" id="ai-total-bar">
       <span class="ai-total-kcal" id="ai-total-kcal">${data.total.kcal} kcal</span>
       <span class="ai-total-mac" id="ai-total-mac">C ${data.total.c}g · P ${data.total.p}g · F ${data.total.f}g${(data.total.a>0)?` · 🍷 ${data.total.a}g`:''}</span>
@@ -5245,7 +5665,7 @@ function updateAIItem(idx,field,val){
   // v46: อัปเดตเฉพาะตัวเลข kcal ของแถวนี้ ห้าม re-render ทั้งก้อน
   // (ฟังก์ชันนี้ยิงทุกครั้งที่พิมพ์ 1 ตัวอักษร — ถ้า re-render เคอร์เซอร์จะเด้งออกจากช่อง พิมพ์ต่อไม่ได้)
   const _k=document.getElementById('ai-kcal-'+idx);
-  if(_k)_k.textContent='⚡ '+it.kcal+' kcal';
+  if(_k)_k.innerHTML=_amtLine(it); // v143 ④
   recalcAITotal();
 }
 function deleteAIItem(idx){
@@ -5266,25 +5686,36 @@ function _aiExtractUnit(s){
   const m=(s||'').match(/(กรัม|ก\.|g\b|ml|ทัพพี|ชาม|จาน|ลูก|ฟอง|ชิ้น|ฝ่ามือ|ถ้วย|ขวด|ตัว|แผ่น|ฝัก)/i);
   return m?m[0].toLowerCase():'';
 }
+
+function _aiParenQ(s){const m=String(s||'').match(/\(\s*(?:~|ประมาณ)?\s*(\d+(?:\.\d+)?)\s*(กรัม|g\b|ก\.|มล\.?|ml|มิลลิลิตร)/i);if(!m)return {g:0,u:''};return {g:parseFloat(m[1])||0,u:/มล|ml|มิลลิ/i.test(m[2])?'ml':'g'};}
+function _aiNum(s){const t=String(s||'').replace(/\([^)]*\)/g,' ').replace(/½/g,'1/2');const n=t.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?/);if(!n)return 0;const p=n[0].split('/');const v=p.length===2?parseFloat(p[0])/parseFloat(p[1]):parseFloat(p[0]);return isFinite(v)?v:0;}
+function _aiUnitHead(s){const t=String(s||'').replace(/\([^)]*\)/g,' ');const k=_aiExtractUnit(t);if(k)return k;const m=t.match(/[\d.\/½]+\s*([^\s\d(]+)/);return m?m[1].toLowerCase():'';}
+function _uKind(u){const n=_uNorm(u);if(n==='g')return 'g';if(n==='ml'||/^มล\.?$|มิลลิลิตร/.test(n))return 'ml';return '';}
 function updateAIAmount(idx,val){
   if(!aiParsedData||!aiParsedData.items[idx])return;
   const it=aiParsedData.items[idx];
   // บันทึกค่าเดิมก่อน edit ครั้งแรก
   if(!it._orig){
-    const origNum=parseFloat((it.amount||'').match(/[\d.]+/)?.[0])||0;
-    it._orig={c:it.c,p:it.p,f:it.f,a:it.a||0,num:origNum,unit:_aiExtractUnit(it.amount||'')};
+    const origNum=_aiNum(it.amount||'');const _pq=_aiParenQ(it.amount||'');
+    it._orig={c:it.c,p:it.p,f:it.f,a:it.a||0,num:origNum,unit:_aiUnitHead(it.amount||''),g:_pq.g,gu:_pq.u};
   }
   // คำนวณ scale เฉพาะเมื่อหน่วยเหมือนกัน — ป้องกัน "1 ฝ่ามือ"→"150 กรัม" สเกล×150
-  const newNum=parseFloat((val||'').match(/[\d.]+/)?.[0])||0;
-  const newUnit=_aiExtractUnit(val||'');
+  const newNum=_aiNum(val||'');
+  const newUnit=_aiUnitHead(val||'');const _nq=_aiParenQ(val||'');
   // v86 BUGFIX: เดิม `||newUnit===''` เปิดรูไว้เอง
   //   AI ตอบ "1 ฝ่ามือ" (P28) นักเรียนลบทิ้งแล้วพิมพ์ "150" เฉยๆ (ตั้งใจว่า 150 กรัม)
   //   → newUnit='' → sameUnit=true → scale=150 → P 4,200 g ≈ 17,000 kcal เข้ามื้อ
   //   และ sanity check อยู่ใน _callGeminiAI เท่านั้น ไม่ครอบการแก้มือ
   const sameUnit=_uNorm(newUnit)===_uNorm(it._orig.unit);
   let _scaled=false;
-  if(it._orig.num>0&&newNum>0&&sameUnit){
-    const scale=newNum/it._orig.num;
+  const _og=it._orig.g||0;let scale=0,_byNum=false;
+  // v143: ช่องโชว์แค่หัว นักเรียนอาจพิมพ์กรัมต่อท้ายเอง "1 ฟอง 70 กรัม" (ไม่มีวงเล็บ)
+  const _vq=(()=>{const m=String(val||'').replace(/\([^)]*\)/g,' ').match(/(\d+(?:\.\d+)?)\s*(g\b|gram|กรัม|ก\.|ml|มล)/i);return m?{g:parseFloat(m[1])||0,u:/ml|มล/i.test(m[2])?'ml':'g'}:{g:0,u:''};})();
+  if(_og>0&&_nq.g>0&&_nq.u===it._orig.gu&&_nq.g!==_og)scale=_nq.g/_og;                // แก้กรัมในวงเล็บ
+  else if(_og>0&&!_nq.g&&_vq.g>0&&_vq.u===it._orig.gu&&_vq.g!==_og)scale=_vq.g/_og;  // v143: กรัมที่พิมพ์ต่อท้าย
+  else if(it._orig.num>0&&newNum>0&&sameUnit){scale=newNum/it._orig.num;_byNum=true;}  // แก้จำนวนหน่วยเดิม
+  else if(_og>0&&newNum>0&&_uKind(newUnit)&&_uKind(newUnit)===it._orig.gu)scale=newNum/_og; // เปลี่ยนเป็นกรัม/มล. → เทียบกับค่าในวงเล็บ
+  if(scale>0){
     const _nc=Math.round(it._orig.c*scale*10)/10;
     const _np=Math.round(it._orig.p*scale*10)/10;
     const _nf=Math.round(it._orig.f*scale*10)/10;
@@ -5298,6 +5729,8 @@ function updateAIAmount(idx,val){
     _scaled=true;
   }
   it.amount=val;
+  if(_og>0&&!_nq.g&&!_vq.g&&(_scaled&&_byNum||sameUnit&&newNum===it._orig.num))it.amount=String(val).trim()+' (~'+Math.round(_og*(scale||1))+' '+(it._orig.gu==='ml'?'มล.':'กรัม')+')'; // v143 ④: ช่องโชว์แค่หัว → ต่อกรัมกลับ
+  else if(_scaled&&_byNum&&_og>0&&_nq.g===_og&&scale!==1)it.amount=String(val).replace(/(\(\s*(?:~|ประมาณ)?\s*)\d+(?:\.\d+)?/,'$1'+Math.round(_og*scale));
   // v71.1 ลบเฉพาะบรรทัดที่ตรงกับรายการที่เพิ่งแก้ — เดิมล้างทั้งกล่อง รายการอื่นที่ยังไม่บอกปริมาณเลยเงียบไปด้วย
   if(aiParsedData&&Array.isArray(aiParsedData._noQty)&&_hasQty(val||'')){
     const nm=(it.name||'').trim();
@@ -5323,6 +5756,13 @@ function recalcAITotal(){
   if(tcEl)tcEl.textContent=kcal+' kcal';
   if(tmEl)tmEl.textContent=`C ${c}g · P ${p}g · F ${f}g`+(a>0?` · 🍷 ${a}g`:''); // v79
 }
+function _aiWdExtra(){ // v143: ป้ายให้โค้ช
+  const d=aiParsedData||{},x={};
+  if(d._photoN>0){x.aiPhoto=d._photoN;if(d.shared)x.aiShared=true;}
+  const m=(!d._fav&&typeof d.__srcText==='string')?_aiMissed(d.__srcText,d.items||[]):[]; // เมนูโปรด = นักเรียนจัดรายการเองแล้ว
+  if(m.length){x.aiMissed=m;if(d._missAck)x.aiMissedAck=true;}
+  return x;
+}
 function getWeighData(){
   if(!aiParsedData)return null;
   const t=aiParsedData.total;
@@ -5331,7 +5771,7 @@ function getWeighData(){
   // v46.1: ตัด _orig (ค่าก่อนแก้ปริมาณ ใช้ในหน้าจอเท่านั้น) ออกก่อนเซฟ — ไม่ต้องเก็บลง Firestore
   const _cleanItems=(aiParsedData.items||[]).map(it=>{const{_orig,...rest}=it;return rest;});
   // v79: alc = กรัมแอลกอฮอล์รวมของมื้อนี้ — getSubMacros เอาไปคูณ 7 kcal/g
-  return{food:'AI: '+preview,grams:0,carb:t.c,protein:t.p,fat:t.f,alc:+t.a||0,kcal:t.kcal,aiItems:_cleanItems,aiText:fullText,aiAssumptions:(aiParsedData.assumptions||[]).slice(0,4)}; // v72: เก็บข้อสันนิษฐานไว้ให้โค้ชเห็นตอนตรวจด้วย
+  return{food:'AI: '+preview,grams:0,carb:t.c,protein:t.p,fat:t.f,alc:+t.a||0,kcal:t.kcal,aiItems:_cleanItems,aiText:fullText,aiAssumptions:(aiParsedData.assumptions||[]).slice(0,4),..._aiWdExtra()}; // v72: เก็บข้อสันนิษฐานไว้ให้โค้ชเห็นตอนตรวจด้วย
 }
 
 // PHOTO (multi-photo: สูงสุด 3 รูป)
@@ -5360,6 +5800,7 @@ function removePhoto(idx){
 }
 
 function renderPhotoThumbs(){
+  setTimeout(()=>{try{_aiStaleSync();}catch(_){}},0); // v143: เปลี่ยนรูปหลังคำนวณ → เช็คผลเก่า
   const thumbsEl=document.getElementById('photo-thumbs');
   if(thumbsEl){
     thumbsEl.innerHTML=photoBase64List.map((b64,i)=>`
@@ -5547,7 +5988,7 @@ async function _saveCurrentMenu(){
   if(curMode==='weigh'){
     if(!aiParsedData){showToast('กรุณาให้ AI คำนวณก่อนค่ะ');return;}
     // v94: เมนูโปรดจะจำความผิดนี้ไว้ถาวร แตะทีไรก็ได้ชื่อกับตัวเลขที่ไม่ตรงกันทุกครั้ง
-    if(!_aiSrcOk()){_aiStaleSync();showToast('✏️ ข้อความเปลี่ยนหลังคำนวณ — กด ✨ อีกครั้งก่อนบันทึกเมนูนะคะ',4500);return;}
+    if(!_aiSrcOk()){_aiStaleSync();showToast('✏️ ข้อความหรือรูปเปลี่ยนหลังคำนวณ — กด ✨ อีกครั้งก่อนบันทึกเมนูนะคะ',4500);return;}
     data.inputText=_aiText();
     // v89: ตัด _orig ทิ้งก่อนบันทึก — เหมือนที่ getWeighData ทำอยู่แล้วตั้งแต่ v46.1
     //   _orig = ค่าก่อนแก้ปริมาณครั้งแรก เป็นตัวเลขที่นักเรียน "ไม่เคยเห็นเป็นผลลัพธ์สุดท้าย"
@@ -5555,7 +5996,7 @@ async function _saveCurrentMenu(){
     //   → ตัวเลข C/P/F ที่นักเรียนพิมพ์ทับเองหลังแก้ปริมาณ จะหายเงียบๆ
     //   ตัดออกแล้ว updateAIAmount สร้าง _orig ใหม่เองจากค่าที่บันทึกไว้ (บรรทัด if(!it._orig))
     //   เชิงเลขได้ผลเท่ากัน เพราะการสเกลเป็นเชิงเส้น ต่างแค่ปัดเศษระดับ 0.1g
-    data.items=(aiParsedData.items||[]).map(_it=>{const{_orig,..._rest}=_it;return JSON.parse(JSON.stringify(_rest));});
+    data.items=(aiParsedData.items||[]).map(_it=>{const{_orig,fromPhoto,..._rest}=_it;return JSON.parse(JSON.stringify(_rest));}); // v143: ป้าย 📷 จากรูป ไม่ติดไปกับเมนูโปรด
     data.total=JSON.parse(JSON.stringify(aiParsedData.total));
   }else if(curMode==='label'){
     // v88 BUGFIX: ตัดค่าติดลบเหมือน getLabelData (v83) — ตรงนี้เป็นจุดเดียวที่ตกหล่น
@@ -5616,9 +6057,10 @@ async function applySavedMenu(id){
     // v88 BUGFIX: เดิมเงื่อนไขคือ menu.inputText — เมนูที่บันทึกตอนกล่องข้อความว่าง (ลบเพื่อพิมพ์ใหม่)
     //   จะกลายเป็นชิปตาย แตะแล้วไม่มีอะไรเกิดขึ้นเลย ตัวข้อมูลจริงคือ items ไม่ใช่ข้อความ
     document.getElementById('ai-food-input').value=menu.inputText||'';
+    if(window._qcSync)_qcSync(); // v142 ①: แอปเปลี่ยนข้อความเอง → ปุ่มลัดอัปเดต ✓ + ตำแหน่ง
     // v89: เมนูที่บันทึกไว้ก่อน v89 มี _orig ค้างอยู่ — ตัดตอนเรียกมาใช้ด้วย
     //   ไม่งั้นเมนูเก่าติดพฤติกรรมเดิมไปตลอด ทั้งที่เจ้าของแก้อะไรไม่ได้เลย
-    aiParsedData={items:(menu.items||[]).map(_it=>{const{_orig,..._rest}=_it;return JSON.parse(JSON.stringify(_rest));}),total:JSON.parse(JSON.stringify(menu.total||{}))};
+    aiParsedData={_fav:true,_missAck:true,items:(menu.items||[]).map(_it=>{const{_orig,fromPhoto,..._rest}=_it;return JSON.parse(JSON.stringify(_rest));}),total:JSON.parse(JSON.stringify(menu.total||{}))};
     _enrichAIData(aiParsedData,menu.inputText||''); // v46.1: เมนูโปรดที่เซฟไว้ก่อน v46 ไม่มีข้อมูลที่มา — เติมให้ ไม่งั้นขึ้น 🤖 ผิดทุกรายการ
     _aiSrcTouch(menu.inputText||'');_aiStaleSync(); // v94 + v98
     renderAIResult(aiParsedData);
@@ -5722,7 +6164,7 @@ async function submitMeal(){
       weighData=getWeighData();
       if(!weighData){await askOK('ยังไม่ได้ส่งนะคะ\n\nกรุณากด ✨ ให้ AI คำนวณก่อนค่ะ',{log:'ai-nodata'});resetBtn();return;}
       // v94: ห้ามส่งชื่ออาหารใหม่พร้อมตัวเลขเก่า — โค้ชจะเห็นไก่ทอดอยู่ข้างเลข 136 kcal
-      if(!_aiSrcOk()){_aiStaleSync();await askOK('ยังไม่ได้ส่งนะคะ\n\nข้อความเปลี่ยนหลังกดคำนวณ\nกด ✨ ให้ AI คำนวณอีกครั้งก่อนส่งค่ะ',{icon:'✏️',log:'ai-stale'});resetBtn();return;}
+      if(!_aiSrcOk()){_aiStaleSync();await askOK('ยังไม่ได้ส่งนะคะ\n\nข้อความหรือรูปเปลี่ยนหลังกดคำนวณ\nกด ✨ ให้ AI คำนวณอีกครั้งก่อนส่งค่ะ',{icon:'✏️',log:'ai-stale'});resetBtn();return;}
     }
     // D-GUARD v2: ถามเฉพาะเมื่อ "น่าจะซ้ำจริง" — มื้อเดิม+โหมดเดิม+แคลใกล้กัน ภายใน 3 นาที
     // ส่งทีละหมวด (AI แล้วต่อฉลาก) หรือส่งโหมดเดิมแต่คนละเมนู → ผ่านเงียบๆ ไม่มีกล่องถาม
@@ -6369,6 +6811,7 @@ function resetStudent(){
   document.getElementById('label-total').style.display='none';
   aiParsedData=null;
   const aif=document.getElementById('ai-food-input');if(aif)aif.value='';
+  if(window._qcSync)_qcSync(); // v142 ①: ล้างช่องหลังส่ง → ✓ ไม่ค้าง
   const air=document.getElementById('ai-result-area');if(air)air.style.display='none';
   if(typeof _aiStaleSync==='function')_aiStaleSync(); // v98: ไม่งั้นแถบ "ข้อความเปลี่ยน" ค้างบนฟอร์มเปล่า
   const bss2=document.getElementById('btn-save-success');if(bss2)bss2.style.display='none';
@@ -8678,7 +9121,7 @@ function buildCard(s){
       // v123: โค้ชต้องเห็นว่า "50 กรัม" บนชิปมาจากนักเรียนหรือ AI แปลง → โชว์ข้อความดิบ + ข้อสันนิษฐาน (เฉพาะรออนุมัติ)
       ({src:srcHtml,asm:asmHtml}=_aiSrcHtml(s,wd));
       // v46: ป้าย 🤖 = ไม่มีในฐานข้อมูล AI ประมาณเอง → โค้ชควรตรวจรายการนี้เป็นพิเศษ
-      chips=wd.aiItems.map(it=>`<span class="est-chip gram"${it._src&&it._src!=='db'?' style="background:#FEF3C7;color:#92400E" title="AI ประมาณเอง (ไม่มีในฐานข้อมูล) — ควรตรวจ"':''}>${it._src&&it._src!=='db'?'🤖 ':''}${escHtml(it.name||'')} ${escHtml(it.amount||'')} · C${it.c} P${it.p} F${it.f}${it.a>0?` 🍷${it.a}`:''}</span>`).join(''); // v79
+      chips=wd.aiItems.map(it=>`<span class="est-chip gram"${it._src&&it._src!=='db'?' style="background:#FEF3C7;color:#92400E" title="AI ประมาณเอง (ไม่มีในฐานข้อมูล) — ควรตรวจ"':''}>${it.fromPhoto?'📷 ':''}${it._src&&it._src!=='db'?'🤖 ':''}${escHtml(it.name||'')} ${escHtml(it.amount||'')} · C${it.c} P${it.p} F${it.f}${it.a>0?` 🍷${it.a}`:''}</span>`).join('')+_aiCoachExtra(wd); // v79 · v143: กินร่วม/AI ไม่ได้นับ
     }else{
       // v79: มื้อที่ไม่มีรายการย่อย (เช่นโค้ชเคยแก้จนล้าง aiItems) ก็ต้องรวมแคลแอลกอฮอล์เหมือนกัน
       const _wdAlc=Math.max(0,+wd.alc||0);
@@ -8756,7 +9199,7 @@ function buildCard(s){
   }
   const corrPanel=(showCorr&&s.mode!=='mission')?buildCorrPanel(s,cs):'';
   const testBadge=s.isTest?'<span style="background:#EDE9FE;color:#7C3AED;border-radius:6px;padding:1px 7px;font-size:11px;margin-left:4px">🧪 ทดสอบ</span>':'';
-  return`<div class="card" id="card-${s.id}"><div class="card-header">${avatarHtml}<div><div class="card-name">${escHtml(s.displayName||'นักเรียน')}<span class="mode-tag ${s.mode}">${modeLabel}</span>${testBadge}</div><div class="card-meta">${dateLabel}${s.mode==='mission'?'ภารกิจ':'มื้อ'+s.meal} &nbsp;${statusBadge}</div></div><div class="card-time">${timeStr}</div></div>${photoHtml}<div class="card-body">${srcHtml}<div class="est-chips">${chips}</div>${asmHtml}${s.mode==='mission'?'':macroBar}${corrNote}${actions}</div>${corrPanel}</div>`; // v124: ภารกิจไม่มี macro bar
+  return`<div class="card" id="card-${s.id}"><div class="card-header">${avatarHtml}<div><div class="card-name">${escHtml(s.displayName||'นักเรียน')}<span class="mode-tag ${s.mode}">${modeLabel}</span>${testBadge}${_aiCoachBadge(s)}</div><div class="card-meta">${dateLabel}${s.mode==='mission'?'ภารกิจ':'มื้อ'+s.meal} &nbsp;${statusBadge}</div></div><div class="card-time">${timeStr}</div></div>${photoHtml}<div class="card-body">${srcHtml}<div class="est-chips">${chips}</div>${asmHtml}${s.mode==='mission'?'':macroBar}${corrNote}${actions}</div>${corrPanel}</div>`; // v124: ภารกิจไม่มี macro bar
 }
 
 // v82 BUGFIX: โค้ชแก้มื้อโหมด Hand แล้วกลับมาแก้ซ้ำ → ปุ่มทุกตัวเด้งกลับเป็นค่าดั้งเดิมของนักเรียน
@@ -11400,6 +11843,7 @@ function _doSelMode(tab){
   document.getElementById('panel-hand').style.display=curMode==='hand'?'block':'none';
   document.getElementById('panel-label').style.display=curMode==='label'?'block':'none';
   document.getElementById('panel-weigh').style.display=curMode==='weigh'?'block':'none';
+  _photoPlace(); // v143 ②
 }
 
 // ═══════════════════════ v124: ภารกิจ (เริ่มคอร์ส 9 ข้อ) ═══════════════════════
@@ -11601,6 +12045,7 @@ function _applyBasicsGate(){
   const ta=document.getElementById('ai-food-input'),btn=document.getElementById('ai-calc-btn');
   if(ta){ta.disabled=on;if(on)ta.placeholder='อ่านปรับพื้นฐานก่อน แล้วช่องนี้จะเปิดค่ะ';else if(ta.placeholder.indexOf('ปรับพื้นฐาน')>=0)ta.placeholder='ข้าวกล้อง 2 ทัพพี\nไข่ดาว 1 ฟอง\nผัดผักบุ้งครึ่งจาน\nนมจืด 1 กล่อง';}
   if(btn)btn.disabled=on;
+  if(window._qcSync)_qcSync(); // v142 ①: ช่องถูกล็อก → ปุ่มลัดจางและกดไม่ได้
 }
 // ───────── ปรับพื้นฐาน 5 ใบ + ควิซ 5 ข้อ ─────────
 const _BS_CARDS=[
@@ -11778,6 +12223,7 @@ function tabWarnSwitch(){document.getElementById('modal-tab-warn').style.display
     <textarea id="pf-cond" class="pf-in" rows="2" placeholder="ไม่มี / ระบุเพิ่มเติมได้"></textarea>
     <div class="pf-lbl">แพ้อาหาร / ของที่กินไม่ได้</div>
     <textarea id="pf-allergy" class="pf-in" rows="2" placeholder="เช่น แพ้กุ้ง แพ้นมวัว หรือ ไม่มี"></textarea>
+    <label style="display:flex;gap:10px;align-items:center;border:1.5px solid #E5E7EB;border-radius:12px;padding:10px 12px;margin-top:12px;cursor:pointer"><div style="flex:1"><div style="font-size:13px;font-weight:600;color:#1F2937">📷 ให้ AI ดูรูปอาหารช่วยคำนวณ</div><div style="font-size:11px;color:#6B7280;line-height:1.5">ส่งรูปให้ Google Gemini เฉพาะมื้อที่ไม่ได้ชั่งกรัม · โค้ชเห็นทุกรูปเหมือนเดิม</div></div><input type="checkbox" id="pf-aiphoto" style="width:22px;height:22px;accent-color:#10B981" checked></label>
     <div style="display:flex;gap:10px;margin-top:18px">
       <button id="pf-skip" onclick="closeProfileForm()" style="flex:1;padding:13px;background:#F3F4F6;color:#374151;border:none;border-radius:11px;font-size:14px;font-family:'Prompt',sans-serif;cursor:pointer">ไว้ทีหลัง</button>
       <button id="pf-save" onclick="saveProfile()" style="flex:2;padding:13px;background:#10B981;color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:600;font-family:'Prompt',sans-serif;cursor:pointer">💾 บันทึก</button>
