@@ -1581,7 +1581,8 @@ function _logAITiming(d){
       dbRefs:d.dbRefs||0,              // จำนวนรายการอ้างอิงที่แนบไป
       items:d.items||0,
       oilAdd:d.oilAdd||0,
-      photoN:d.photoN||0,fromPhotoN:d.fromPhotoN||0,shared:!!d.shared,missed:d.missed||0,brTag:d.brTag||0,force:!!d.force,missHint:d.missHint||0, // v143: รายการจากรูป · กินร่วม · AI อาจลืม · ป้ายวงเล็บ · กดคำนวณใหม่ // v141: กรัมน้ำมันที่แอปเติมให้เอง (AI บอกว่าคิดแต่ไม่ได้ใส่รายการ)
+      photoN:d.photoN||0,fromPhotoN:d.fromPhotoN||0,shared:!!d.shared,missed:d.missed||0,brTag:d.brTag||0,force:!!d.force,missHint:d.missHint||0,
+      tokIn:d.tokIn||0,tokImg:d.tokImg||0,tokThink:d.tokThink||0,tokOut:d.tokOut||0, // v143: token จริงต่อครั้ง (input รวมรูป · รูป · คิด · ตอบ) // v143: รายการจากรูป · กินร่วม · AI อาจลืม · ป้ายวงเล็บ · กดคำนวณใหม่ // v141: กรัมน้ำมันที่แอปเติมให้เอง (AI บอกว่าคิดแต่ไม่ได้ใส่รายการ)
       schema:d.schema===undefined?null:!!d.schema, // v141: v102 ส่งค่านี้มาแต่ไม่เคยถูกเก็บ → ดูไม่ได้ว่าเครื่องไหนปิด responseSchema อยู่
       thinkLow:!!d.thinkLow, // v60: รอบนี้สั่งให้โมเดลคิดน้อยลงหรือเปล่า (ใช้เทียบว่าช่วยจริงไหม)
       vision:!!d.vision,               // true = ส่งรูปเข้า AI ด้วย (ใช้เทียบว่าโหมดรูปช้ากว่าโหมดพิมพ์แค่ไหน)
@@ -5043,6 +5044,7 @@ async function _callGeminiAI(force){
             const js=line.slice(5).trim();if(!js||js==='[DONE]')continue;
             let j=null;try{j=JSON.parse(js);}catch(_){continue;}
             if(j&&j.error)return j;
+            if(j&&j.usageMetadata)_usage=j.usageMetadata; // v143: ท่อนท้ายของ stream มีจำนวน token
             const t=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0]&&j.candidates[0].content.parts[0].text)||'';
             if(t){
               if(!_streamed){_streamed=true;_ttfbMs=Date.now()-_tn0;}
@@ -5074,7 +5076,7 @@ async function _callGeminiAI(force){
     // v102: รุ่นนี้ไม่รู้จักพารามิเตอร์ตัวไหน → จำไว้ แล้วยิงใหม่ทันที (นักเรียนไม่รู้สึกอะไร)
     //   ถอย schema ก่อน เพราะเป็นของใหม่กว่าและเสี่ยงกว่า · ยังเหลือ responseMimeType บังคับ JSON อยู่
     const _paramErr=d=>!!(d&&d.error&&!_AI_GEO.test(d.error.message||'')&&/schema|thinking|unknown name|invalid json payload|not supported|invalid value/i.test(d.error.message||'')); // v141 ③
-    let _sendSchema=!_noSchema, _sendThink=!_noThink, _sendMR=true, _phOff=false; // v143
+    let _sendSchema=!_noSchema, _sendThink=!_noThink, _sendMR=true, _phOff=false, _usage=null; // v143 · _usage = จำนวน token จาก Google (เก็บลง log ไว้คิดค่าใช้จ่ายจริง)
     // v122: _callAI คืน object โครงเดียวกับ res.json() แล้ว (ทั้งกรณี stream และถอยกลับ)
     // v133: หมดเวลา (abort) หรือ Google ตอบว่าคนเยอะ (503/high demand) → ลองใหม่เอง 1 ครั้ง นักเรียนไม่ต้องกด
     //   ไม่ลองซ้ำกับ error อื่น (key ผิด/พารามิเตอร์/quota) เพราะซ้ำไปก็ได้คำตอบเดิม
@@ -5136,7 +5138,7 @@ async function _callGeminiAI(force){
     _logDbMiss((aiParsedData.items||[]).filter(it=>it._src!=='db').map(it=>it.name)); // v62: จดไว้ว่าอะไรยังไม่มีใน DB
     _logAITiming({src:'ai',totalMs:Date.now()-_t0,keyLoadMs:_keyMs,netMs:_netMs,parseMs:Date.now()-_tp0,ttfbMs:_ttfbMs,streamed:_streamed,
       promptChars:_fullPrompt.length,respChars:_respChars,dbRefs:dbRefs.length,items:(aiParsedData.items||[]).length,oilAdd:_oilAdd,ok:true,
-      vision:!!(_ph&&!_phOff),imgKB:_ph&&!_phOff?_ph.kb:0,photoN:_ph&&!_phOff?_ph.parts.length:0,fromPhotoN:(aiParsedData.items||[]).filter(x=>x&&x.fromPhoto).length,shared:!!aiParsedData.shared,missed:(aiParsedData._missed||[]).length,brTag:_brTag,force:!!force,missHint:_mh?1:0, /* v143 */thinkLow:_sendThink,retry:_aiRetried,
+      vision:!!(_ph&&!_phOff),imgKB:_ph&&!_phOff?_ph.kb:0,photoN:_ph&&!_phOff?_ph.parts.length:0,fromPhotoN:(aiParsedData.items||[]).filter(x=>x&&x.fromPhoto).length,shared:!!aiParsedData.shared,missed:(aiParsedData._missed||[]).length,brTag:_brTag,force:!!force,missHint:_mh?1:0,..._tokLog(_usage||(data&&data.usageMetadata)), /* v143 */thinkLow:_sendThink,retry:_aiRetried,
       schema:_sendSchema}); // v102: ดูจาก aiTiming ได้เลยว่ารุ่นรับ responseSchema ไหม
   }catch(e){
     // v76: ล้างผลทิ้งเสมอเมื่อพลาด — ไม่ใช่แค่ผลของ "มื้อก่อน" (v46.1) แต่รวมผลของมื้อนี้ที่ sanity check ตีตกด้วย
@@ -5522,6 +5524,11 @@ let _missHint=null; // v143 ①: ปุ่ม "คำนวณใหม่" บ�
 function _aiMissRecalc(){const m=(aiParsedData&&aiParsedData._missed)||[];_missHint=(m.length&&typeof aiParsedData.__srcText==='string')?{t:aiParsedData.__srcText,m:m.slice(0,5)}:null;
   try{_logAITiming({src:'miss',ok:true,err:'recalc',missed:m.length});}catch(_){}callGeminiAI(true);}
 const _missAckSet=new Set(); // รีวิวบั๊ก: กดข้ามแล้ว กด ✨ ข้อความเดิม (cache) ต้องไม่เตือนซ้ำ
+function _tokLog(u){ // v143: ย่อ usageMetadata ของ Google ให้เหลือ 4 ตัวเลข
+  if(!u)return {};
+  const img=(u.promptTokensDetails||[]).filter(x=>x&&x.modality==='IMAGE').reduce((a,x)=>a+(+x.tokenCount||0),0);
+  return {tokIn:+u.promptTokenCount||0,tokImg:img,tokThink:+u.thoughtsTokenCount||0,tokOut:+u.candidatesTokenCount||0};
+}
 function _aiMissSkip(){if(!aiParsedData)return;aiParsedData._missAck=true;if(typeof aiParsedData.__srcText==='string')_missAckSet.add(aiParsedData.__srcText);try{_logAITiming({src:'miss',ok:true,err:'skip',missed:(aiParsedData._missed||[]).length});}catch(_){}renderAIResult(aiParsedData);}
 // v143 ②: ช่องรูปขึ้นไปอยู่เหนือช่องพิมพ์ในโหมด AI (กลับที่เดิมในโหมดอื่น) + แจ้งนักเรียนเก่าครั้งเดียว
 let _phHome=null;
@@ -5630,9 +5637,10 @@ function renderAIResult(data){
     </div>
     <button class="ai-del-btn" onclick="deleteAIItem(${i})">🗑️</button>
   </div>`).join('');
-  // v143 ①: เทียบบรรทัดที่ชั่งกรัมกับรายการ — คิดใหม่ทุกครั้งที่วาด (ลบแถวเองก็เตือน)
+  // v143 ①: เทียบบรรทัดที่ชั่งกรัมกับรายการ — คิดใหม่ทุกครั้งที่วาด · แถวที่นักเรียนลบเองไม่นับว่า AI ลืม
+  //   (ข้อมูลจริง 4 ธ.ค.: นักเรียนลบ "แคปหมู" เอง แล้วการ์ดโค้ชขึ้น "AI อาจไม่ได้นับ แคปหมู" — ผิดคน)
   if(typeof data.__srcText==='string'&&_missAckSet.has(data.__srcText))data._missAck=true;
-  const _miss=(data._missAck||typeof data.__srcText!=='string')?[]:_aiMissed(data.__srcText,data.items);data._missed=_miss;
+  const _miss=(data._missAck||typeof data.__srcText!=='string')?[]:_aiMissed(data.__srcText,(data.items||[]).concat(data._removed||[]));data._missed=_miss;
   const _missHtml=_miss.length?`<div id="ai-miss" style="margin:8px 0;padding:10px 12px;background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:12px;font-size:13px;color:#92400E;line-height:1.6">
       <div style="font-weight:700;margin-bottom:2px">⚠️ AI อาจยังไม่ได้นับ</div>${_miss.map(x=>'<div>• <b>'+escHtml(x)+'</b></div>').join('')}
       <div style="display:flex;gap:8px;margin-top:8px"><button onclick="_aiMissRecalc()" style="flex:1;min-height:36px;border:0;border-radius:10px;background:#F5A623;color:#fff;font-weight:700;font-family:'Prompt',sans-serif">✨ คำนวณใหม่</button><button onclick="_aiMissSkip()" style="min-height:36px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#374151;padding:0 12px;font-family:'Prompt',sans-serif">นับแล้ว ข้ามได้</button></div>
@@ -5670,7 +5678,8 @@ function updateAIItem(idx,field,val){
 }
 function deleteAIItem(idx){
   if(!aiParsedData)return;
-  aiParsedData.items.splice(idx,1);
+  const _rm=aiParsedData.items.splice(idx,1)[0];
+  if(_rm)(aiParsedData._removed=aiParsedData._removed||[]).push({name:_rm.name,amount:_rm.amount}); // v143: จำแถวที่ลบเอง → ตัวเช็คไม่โทษ AI
   recalcAITotal(); // FIX: เดิมลบรายการแล้วแคลรวมไม่ลด — ลืมคำนวณ total ใหม่
   renderAIResult(aiParsedData);
 }
@@ -5759,7 +5768,7 @@ function recalcAITotal(){
 function _aiWdExtra(){ // v143: ป้ายให้โค้ช
   const d=aiParsedData||{},x={};
   if(d._photoN>0){x.aiPhoto=d._photoN;if(d.shared)x.aiShared=true;}
-  const m=(!d._fav&&typeof d.__srcText==='string')?_aiMissed(d.__srcText,d.items||[]):[]; // เมนูโปรด = นักเรียนจัดรายการเองแล้ว
+  const m=(!d._fav&&typeof d.__srcText==='string')?_aiMissed(d.__srcText,(d.items||[]).concat(d._removed||[])):[]; // เมนูโปรด = นักเรียนจัดรายการเองแล้ว · แถวที่ลบเอง ไม่ใช่ AI ลืม
   if(m.length){x.aiMissed=m;if(d._missAck)x.aiMissedAck=true;}
   return x;
 }
@@ -11274,7 +11283,9 @@ async function saveHistEdit(){
       upd['weighData.fat']=f;
       upd['weighData.kcal']=macroKcal(c,p,f,_oldAlc); // v79: อย่าทิ้งแคลแอลกอฮอล์ตอนแก้มาโคร (v83: ใช้ s ที่หาไว้ด้านบน)
       // BUGFIX v47: ล้างรายการย่อยเดิมทิ้ง — ไม่งั้นการ์ดโค้ช/ประวัติยังโชว์รายการเก่าที่บวกแล้วไม่เท่ายอดใหม่
-      upd['weighData.aiItems']=null;
+      // v143 BUGFIX: ล้างเฉพาะตอนแก้ตัวเลขจริง — เดิมแก้แค่มื้อ/วัน/ชื่อ/รูป ก็ล้าง → การ์ดโค้ชเหลือแค่ "AI: + 50 ตัวอักษรแรก"
+      //   (ข้อมูลจริง: มื้อ AI 166 มื้อโดนล้างทั้งที่ไม่มีการแก้ตัวเลขเลย)
+      if(histFields.length||!(s&&s.mode==='weigh'))upd['weighData.aiItems']=null;
     }
     // v90: สลับโหมดแล้วต้องล้าง kcal ของโหมดเดิมทิ้งด้วย
     //   ไม่ล้าง "ทั้ง blob" เพราะจะลบข้อมูลดั้งเดิมของนักเรียนทิ้ง — ล้างเฉพาะเลขที่ทำให้เลือกผิด
