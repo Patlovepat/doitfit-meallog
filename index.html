@@ -618,6 +618,40 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
 #student-view #panel-dashboard .ls-stress-legend{gap:2px 10px}
 /* ปุ่มเล็ก: แก้ / เพิ่มย้อนหลัง */
 #student-view button[onclick^="openWcEdit"],#student-view button[onclick^="openWcAdd"]{box-sizing:border-box;min-height:40px;min-width:44px;padding:0 12px !important}
+/* ═══ v153: รายการอาหารแยกในหน้า "แก้ไข" (ประวัติ) · ป้าย "พิมพ์เอง" บนการ์ดโค้ช ═══ */
+.card .est-chip.ci .mn{font-style:normal;font-size:11px;color:#075985;background:#E0F2FE;border-radius:6px;padding:1px 6px;white-space:nowrap}
+/* ═══ v154: การ์ดโค้ช — กล่อง "นักเรียนแก้ตัวเลขหลังอนุมัติ" ═══ */
+.card .re-edit{margin:10px 0;padding:10px 12px;background:#EFF6FF;border-radius:10px}
+.card .re-edit .t{font-size:13px;font-weight:700;color:#1D4ED8;margin-bottom:4px}
+.card .re-edit .rr{display:flex;gap:8px;font-size:13px;line-height:1.7;color:#374151}
+.card .re-edit .rr .k{width:56px;color:#6B7280}
+.card .re-edit .rr .o{text-decoration:line-through;color:#DC2626}
+.card .re-edit .rr .a{color:#6B7280}
+.card .re-edit .rr b{color:#059669}
+#esm-items{margin-bottom:16px}
+#esm-items .esm-h{font-size:12px;font-weight:600;color:#6B6455;margin:0 0 8px}
+#esm-items .ai-item-row{display:flex;justify-content:space-between;align-items:flex-start;margin:0;padding:10px 12px;border:0;border-bottom:1px solid #E7DFD0;border-radius:0;background:#FBF6EC;font-size:14px}
+#esm-items .esm-l>.ai-item-row:first-child{border-radius:14px 14px 0 0}
+#esm-items .ai-item-name{flex:1;min-width:0;color:#1F2937;font-weight:600;line-height:1.45}
+#esm-items .ai-item-name>span[title]{display:inline-block;font-size:12px;font-weight:400;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+#esm-items .ai-amount-input{box-sizing:border-box;vertical-align:middle;width:110px;max-width:100%;height:40px;margin:-9px 0;padding:0 1px;border:0;border-radius:0;font-family:'Prompt',sans-serif;font-size:12px;font-weight:400;color:#374151;background:linear-gradient(#B8AE9C,#B8AE9C) left 0 bottom 9px/100% 1px no-repeat;outline:none}
+#esm-items .ai-amount-input:focus{background-image:linear-gradient(#E07B00,#E07B00);color:#1F2937}
+#esm-items .esm-kc{display:inline-block;font-size:12px;font-weight:700;color:#9A3412}
+#esm-items .ai-item-mac{display:flex;align-items:center;gap:2px;flex-shrink:0;font-size:12px;font-weight:600;color:#6B6455;padding-left:4px;white-space:nowrap}
+#esm-items .ai-edit-input{box-sizing:border-box;width:42px;height:40px;padding:0;border:0;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(31,41,55,.10);font-family:'Prompt',sans-serif;font-size:14px;font-weight:600;color:#1F2937;text-align:center}
+#esm-items .ai-edit-input:focus{outline:none;box-shadow:0 0 0 2px #E07B00}
+#esm-items .ai-del-btn{width:40px;height:40px;margin:0 -12px 0 -8px;padding:0;font-size:14px;background:none;border:0;cursor:pointer;flex-shrink:0}
+#esm-items .esm-nm{box-sizing:border-box;width:100%;height:40px;margin-bottom:4px;border:1.5px solid #E7DFD0;border-radius:10px;padding:0 10px;font-family:'Prompt',sans-serif;font-size:14px;font-weight:600;color:#1F2937;background:#fff;outline:none}
+#esm-items .esm-nm:placeholder-shown,#esm-items .esm-nm:focus{border-color:#E07B00}
+#esm-items .ai-item-name>.esm-nm+span[title]{margin-left:0}
+#esm-items .esm-add{display:block;width:100%;min-height:44px;margin:0;border:0;border-bottom:1px dashed #D9CDB8;background:#FBF6EC;color:#9A3412;font-family:'Prompt',sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+#esm-items .ai-total-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 8px;margin-top:0;padding:12px 14px;border:0;border-radius:0 0 14px 14px;background:#1F2937}
+#esm-items .ai-total-kcal{font-size:20px;font-weight:800;color:#fff}
+#esm-items .ai-total-mac{font-size:12px;color:#E5E7EB;white-space:nowrap}
+#esm-items .ai-item-row.alc{flex-wrap:wrap}
+#esm-items .ai-item-row.alc .ai-item-name{flex:1 1 100%}
+#esm-items .ai-item-row.alc .ai-item-mac{margin-left:auto;padding-left:0}
+@media(max-width:360px){#esm-items .ai-item-row{flex-wrap:wrap}#esm-items .ai-item-name{flex:1 1 100%}#esm-items .ai-item-mac{margin-left:auto;padding-left:0}#esm-items .ai-total-kcal{font-size:16px}}
 .card.rv .card-header>:first-child,.card.rv .card-name .cn,.card.rv .card-meta .status-badge{display:none !important}
 .card .est-chip.ci{flex:1 1 100%;display:flex;justify-content:space-between;gap:12px;background:none;border:none;border-bottom:1px solid #F3F4F6;border-radius:0;padding:7px 0;font-size:14px;font-weight:400;color:#1F2937;line-height:1.45}
 .card .est-chip.ci .m{flex-shrink:0;font-size:12px;color:#6B7280;white-space:nowrap;padding-top:2px}
@@ -1349,7 +1383,7 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
       <label id="photo-add-btn" for="photo-input" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#F3F4F6;border-radius:10px;cursor:pointer;font-size:13px;font-family:'Prompt',sans-serif;color:var(--text)">
         <span style="font-size:20px">📷</span><span>แตะเพื่อถ่าย/เลือกรูป</span>
       </label>
-      <input type="file" id="photo-input" accept="image/*"
+      <input type="file" id="photo-input" accept="image/*" multiple
         style="position:absolute;width:1px;height:1px;opacity:0;left:0;top:0"
         onchange="onPhoto(this)" oninput="onPhoto(this)">
       <div id="photo-hint" style="font-size:11px;color:var(--gray);margin-top:6px">👊 วางมือไว้ข้างจาน · รูปจะถูกบีบอัดก่อนส่ง</div>
@@ -1531,7 +1565,7 @@ function _slowMsg(okText){
 //   (loadSavedMenus ดึงมา .limit(40) อยู่แล้ว 20 จึงยังอยู่ใต้เพดานการอ่าน)
 //   ประกาศไว้บนสุด เพราะถูกใช้ทั้งใน loadStudentData / loadSavedMenus / saveCurrentMenu
 const MENU_CAP=20;
-const APP_VERSION='v152-2026-12-21'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
+const APP_VERSION='v154-2026-12-21'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
 const _errLogged=new Set();let _errCount=0;
 // ═════ v120: บันทึกเหตุการณ์คิวมื้ออาหาร ═════
 // ★ แยกโควตาจาก _reportError โดยตั้งใจ — idb-known/photo-fail ยิงถี่จนกินเพดาน 10 หมด
@@ -5266,6 +5300,7 @@ async function _callGeminiAI(force){
   let _t0=Date.now(); // v45: จับเวลาตั้งแต่นักเรียนกดปุ่ม
   let text=document.getElementById('ai-food-input').value.trim(); // v143 ③: let — ปุ่ม "เติมที่เหลือ" แก้ข้อความ
   if(!text){showToast('กรุณาพิมพ์รายการอาหารก่อนค่ะ');return;}
+  if(_photoProcessing){showToast('⏳ กำลังย่อรูปอยู่ค่ะ รออีกครู่แล้วกดอีกทีนะคะ',3000);return;} // v153: ไม่งั้น AI คิดโดยยังไม่เห็นรูปที่เพิ่งเลือก
   // v71: บรรทัดที่ไม่ได้บอกปริมาณ = AI ต้องเดา → ชวนเติมก่อน แต่ไม่บังคับ (เตือนซ้ำข้อความเดิมไม่ต้องถามอีก)
   const _nq=_noQtyLines(text);
   if(_nq.length&&_lastQtyWarn!==text){
@@ -6167,9 +6202,9 @@ function _aiParenQ(s){const m=String(s||'').match(/\(\s*(?:~|ประมาณ)
 function _aiNum(s){const t=String(s||'').replace(/\([^)]*\)/g,' ').replace(/½/g,'1/2');const n=t.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?/);if(!n)return 0;const p=n[0].split('/');const v=p.length===2?parseFloat(p[0])/parseFloat(p[1]):parseFloat(p[0]);return isFinite(v)?v:0;}
 function _aiUnitHead(s){const t=String(s||'').replace(/\([^)]*\)/g,' ');const k=_aiExtractUnit(t);if(k)return k;const m=t.match(/[\d.\/½]+\s*([^\s\d(]+)/);return m?m[1].toLowerCase():'';}
 function _uKind(u){const n=_uNorm(u);if(n==='g')return 'g';if(n==='ml'||/^มล\.?$|มิลลิลิตร/.test(n))return 'ml';return '';}
-function updateAIAmount(idx,val){
-  if(!aiParsedData||!aiParsedData.items[idx])return;
-  const it=aiParsedData.items[idx];
+// v153: แยกตัวคิดสเกลออกจาก updateAIAmount ให้หน้า "แก้ไข" ในประวัติใช้ตัวเดียวกัน (ตรรกะเดิมทุกบรรทัด ย้ายที่อย่างเดียว)
+//   คืน null = ตัวเลขเกินจริง ไม่เปลี่ยนอะไร (ขึ้นคำเตือนแล้ว) · true = สเกลให้แล้ว · false = เก็บข้อความปริมาณอย่างเดียว
+function _aiScaleItem(it,val){
   // บันทึกค่าเดิมก่อน edit ครั้งแรก
   if(!it._orig){
     const origNum=_aiNum(it.amount||'');const _pq=_aiParenQ(it.amount||'');
@@ -6198,7 +6233,7 @@ function updateAIAmount(idx,val){
     const _na=Math.round((it._orig.a||0)*scale*10)/10; // v79: แก้ "1 แก้ว"→"2 แก้ว" แอลกอฮอล์ต้องสเกลตาม
     if(_nc>400||_np>300||_nf>300||_na>200){
       showToast('⚠️ ปริมาณที่กรอกทำให้สารอาหารเกินจริงมาก — เช็คหน่วยอีกครั้งนะคะ (ยังไม่เปลี่ยนให้)',4500);
-      return;
+      return null;
     }
     it.c=_nc;it.p=_np;it.f=_nf;it.a=_na;
     it.kcal=macroKcal(it.c,it.p,it.f,it.a);
@@ -6207,6 +6242,19 @@ function updateAIAmount(idx,val){
   it.amount=val;
   if(_og>0&&!_nq.g&&!_vq.g&&(_scaled&&_byNum||sameUnit&&newNum===it._orig.num))it.amount=String(val).trim()+' (~'+Math.round(_og*(scale||1))+' '+(it._orig.gu==='ml'?'มล.':'กรัม')+')'; // v143 ④: ช่องโชว์แค่หัว → ต่อกรัมกลับ
   else if(_scaled&&_byNum&&_og>0&&_nq.g===_og&&scale!==1)it.amount=String(val).replace(/(\(\s*(?:~|ประมาณ)?\s*)\d+(?:\.\d+)?/,'$1'+Math.round(_og*scale));
+  return _scaled;
+}
+function _aiAmtToast(_scaled){
+  // v86: เดิม toast นี้เด้งทุกกรณีแม้ตอนที่ไม่ได้คำนวณให้ — หน้าจอเขียน "200g" แต่มาโครยังเป็นของ 100 กรัม
+  showToast(_scaled
+    ?'✅ ปรับปริมาณแล้ว — คำนวณสารอาหารใหม่ให้อัตโนมัติค่ะ'
+    :'📝 บันทึกข้อความปริมาณแล้ว — แต่หน่วยไม่ตรงกับเดิม ระบบไม่ได้คำนวณใหม่ให้ ถ้าตัวเลขไม่ตรง แก้ C/P/F เองได้เลยค่ะ',
+    _scaled?2200:5000);
+}
+function updateAIAmount(idx,val){
+  if(!aiParsedData||!aiParsedData.items[idx])return;
+  const it=aiParsedData.items[idx];
+  const _scaled=_aiScaleItem(it,val);if(_scaled===null)return;
   // v71.1 ลบเฉพาะบรรทัดที่ตรงกับรายการที่เพิ่งแก้ — เดิมล้างทั้งกล่อง รายการอื่นที่ยังไม่บอกปริมาณเลยเงียบไปด้วย
   if(aiParsedData&&Array.isArray(aiParsedData._noQty)&&_hasQty(val||'')){
     const nm=(it.name||'').trim();
@@ -6214,11 +6262,7 @@ function updateAIAmount(idx,val){
   }
   recalcAITotal();
   renderAIResult(aiParsedData);
-  // v86: เดิม toast นี้เด้งทุกกรณีแม้ตอนที่ไม่ได้คำนวณให้ — หน้าจอเขียน "200g" แต่มาโครยังเป็นของ 100 กรัม
-  showToast(_scaled
-    ?'✅ ปรับปริมาณแล้ว — คำนวณสารอาหารใหม่ให้อัตโนมัติค่ะ'
-    :'📝 บันทึกข้อความปริมาณแล้ว — แต่หน่วยไม่ตรงกับเดิม ระบบไม่ได้คำนวณใหม่ให้ ถ้าตัวเลขไม่ตรง แก้ C/P/F เองได้เลยค่ะ',
-    _scaled?2200:5000);
+  _aiAmtToast(_scaled);
 }
 function recalcAITotal(){
   if(!aiParsedData)return;
@@ -6251,21 +6295,30 @@ function getWeighData(){
 }
 
 // PHOTO (multi-photo: สูงสุด 3 รูป)
+// v153: เลือกหลายรูปได้ในครั้งเดียว — เดิมรับทีละรูป ต้องแตะปุ่ม 3 รอบถึงจะครบ
+//   เลือกเกินที่ว่าง → ใช้เท่าที่ว่างตามลำดับที่เลือก แล้วบอก · รูปไหนเสียข้ามไป รูปอื่นยังแนบได้
+//   onchange + oninput ยิงคู่กัน: ตัวที่สองเจอ _photoProcessing (หรือ files ว่างเพราะถูกล้างแล้ว) แล้วออก
 function onPhoto(input){
-  const file=input.files&&input.files[0];
-  if(!file||_photoProcessing)return;
-  if(photoBase64List.length>=3){showToast('แนบได้สูงสุด 3 รูปค่ะ');input.value='';return;}
+  const files=[...((input&&input.files)||[])];
+  if(!files.length||_photoProcessing)return;
+  const room=3-photoBase64List.length;
+  if(room<=0){showToast('แนบได้สูงสุด 3 รูปค่ะ');input.value='';return;}
   _photoProcessing=true;
-  compressPhoto(file).then(b64=>{
-    photoBase64List.push(b64);
-    photoBase64=photoBase64List[0]; // backward compat
+  const use=files.slice(0,room),over=files.length>room;
+  (async()=>{
+    let bad=0,lastErr='';
+    for(const file of use){
+      try{
+        const b64=await compressPhoto(file);
+        if(photoBase64List.length<3){photoBase64List.push(b64);photoBase64=photoBase64List[0];renderPhotoThumbs();} // ขึ้นทีละรูป ไม่ต้องรอครบ
+      }catch(e){bad++;lastErr=(e&&e.message)||'ไม่ทราบสาเหตุ';} // v76: ห้ามกลืน error เงียบ
+    }
+    photoBase64=photoBase64List[0]||null; // backward compat
+    _photoProcessing=false;
     renderPhotoThumbs();
-    _photoProcessing=false;
-  }).catch(e=>{
-    // v76: เดิมกลืน error เงียบ นักเรียนกดแล้วไม่มีอะไรเกิดขึ้น นึกว่าปุ่มเสีย
-    _photoProcessing=false;
-    showToast('⚠️ แนบรูปนี้ไม่ได้ ('+((e&&e.message)||'ไม่ทราบสาเหตุ')+') ลองถ่ายใหม่หรือเลือกรูปอื่นนะคะ',4500);
-  });
+    if(bad)showToast(use.length===1?'⚠️ แนบรูปนี้ไม่ได้ ('+lastErr+') ลองถ่ายใหม่หรือเลือกรูปอื่นนะคะ':'⚠️ แนบไม่ได้ '+bad+' รูป ('+lastErr+') ลองเลือกรูปอื่นนะคะ',4500);
+    else if(over)showToast('แนบได้สูงสุด 3 รูปค่ะ — ใช้ '+use.length+' รูปแรกที่เลือก',5000);
+  })().catch(()=>{_photoProcessing=false;});
   input.value=''; // allow re-select same file
 }
 
@@ -7321,6 +7374,21 @@ function exitTestMode(){
   document.getElementById('success-screen').style.display='none';
   document.getElementById('coach-view').style.display='block';
   histCache=null;
+}
+
+// v154: มื้อที่กลับมารอตรวจเพราะนักเรียนแก้ตัวเลขหลังอนุมัติ — บอกโค้ชว่าแก้จากเท่าไหร่เป็นเท่าไหร่
+//   รวมรายการแก้ที่อยู่ในรอบเดียวกัน (ra เดียวกันกับรายการล่าสุด): ค่าเดิมของครั้งแรก → ค่าใหม่ของครั้งสุดท้าย
+function _reEditHtml(s){
+  try{
+    if(!s||s.status!=='pending'||!Array.isArray(s.editHistory)||!s.editHistory.length)return '';
+    const last=s.editHistory[s.editHistory.length-1];
+    if(!last||!last.ra||last.by!=='student')return '';
+    const run=s.editHistory.filter(h=>h&&h.ra===last.ra);
+    const m={},order=[];
+    run.forEach(h=>(h.fields||[]).forEach(f=>{if(!f||!f.k)return;if(!(f.k in m)){m[f.k]={from:f.from,to:f.to};order.push(f.k);}else m[f.k].to=f.to;}));
+    const rows=order.filter(k=>m[k].from!==m[k].to).map(k=>`<div class="rr"><span class="k">${escHtml(k)}</span><span class="o">${escHtml(String(m[k].from))}g</span><span class="a">→</span><b>${escHtml(String(m[k].to))}g</b></div>`).join('');
+    return `<div class="re-edit"><div class="t">✏️ นักเรียนแก้ตัวเลขหลังอนุมัติ — ตรวจอีกรอบ</div>${rows||'<div class="rr"><span>แก้รายการอาหาร (ยอดรวมเท่าเดิม)</span></div>'}</div>`;
+  }catch(_){return '';}
 }
 
 // COACH LOG MODE
@@ -9607,7 +9675,7 @@ function buildCard(s){
       ({src:srcHtml,asm:asmHtml}=_aiSrcHtml(s,wd));
       // v46: ป้าย 🤖 = ไม่มีในฐานข้อมูล AI ประมาณเอง → โค้ชควรตรวจรายการนี้เป็นพิเศษ
       // v146: แถวตัวหนังสือ ตัวเลขชิดขวา · ติดป้ายเฉพาะรายการที่มาจากฐานข้อมูล (ข้อมูลจริง: 88% ของรายการเป็น AI ประมาณเอง — เดิมติด 🤖 เหลืองแทบทุกเม็ด)
-      chips=wd.aiItems.map(it=>`<span class="est-chip gram ci" title="${it._src==='db'?'ค่าจากฐานข้อมูล':'AI ประมาณเอง (ไม่มีในฐานข้อมูล) — ควรตรวจ'}"><span class="n">${it.fromPhoto?'📷 ':''}${escHtml(it.name||'')} ${escHtml(it.amount||'')}${it._src==='db'?' <i class="db">ฐานข้อมูล</i>':''}</span><span class="m">C${it.c} P${it.p} F${it.f}${it.a>0?` 🍷${it.a}`:''}</span></span>`).join('')+_aiCoachExtra(wd); // v79 · v143: กินร่วม/AI ไม่ได้นับ
+      chips=wd.aiItems.map(it=>`<span class="est-chip gram ci" title="${it._src==='db'?'ค่าจากฐานข้อมูล':it._src==='manual'?'นักเรียนเพิ่มรายการนี้และพิมพ์ตัวเลขเอง — ควรตรวจ':'AI ประมาณเอง (ไม่มีในฐานข้อมูล) — ควรตรวจ'}"><span class="n">${it.fromPhoto?'📷 ':''}${escHtml(it.name||'')} ${escHtml(it.amount||'')}${it._src==='db'?' <i class="db">ฐานข้อมูล</i>':it._src==='manual'?' <i class="mn">พิมพ์เอง</i>':''}</span><span class="m">C${it.c} P${it.p} F${it.f}${it.a>0?` 🍷${it.a}`:''}</span></span>`).join('')+_aiCoachExtra(wd); // v79 · v143: กินร่วม/AI ไม่ได้นับ
     }else{
       // v79: มื้อที่ไม่มีรายการย่อย (เช่นโค้ชเคยแก้จนล้าง aiItems) ก็ต้องรวมแคลแอลกอฮอล์เหมือนกัน
       const _wdAlc=Math.max(0,+wd.alc||0);
@@ -9688,7 +9756,7 @@ function buildCard(s){
   }
   const corrPanel=(showCorr&&s.mode!=='mission')?buildCorrPanel(s,cs):'';
   const testBadge=s.isTest?'<span style="background:#EDE9FE;color:#7C3AED;border-radius:6px;padding:1px 7px;font-size:11px;margin-left:4px">🧪 ทดสอบ</span>':'';
-  return`<div class="card${(_revUid&&s.status==='pending')?' rv':''}" id="card-${s.id}"><div class="card-header">${avatarHtml}<div><div class="card-name"><span class="cn">${escHtml(s.displayName||'นักเรียน')}</span><span class="mode-tag ${s.mode}">${modeLabel}</span>${testBadge}${_aiCoachBadge(s)}</div><div class="card-meta">${dateLabel}${s.mode==='mission'?'ภารกิจ':'มื้อ'+s.meal} &nbsp;${statusBadge}</div></div><div class="card-time">${timeStr}</div></div>${photoHtml}<div class="card-body">${srcHtml}<div class="est-chips">${chips}</div>${asmHtml}${s.mode==='mission'?'':macroBar}${corrNote}${actions}</div>${corrPanel}</div>`; // v124: ภารกิจไม่มี macro bar
+  return`<div class="card${(_revUid&&s.status==='pending')?' rv':''}" id="card-${s.id}"><div class="card-header">${avatarHtml}<div><div class="card-name"><span class="cn">${escHtml(s.displayName||'นักเรียน')}</span><span class="mode-tag ${s.mode}">${modeLabel}</span>${testBadge}${_aiCoachBadge(s)}</div><div class="card-meta">${dateLabel}${s.mode==='mission'?'ภารกิจ':'มื้อ'+s.meal} &nbsp;${statusBadge}</div></div><div class="card-time">${timeStr}</div></div>${photoHtml}<div class="card-body">${srcHtml}<div class="est-chips">${chips}</div>${asmHtml}${s.mode==='mission'?'':macroBar}${_reEditHtml(s)}${corrNote}${actions}</div>${corrPanel}</div>`; // v124: ภารกิจไม่มี macro bar
 }
 
 // v82 BUGFIX: โค้ชแก้มื้อโหมด Hand แล้วกลับมาแก้ซ้ำ → ปุ่มทุกตัวเด้งกลับเป็นค่าดั้งเดิมของนักเรียน
@@ -10217,15 +10285,16 @@ async function doApproveQuiet(id){
   _justActedIds.add(id); // v59: จำไว้ว่าโค้ชเพิ่งจัดการรายการนี้ → ยังกดดูรูปได้แม้หลุด 10 ล่าสุด
   if(_approveInProgress.has(id))return; // M1
   _approveInProgress.add(id);
+  const _reRev=!!document.querySelector('#card-'+id+' .re-edit'); // v154: การ์ดนี้เป็นมื้อที่นักเรียนแก้ตัวเลขหลังอนุมัติ (ดูจากกล่องบนการ์ด — ต้องอ่านก่อนการ์ดถูกวาดใหม่)
   // v83: เดิมลบ cState ทิ้ง "ก่อน" guard และก่อนอ่านอะไรเลย (doApprove แก้เรื่องนี้ไปแล้วใน v63.1 ตัวนี้ตกค้าง)
   //   ปุ่ม "✅ อนุมัติ" กับ "💬 อนุมัติ + ข้อความ" อยู่ติดกันบนจอมือถือ — นิ้วโดนผิดปุ่ม = ข้อความที่พิมพ์ไว้หายเงียบ
   const _pendingCmt=(document.getElementById(`approve-comment-${id}`)?.value||'').trim();
   if(_pendingCmt&&!await askConfirm('มีข้อความที่ยังไม่ได้ส่งอยู่ในแผงนะคะ\nกด "อนุมัติเงียบ" ข้อความนี้จะไม่ถูกส่ง',{icon:'💬',okText:'อนุมัติเงียบ',cancelText:'กลับไปแก้'})){_approveInProgress.delete(id);return;}
   if(cState[id])delete cState[id]; // v59: ล้างสถานะการ์ด (รวม _sub ที่กินหน่วยความจำ) หลังจัดการเสร็จ
   try{
-    const _r=await _fsWrite(db.collection('submissions').doc(id).update({
+    const _r=await _fsWrite(db.collection('submissions').doc(id).update(_reRev?{status:'approved'}:{
       status:'approved',coachComment:'',coachCommentSent:true
-    })); // W1
+    })); // W1 · v154: มื้อรอตรวจใหม่ → เปลี่ยนแค่สถานะ ข้อความเดิมของโค้ชยังอยู่
     if(cState[id])delete cState[id].approveOpen;
     _syncCard(id); // v95: วาดใบเดียว
     showToast(_r==='timeout'?_slowMsg('📡 เน็ตช้า — อนุมัติไว้ในเครื่องแล้ว จะซิงค์อัตโนมัติค่ะ'):'✅ อนุมัติแล้วค่ะ',_r==='timeout'?4500:2500);
@@ -11521,7 +11590,7 @@ function _editSaveLock(on){
 
 function closeEditSub(){
   document.getElementById('edit-sub-modal').style.display='none';
-  _editSubId=null;_editSubMode=null;
+  _editSubId=null;_editSubMode=null;_esmItems=null; // v153
   _editSubCurrentPhoto=null;_editSubNewPhoto=null;_editPhotoRemoved=false;
   _editSubOrigC=0;_editSubOrigP=0;_editSubOrigF=0;_editSubOrigName='';
 }
@@ -11670,9 +11739,95 @@ async function editHistSub(id){
   const esmFb=document.getElementById('esm-feedback');
   if(esmFb)esmFb.value='';
 
+  _esmInit(s,c,p,f); // v153
   document.getElementById('edit-sub-modal').style.display='flex';
   switchEditMode(_editSubMode);
 }
+
+// ═════ v153: รายการอาหารแยกในหน้า "แก้ไข" ═════
+//   เปิดเฉพาะมื้อ AI ที่ (ก) ยังมี weighData.aiItems (ข) โค้ชยังไม่ได้แก้ตัวเลข (ค) รายการบวกกันได้เท่ายอดของมื้อ
+//   นอกนั้นใช้ช่องยอดรวม 3 ช่องแบบเดิม · ทุกอย่างอยู่ในหน่วยความจำจนกด "บันทึก" (ยกเลิก = ไม่เปลี่ยนอะไร) · ไม่เรียก AI
+let _esmItems=null,_esmSig0='';
+function _esmOn(){return !!(_esmItems&&_editSubMode==='weigh');}
+function _esmSig(){return JSON.stringify((_esmItems||[]).map(it=>[String(it.name||'').trim(),String(it.amount||'').trim(),+it.c||0,+it.p||0,+it.f||0,+it.a||0]));}
+function _esmInit(s,c,p,f){
+  _esmItems=null;
+  try{
+    const its=(s&&s.mode==='weigh'&&s.weighData&&Array.isArray(s.weighData.aiItems))?s.weighData.aiItems:null;
+    if(!its||!its.length||s.correction||s.status==='corrected')return;
+    const r=v=>Math.round((+v||0)*10)/10;let sc=0,sp=0,sf=0;
+    its.forEach(it=>{sc+=+it.c||0;sp+=+it.p||0;sf+=+it.f||0;});
+    if(Math.abs(r(sc)-r(c))>0.5||Math.abs(r(sp)-r(p))>0.5||Math.abs(r(sf)-r(f))>0.5)return;
+    _esmItems=its.map(it=>{const{_orig,...rest}=it;const o={...rest,name:String(rest.name||''),amount:String(rest.amount||''),c:+rest.c||0,p:+rest.p||0,f:+rest.f||0,a:+rest.a||0};o.kcal=macroKcal(o.c,o.p,o.f,o.a);return o;});
+    _esmSig0=_esmSig(); // v154
+  }catch(_){_esmItems=null;}
+}
+function _esmRender(){
+  const box=document.getElementById('esm-items'),mac=document.getElementById('esm-macros');if(!box)return;
+  const on=_esmOn();
+  box.style.display=on?'block':'none';if(mac)mac.style.display=on?'none':'';
+  const note=document.getElementById('esm-mode-note');if(note&&on)note.textContent=''; // "กรอกค่ารวม Macro" ไม่ตรงกับหน้ารายการแยก
+  if(!on){box.innerHTML='';return;}
+  const tag=it=>it._src==='manual'?'<span title="นักเรียนพิมพ์ตัวเลขเอง" style="background:#E0F2FE;color:#075985">✍️ พิมพ์เอง</span>'
+    :(it.fromPhoto?'<span title="AI เพิ่มเพราะเห็นในรูป" style="background:#DBEAFE;color:#1D4ED8">📷 จากรูป</span>':'')
+     +(it._src==='db'?'<span title="อ้างอิงฐานข้อมูล" style="background:#DCFCE7;color:#166534">📚</span>':'<span title="ไม่มีในฐานข้อมูล — AI ประมาณให้" style="background:#FEF3C7;color:#92400E">🤖 ประมาณ</span>');
+  const num=(i,k,v,man)=>`<input type="number" inputmode="decimal" class="ai-edit-input" value="${man&&!v?'':v}" step="0.1" min="0" oninput="_esmSet(${i},'${k}',this.value)">`;
+  box.innerHTML=`<div class="esm-h">รายการอาหาร · แก้ตัวเลขหรือปริมาณ หรือลบรายการได้</div><div class="esm-l">`
+   +_esmItems.map((it,i)=>{const man=it._src==='manual';return `<div class="ai-item-row${(it.a>0)?' alc':''}">
+      <div class="ai-item-name">${man?`<input type="text" class="esm-nm" maxlength="60" value="${escHtml(it.name)}" placeholder="ชื่ออาหาร" oninput="_esmName(${i},this.value)">`:escHtml(it.name)}${tag(it)}<br><input type="text" class="ai-amount-input" maxlength="60" value="${escHtml(man?it.amount:_amtHead(it.amount))}" placeholder="ปริมาณ" onchange="_esmAmt(${i},this.value)"><br><span class="esm-kc" id="esm-k-${i}">${_amtLine(it)}</span></div>
+      <div class="ai-item-mac">C${num(i,'c',it.c,man)}P${num(i,'p',it.p,man)}F${num(i,'f',it.f,man)}${(it.a>0)?`<span title="แอลกอฮอล์ (เอทานอล) — ให้ 7 kcal/g ไม่นับเป็นคาร์บ/โปรตีน/ไขมัน">🍷</span>${num(i,'a',it.a,false)}`:''}</div>
+      <button type="button" class="ai-del-btn" onclick="_esmDel(${i})">🗑️</button>
+    </div>`;}).join('')
+   +`<button type="button" class="esm-add" onclick="_esmAdd()">＋ เพิ่มรายการเอง</button>
+    <div class="ai-total-bar"><span class="ai-total-kcal" id="esm-tot-kcal"></span><span class="ai-total-mac" id="esm-tot-mac"></span></div></div>`;
+  _esmTotal();
+}
+function _esmAlc(){let a=0;(_esmItems||[]).forEach(it=>{a+=+it.a||0;});return Math.round(a*10)/10;}
+// ยอดรวม = ผลบวกของรายการ (สูตรเดียวกับ recalcAITotal) · เขียนลงช่องยอดรวมที่ซ่อนอยู่ด้วย ให้ saveHistEdit อ่านค่าเดิมได้ตามปกติ
+function _esmTotal(){
+  if(!_esmItems)return;
+  let c=0,p=0,f=0;_esmItems.forEach(it=>{c+=it.c||0;p+=it.p||0;f+=it.f||0;});
+  c=Math.round(c*10)/10;p=Math.round(p*10)/10;f=Math.round(f*10)/10;const a=_esmAlc();
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v;};set('esm-carb',c);set('esm-prot',p);set('esm-fat',f);
+  const k=document.getElementById('esm-tot-kcal'),m=document.getElementById('esm-tot-mac');
+  if(k)k.textContent=macroKcal(c,p,f,a)+' kcal';
+  if(m)m.textContent=`C ${c}g · P ${p}g · F ${f}g`+(a>0?` · 🍷 ${a}g`:'');
+}
+function _esmSet(i,field,val){
+  const it=_esmItems&&_esmItems[i];if(!it)return;
+  const v=Math.max(0,parseFloat(val)||0);
+  if(_aiOverCap(field,v)){showToast('⚠️ ตัวเลขนี้เกินจริงมาก — เช็คอีกครั้งนะคะ (ยังไม่เปลี่ยนให้)',4000);return;}
+  it[field]=v;it.kcal=macroKcal(it.c,it.p,it.f,it.a);
+  const k=document.getElementById('esm-k-'+i);if(k)k.innerHTML=_amtLine(it); // ไม่วาดใหม่ทั้งก้อน — เคอร์เซอร์ต้องไม่เด้งออกจากช่อง
+  _esmTotal();
+}
+function _esmName(i,val){const it=_esmItems&&_esmItems[i];if(it&&it._src==='manual')it.name=String(val||'').slice(0,60);}
+function _esmAmt(i,val){
+  const it=_esmItems&&_esmItems[i];if(!it)return;
+  val=String(val||'').slice(0,60);
+  if(it._src==='manual'){it.amount=val.trim();return;} // รายการพิมพ์เอง: ปริมาณเป็นข้อความเฉยๆ ตัวเลขนักเรียนกรอกเอง
+  const sc=_aiScaleItem(it,val);
+  if(sc===null){_esmRender();return;}
+  _esmRender();_aiAmtToast(sc);
+}
+function _esmDel(i){if(!_esmItems||!_esmItems[i])return;_esmItems.splice(i,1);_esmRender();}
+function _esmAdd(){
+  if(!_esmItems)return;
+  if(_esmItems.length>=30){showToast('รายการเยอะเกินไปแล้วค่ะ',2500);return;}
+  _esmItems.push({name:'',amount:'',c:0,p:0,f:0,a:0,kcal:0,_src:'manual'});
+  _esmRender();
+  try{const n=document.querySelectorAll('#esm-items .esm-nm');const e=n[n.length-1];if(e){e.scrollIntoView({block:'center'});e.focus();}}catch(_){}
+}
+// คืนข้อความเตือนถ้ายังบันทึกไม่ได้ · '' = ผ่าน
+function _esmCheck(){
+  if(!_esmItems.length)return 'ไม่มีรายการเหลือแล้วค่ะ — ถ้าจะลบทั้งมื้อ ใช้ปุ่ม "ลบ" ในประวัตินะคะ';
+  for(const it of _esmItems){
+    if(it._src!=='manual')continue;
+    if(!String(it.name||'').trim()||!((it.c||0)+(it.p||0)+(it.f||0)>0))return 'รายการที่เพิ่มเองยังกรอกไม่ครบค่ะ — ใส่ชื่ออาหาร และตัวเลขอย่างน้อย 1 ช่อง (หรือกดถังขยะเพื่อเอาออก)';
+  }
+  return '';
+}
+function _esmClean(){return _esmItems.map(it=>{const{_orig,...rest}=it;return {...rest,name:String(rest.name||'').trim(),amount:String(rest.amount||'').trim()};});}
 
 function switchEditMode(mode){
   _editSubMode=mode;
@@ -11695,6 +11850,7 @@ function switchEditMode(mode){
     else if(mode==='hand')note.textContent='👊 กรอกตามสัดส่วน / ปริมาณที่ประเมินเอง';
     else note.textContent='✨ กรอกค่ารวม Macro ที่ได้จาก AI';
   }
+  try{_esmRender();}catch(_){} // v153: สลับหมวด → โชว์/ซ่อนรายการแยก
 }
 
 async function saveHistEdit(){
@@ -11714,6 +11870,9 @@ async function saveHistEdit(){
   }
   const menuName=document.getElementById('esm-name').value.trim();
   const menuDesc=document.getElementById('esm-desc').value.trim();
+  // v153: หน้ารายการแยก — ตรวจรายการก่อน แล้วให้ยอดรวมในช่อง (ที่ซ่อนอยู่) ตรงกับผลบวกของรายการ
+  const _bd=_esmOn();
+  if(_bd){const _e=_esmCheck();if(_e){showToast(_e,5500);if(btn){btn.disabled=false;btn.textContent='💾 บันทึก';}return;}_esmTotal();}
   const c=parseFloat(document.getElementById('esm-carb').value)||0;
   const p=parseFloat(document.getElementById('esm-prot').value)||0;
   const f=parseFloat(document.getElementById('esm-fat').value)||0;
@@ -11725,10 +11884,28 @@ async function saveHistEdit(){
     if(rnd(c)!==_editSubOrigC)histFields.push({k:'คาร์บ',from:_editSubOrigC,to:rnd(c)});
     if(rnd(p)!==_editSubOrigP)histFields.push({k:'โปรตีน',from:_editSubOrigP,to:rnd(p)});
     if(rnd(f)!==_editSubOrigF)histFields.push({k:'ไขมัน',from:_editSubOrigF,to:rnd(f)});
-    const histEntry=histFields.length?{
+    let histEntry=histFields.length?{
       at:new Date().toISOString(),fields:histFields,
       by:(typeof isCoach!=='undefined'&&isCoach)?'coach':'student' // F2: บันทึกว่าใครแก้
     }:null;
+    // v154: นักเรียนแก้ "ตัวเลข" ของมื้อที่โค้ชอนุมัติแล้ว → ถามก่อน แล้วมื้อกลับไปรอตรวจ
+    //   ตัวเลข = ยอดคาร์บ/โปรตีน/ไขมันเปลี่ยน หรือรายการแยกเปลี่ยน (แม้ยอดรวมเท่าเดิม) · แก้แค่มื้อ/วันที่/ชื่อ/รูป ไม่นับ
+    //   เคสที่โค้ชเคยแก้ตัวเลข (correction) มีทางของมันอยู่แล้วด้านล่าง ไม่แตะ
+    const _s0=(histCache||studentSubsCache||[]).find(x=>x.id===_editSubId);
+    const _byStu=!(typeof isCoach!=='undefined'&&isCoach);
+    const _numChg=histFields.length>0||(_bd&&_esmSig()!==_esmSig0);
+    const _lastH=(_s0&&Array.isArray(_s0.editHistory)&&_s0.editHistory.length)?_s0.editHistory[_s0.editHistory.length-1]:null;
+    let _ra=null; // รหัสรอบ "รอตรวจใหม่" — รายการแก้ในรอบเดียวกันใช้รหัสเดียวกัน การ์ดโค้ชรวมให้เป็นก้อนเดียว
+    if(_byStu&&_numChg&&_s0&&!_s0.correction){
+      if(_s0.status==='approved'){
+        if(!await askConfirm('มื้อนี้โค้ชอนุมัติแล้ว\nถ้าบันทึกตัวเลขที่แก้ มื้อนี้จะกลับไปรอโค้ชตรวจใหม่\n\nบันทึกเลยไหมคะ?',{icon:'⚠️',okText:'บันทึก'}))return;
+        _ra=Date.now();
+      }else if(_s0.status==='pending'&&_lastH&&_lastH.ra){_ra=_lastH.ra;} // ยังรอตรวจใหม่อยู่แล้วแก้ซ้ำ → รอบเดิม
+    }
+    if(_ra){
+      if(!histEntry)histEntry={at:new Date().toISOString(),fields:[],by:'student'}; // รายการแยกเปลี่ยนแต่ยอดรวมเท่าเดิม
+      histEntry.ra=_ra;
+    }
 
     let upd={meal,mealDate,mode:_editSubMode,edited:true,editedAt:firebase.firestore.FieldValue.serverTimestamp()};
     if(histEntry)upd.editHistory=firebase.firestore.FieldValue.arrayUnion(histEntry);
@@ -11739,6 +11916,7 @@ async function saveHistEdit(){
     //   และเพราะ throw อยู่ใน try/catch จึงไม่เข้า errorLogs ด้วย — โค้ชไม่มีทางรู้ว่ามีคนติดปัญหานี้อยู่
     const s=(histCache||studentSubsCache||[]).find(x=>x.id===_editSubId);
     const _oldAlc=(s&&s.weighData&&Math.max(0,+s.weighData.alc||0))||0;
+    const _alcNow=_bd?_esmAlc():_oldAlc; // v153: รายการแยก → แอลกอฮอล์รวมมาจากรายการ (ลบเบียร์ออก แคลแอลกอฮอล์ต้องหายด้วย)
 
     if(_editSubMode==='hand'){
       upd['handData.menuName']=menuName;
@@ -11763,11 +11941,13 @@ async function saveHistEdit(){
       upd['weighData.carb']=c;
       upd['weighData.protein']=p;
       upd['weighData.fat']=f;
-      upd['weighData.kcal']=macroKcal(c,p,f,_oldAlc); // v79: อย่าทิ้งแคลแอลกอฮอล์ตอนแก้มาโคร (v83: ใช้ s ที่หาไว้ด้านบน)
+      upd['weighData.kcal']=macroKcal(c,p,f,_alcNow); // v79: อย่าทิ้งแคลแอลกอฮอล์ตอนแก้มาโคร (v83: ใช้ s ที่หาไว้ด้านบน)
+      if(_bd)upd['weighData.alc']=_alcNow; // v153
       // BUGFIX v47: ล้างรายการย่อยเดิมทิ้ง — ไม่งั้นการ์ดโค้ช/ประวัติยังโชว์รายการเก่าที่บวกแล้วไม่เท่ายอดใหม่
       // v143 BUGFIX: ล้างเฉพาะตอนแก้ตัวเลขจริง — เดิมแก้แค่มื้อ/วัน/ชื่อ/รูป ก็ล้าง → การ์ดโค้ชเหลือแค่ "AI: + 50 ตัวอักษรแรก"
       //   (ข้อมูลจริง: มื้อ AI 166 มื้อโดนล้างทั้งที่ไม่มีการแก้ตัวเลขเลย)
-      if(histFields.length||!(s&&s.mode==='weigh'))upd['weighData.aiItems']=null;
+      if(_bd)upd['weighData.aiItems']=_esmClean(); // v153: เก็บรายการแยกที่แก้แล้วไว้ — โค้ชยังเห็นทีละรายการ
+      else if(histFields.length||!(s&&s.mode==='weigh'))upd['weighData.aiItems']=null;
     }
     // v90: สลับโหมดแล้วต้องล้าง kcal ของโหมดเดิมทิ้งด้วย
     //   ไม่ล้าง "ทั้ง blob" เพราะจะลบข้อมูลดั้งเดิมของนักเรียนทิ้ง — ล้างเฉพาะเลขที่ทำให้เลือกผิด
@@ -11779,12 +11959,13 @@ async function saveHistEdit(){
 
     // อัปเดต top-level total ให้ตรงกับค่าที่แก้ (ใช้เป็น fallback + reference)
     // v83: เดิมคิด 4·4·9 → เอกสารเดียวกันเก็บแคลไว้ 2 เลขที่ขัดกัน (weighData.kcal มีแอลกอฮอล์ total.kcal ไม่มี)
-    upd.total={c,p,f,kcal:macroKcal(c,p,f,_editSubMode==='weigh'?_oldAlc:0)};
+    upd.total={c,p,f,kcal:macroKcal(c,p,f,_editSubMode==='weigh'?_alcNow:0)};
 
     // ถ้าโค้ชเคย correct → reset กลับ pending ให้โค้ช review ใหม่
     // BUGFIX v44: correction ของโค้ชถูกเซฟเป็น status:'approved'+correction (ไม่ใช่ 'corrected') — เดิมเช็คแค่ 'corrected'
     // ทำให้ correction เก่าค้างอยู่และ override ค่าที่แก้ใหม่ (getSubMacros อ่าน correction ก่อนเสมอ) → แก้แล้วเหมือนไม่แก้
     if(s&&(s.status==='corrected'||s.correction)){upd.status='pending';upd.correction=null;}
+    else if(_ra&&_s0.status==='approved')upd.status='pending'; // v154
 
     // Photo: อัปโหลดรูปใหม่ หรือลบรูปเดิม
     if(_editSubNewPhoto){
@@ -11940,8 +12121,10 @@ setTimeout(()=>{try{_checkAppVersion();}catch(_){}} ,3000); // v96: เช็ค
       </div>
     </div>
 
+    <!-- v153: รายการอาหารแยก (มื้อ AI ที่ยังมีรายการเก็บอยู่) — แสดงแทนช่องยอดรวมด้านล่าง -->
+    <div id="esm-items" style="display:none"></div>
     <!-- C P F -->
-    <div style="background:#F9FAFB;border-radius:10px;padding:12px;margin-bottom:16px">
+    <div id="esm-macros" style="background:#F9FAFB;border-radius:10px;padding:12px;margin-bottom:16px">
       <div style="font-size:11px;font-weight:600;color:var(--gray);margin-bottom:8px">Macros (กรัม)</div>
       <div style="display:flex;gap:8px">
         <div style="flex:1;text-align:center">
