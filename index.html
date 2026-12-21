@@ -338,6 +338,286 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
 .hact{display:flex;justify-content:flex-end;gap:18px;margin-top:6px}
 .hbtn{background:none;border:none;padding:6px 2px;font-size:13px;font-weight:600;color:#374151;font-family:'Prompt',sans-serif;cursor:pointer}
 .hbtn.del{color:#DC2626}
+/* ═══ v148: การ์ด "วันนี้" · แก้วน้ำ · มื้อบรรทัดเดียว · เมนูโปรดแบบพับ ═══ */
+#student-view.tab-log #date-strip,#student-view.tab-log #program-bar,#daily-progress{display:none !important}
+.tdy{margin:8px 12px 8px;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:8px 14px 10px}
+.tdy-h{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.tdy-h b{font-size:17px;font-weight:700;color:#1F2937;white-space:nowrap}
+.tdy-h .dt{font-size:12px;color:#6B7280;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdy-h .back{flex-shrink:0;font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;border-radius:6px;padding:2px 7px}
+.tdy-h .chg{flex-shrink:0;margin-left:auto;font-size:13px;font-weight:600;color:#374151;border:1.5px solid #D1D5DB;border-radius:999px;padding:4px 11px;background:#fff;font-family:'Prompt',sans-serif;cursor:pointer}
+.tdy-b{display:flex;gap:12px;align-items:center}
+.tdy-ring{position:relative;width:78px;height:78px;flex-shrink:0}
+.tdy-ring svg{width:78px;height:78px;transform:rotate(-90deg)}
+.tdy-ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tdy-ring .n b{font-size:19px;font-weight:800;line-height:1.1}.tdy-ring .n span{font-size:10px;color:#6B7280}
+.tdy-mx{flex:1;min-width:0}
+.tdy-mx .top{font-size:12.5px;color:#6B7280;margin-bottom:3px}.tdy-mx .top b{color:#1F2937;font-size:14px}
+.tdy-mr{margin-bottom:3px}.tdy-mr:last-child{margin-bottom:0}
+.tdy-mr .l{display:flex;justify-content:space-between;font-size:12px;color:#374151;margin-bottom:2px}
+.tdy-mr .l b{font-weight:700;color:#1F2937}.tdy-mr .l i{font-style:normal;color:#6B7280}
+.tdy-mr .t{height:5px;border-radius:99px;background:#F1EFEA;overflow:hidden}.tdy-mr .t div{height:100%;border-radius:99px}
+.tdy-mr.ov .l b{color:#DC2626}
+.tdy-nt{font-size:13px;color:#6B7280;padding:6px 0 2px}.tdy-nt b{color:#1F2937}
+#tdy-sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9000;display:flex;align-items:flex-end}
+#tdy-sheet .sh{background:#fff;border-radius:20px 20px 0 0;width:100%;padding:10px 16px 22px;box-sizing:border-box;max-height:86vh;overflow-y:auto}
+#tdy-sheet .bar{width:40px;height:4px;border-radius:99px;background:#E5E7EB;margin:0 auto 12px}
+#tdy-sheet h3{font-size:16px;margin:0 0 4px;color:#1F2937}#tdy-sheet p{font-size:12.5px;color:#6B7280;margin:0 0 6px}
+#tdy-sheet .o{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 4px;border:none;border-bottom:1px solid #F3F4F6;background:none;font-size:15px;color:#1F2937;font-family:'Prompt',sans-serif;cursor:pointer;text-align:left}
+#tdy-sheet .o span{font-size:12.5px;color:#6B7280}#tdy-sheet .o.on{font-weight:700;color:#B45309}
+#water-strip .wstrip{margin-top:0;margin-bottom:6px;padding-top:8px;padding-bottom:8px}
+.meal-bar{display:flex;align-items:center;gap:10px;padding:2px 12px 8px;background:transparent;border-bottom:none}
+.meal-bar p{margin:0;font-size:13px;white-space:nowrap}
+.meal-bar .meal-btns{flex:1}
+.meal-btn{padding:7px 2px;white-space:nowrap}
+@media(max-width:350px){.meal-bar{gap:6px;padding-left:10px;padding-right:10px}.meal-bar p{font-size:12px}.meal-btn{font-size:12px;padding:7px 0}.tdy-h .back{display:none}}
+.tdy-h b.bk{color:#B45309}
+.saved-menu-area{background:none;border:none;padding:0}
+.fvh{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;border:1.5px solid #F5D58A;background:#FFFBEB;border-radius:12px;font-size:14px;font-weight:600;color:#92400E;cursor:pointer}
+.fvh .ar{font-size:12.5px;font-weight:400}
+.fvl{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow-y:auto;padding:8px 0 0}
+/* ═══ v149: หน้าตาแบบ B (ภัทรเลือกจากภาพตัวอย่าง 20 ธ.ค.) — พื้นครีม การ์ดลอย · แก้เฉพาะสี/ขนาด/ระยะ ไม่แตะข้อความและตัวเลข ═══ */
+/* ---------- B1. canvas + header ---------- */
+#student-view{background:#F6F2EA;min-height:100vh;box-sizing:border-box}
+#student-view .app-header{border-bottom:0;box-shadow:0 1px 0 rgba(31,41,55,.06),0 4px 12px rgba(31,41,55,.04)}
+#student-view .app-header .logo{box-shadow:0 0 0 3px #FDE9C8}
+#student-view .app-header h1{font-size:16px;font-weight:700;color:#1F2937}
+#student-view #streak-pill{box-sizing:border-box;height:28px;padding:0 10px;border:0;border-radius:999px;background:#FFEFD6;color:#9A3412;font-weight:700;line-height:1}
+#student-view #mission-pill{border-radius:999px;height:40px;padding:0 10px;margin:-6px;border:6px solid transparent;background-clip:padding-box;line-height:1}
+#student-view #mission-pill.mp-hot{border-color:transparent}
+
+/* ---------- B2. "วันนี้" hero card: bigger ring, 24px number, thicker bars ---------- */
+#student-view .tdy{margin:8px 12px;padding:8px 16px 12px;border:0;border-radius:20px;background:linear-gradient(180deg,#fff 55%,#FFF9EE 100%);box-shadow:0 1px 2px rgba(31,41,55,.05),0 8px 20px rgba(31,41,55,.06)}
+#student-view .tdy-h{gap:6px;margin-bottom:4px}
+#student-view .tdy-h b{font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.2px}
+#student-view .tdy-h .dt{font-size:12px;color:#6B6455}
+#student-view .tdy-h .back{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#FFEFD6;color:#9A3412}
+#student-view .tdy-h .chg{box-sizing:border-box;height:40px;margin:-4px -4px -4px auto;padding:0 11px;border:4px solid transparent;background:#F3EEE5 padding-box;border-radius:999px;font-size:14px;font-weight:600;color:#1F2937;line-height:1}
+#student-view .tdy-b{gap:14px}
+#student-view .tdy-ring,#student-view .tdy-ring svg{width:104px;height:104px}
+#student-view .tdy-ring circle{stroke-width:8}
+#student-view .tdy-ring circle:first-child{stroke:#F1EBDF}
+#student-view .tdy-ring .n{padding-bottom:2px;background:radial-gradient(circle closest-side,#FFFDF8 0,#FFFDF8 70%,transparent 71%)}
+#student-view .tdy-ring .n b{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.3px}
+#student-view .tdy-ring .n b{color:#9A3412}
+#student-view .tdy-ring .n b.rd{color:#DC2626}
+#student-view .tdy-ring .n b.sm{font-size:20px}
+#student-view .tdy-ring .n span{font-size:12px;line-height:1.25;color:#6B6455}
+#student-view .tdy-mx .top{font-size:12px;line-height:20px;margin-bottom:3px;color:#6B6455}
+#student-view .tdy-mx .top b{font-size:16px;font-weight:800;line-height:20px;color:#1F2937}
+#student-view .tdy-mr{margin-bottom:4px}
+#student-view .tdy-mr:last-child{margin-bottom:0}
+#student-view .tdy-mr .l{font-size:12px;line-height:16px;margin-bottom:2px;color:#374151}
+#student-view .tdy-mr .l>span:first-child{font-weight:600}
+#student-view .tdy-mr .t{height:8px;background:#F1EBDF}
+#student-view .tdy-nt{font-size:14px}
+
+/* ---------- B3. water: white card, glasses drawn as cups ---------- */
+#student-view #water-strip .wstrip{margin:0 12px 6px;padding:9px 16px 10px;background:#fff;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(31,41,55,.05),0 8px 20px rgba(31,41,55,.06)}
+#student-view .wtop{font-size:14px;font-weight:700;color:#1F2937}
+#student-view .wtop b{font-weight:700;color:#1D4ED8}
+#student-view .wtop .wr{font-size:12px;font-weight:600;color:#1D4ED8;background:#EAF2FF;border-radius:999px;padding:2px 10px}
+#student-view .wglasses{gap:6px;margin-top:8px}
+#student-view .wg{min-height:40px;border:2px solid #9CC7FB;border-top-color:#D6E8FE;border-radius:6px 6px 13px 13px;background:#F5FAFF}
+#student-view .wg i{background:linear-gradient(180deg,#7CB9FF 0,#3B82F6 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+#student-view .wg.f i{height:86%}
+#student-view .wg.h i{height:43%}
+#student-view .wg.plus{border-style:dashed;border-color:#9CC7FB;background:#fff;font-size:18px;font-weight:700;color:#2563EB}
+
+/* ---------- B4. meal chips: raised white chips, selected = solid ink ---------- */
+#student-view .meal-bar{padding:2px 12px 8px;gap:8px}
+#student-view .meal-bar p{font-size:12px;font-weight:600;color:#6B6455}
+#student-view .meal-btns{gap:6px}
+#student-view .meal-btn{min-height:40px;padding:0 2px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(31,41,55,.08);font-size:14px;color:#374151}
+#student-view .meal-btn.active{background:#1F2937;color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(31,41,55,.25)}
+@media(max-width:350px){#student-view .meal-btn{font-size:12px}}
+
+/* ---------- B5. mode tabs become folder tabs joined to the form card ---------- */
+#student-view .mode-tabs{margin:0 12px 0;padding:4px 4px 0;gap:4px;background:#E9E2D5;border:0;border-radius:20px 20px 0 0}
+#student-view .mode-tab{position:relative;margin:0;padding:9px 4px 11px;border:0;border-radius:16px 16px 0 0;font-size:14px;line-height:1.5;color:#6B6455}
+#student-view .mode-tab.active{background:#fff;color:#1F2937;font-weight:700}
+#student-view .mode-tab.active::after{content:"";position:absolute;left:50%;bottom:5px;width:28px;height:3px;margin-left:-14px;border-radius:3px;background:#E07B00}
+#student-view.tab-log #log-panels .section-card{border:0;border-radius:20px;box-shadow:0 1px 2px rgba(31,41,55,.05),0 8px 20px rgba(31,41,55,.06)}
+#student-view.tab-log #panel-weigh>.section-card:first-child,#student-view.tab-log #panel-label>.section-card:first-child,#student-view.tab-log #panel-hand>.section-card:first-child{margin:0 12px;padding:12px 16px 16px;border-radius:0 0 20px 20px}
+
+/* ---------- B6. favourites bar with count badge, tips pill ---------- */
+#student-view #saved-chips-weigh,#student-view #saved-chips-label{margin:0 0 8px}
+#student-view .fvh{border:0;border-radius:14px;padding:0 14px;background:linear-gradient(90deg,#FFEFC7 0,#FFF8E6 100%);font-size:14px;font-weight:700;color:#9A3412}
+#student-view .fvh b{display:inline-block;min-width:20px;height:20px;margin-left:4px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#9A3412;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;vertical-align:1px}
+#student-view .fvh .ar{font-size:12px;font-weight:600;color:#9A3412}
+#student-view .fvl{gap:8px;max-height:144px;padding:8px 0 0}
+#student-view .saved-menu-chip{box-sizing:border-box;min-height:40px;margin:0;padding:0 4px 0 14px;border:0;border-radius:999px;background:#FFF6DF;font-size:14px;font-weight:600;color:#9A3412;gap:0}
+#student-view .saved-menu-chip .chip-del{min-width:32px;height:40px;padding:0;font-size:12px;color:#9A3412}
+#student-view #saved-chips-weigh+div{align-items:center !important;margin:0 0 8px !important}
+#student-view #saved-chips-weigh+div>div{line-height:1.5 !important;color:#374151 !important}
+#student-view #saved-chips-weigh+div>div b{color:#1F2937}
+#student-view #ai-tips-btn{box-sizing:border-box;height:40px;margin:-4px -4px -4px 0;padding:0 12px !important;border:4px solid transparent !important;background:#FFEFC7 padding-box !important;border-radius:999px !important;font-size:12px !important;font-weight:700 !important;color:#9A3412 !important;line-height:1}
+
+/* ---------- B7. photo box: a real drop zone, full-width camera button ---------- */
+#student-view #weigh-ai .section-card.ph-top{margin:0 0 8px !important;padding:10px !important;border:1.5px dashed #EBB35A !important;border-radius:16px !important;background:#FFF9EC !important;box-shadow:none !important}
+#student-view .ph-top .section-title{margin-bottom:8px;font-size:14px;font-weight:700;color:#1F2937}
+#student-view .ph-top .section-title span{font-size:12px !important;color:#6B6455 !important}
+#student-view .ph-top #photo-thumbs:empty{margin-bottom:0 !important}
+#student-view .ph-top #photo-add-btn{width:100%;justify-content:center;box-sizing:border-box;min-height:46px;padding:0 16px !important;background:#fff !important;border-radius:14px !important;box-shadow:0 1px 2px rgba(31,41,55,.08),0 3px 8px rgba(224,123,0,.10);font-size:14px !important;font-weight:600;color:#1F2937 !important}
+#student-view .ph-top #photo-hint{font-size:12px !important;letter-spacing:-.2px;color:#6B6455 !important;margin-top:6px !important}
+
+/* ---------- B8. quick chips, textarea, AI button ---------- */
+#student-view #qchips{margin:0 0 8px !important}
+#student-view #qchips>span{font-size:12px !important;font-weight:700 !important;color:#1F2937 !important}
+#student-view #qchips button{min-height:40px !important;border-width:1.5px !important;padding:0 16px 0 6px !important;font-size:14px !important;font-weight:600}
+#student-view .ai-food-textarea{display:block;border:1.5px solid #E7DFD0;border-radius:16px;padding:12px 14px;background:#FDFBF7;font-size:16px;line-height:1.55;color:#1F2937}
+#student-view .ai-food-textarea:focus{border-color:#E07B00;background:#fff;box-shadow:0 0 0 4px rgba(224,123,0,.14)}
+#student-view .ai-food-textarea::placeholder{color:#A8A29A}
+#student-view .ai-calc-btn{margin-top:10px;min-height:52px;border-radius:16px;font-size:16px;font-weight:700;box-shadow:0 6px 14px rgba(224,123,0,.28)}
+#student-view .ai-calc-btn.is-done{border:1.5px solid #E7DFD0;color:#9A3412;box-shadow:none}
+
+/* ---------- B9. AI result: a "receipt" — food rows on one warm block, dark total as its footer ---------- */
+#student-view #ai-result-area>.air{background:transparent !important;border-radius:0 !important;padding:0 !important;margin-top:12px !important}
+#student-view .air-hint{font-size:12px !important;line-height:1.5;color:#6B6455 !important;margin-bottom:8px !important}
+#student-view .air-ph{font-size:12px !important}
+#student-view #ai-miss{border-radius:14px !important}
+#student-view .air-box{border-radius:14px !important;padding:10px 12px !important;font-size:12px !important;line-height:1.6 !important}
+#student-view .air-asm{background:#F1F6FF !important;border:0 !important;border-left:4px solid #3B82F6 !important;border-radius:6px 14px 14px 6px !important;color:#1D4ED8 !important}
+#student-view .air-asm>b:first-child{display:inline-block;font-size:14px;font-weight:700;margin-bottom:2px}
+#student-view #ai-result-area details{font-size:12px !important;margin:-4px 0 4px !important}
+#student-view #ai-result-area details>summary{padding:11px 0;color:#9A3412 !important;font-weight:700}
+#student-view #ai-result-area details>div{border-radius:14px !important}
+#student-view .ai-item-row{align-items:flex-start;margin:0;padding:10px 12px;border:0;border-bottom:1px solid #E7DFD0;border-radius:0;background:#FBF6EC;font-size:14px}
+#student-view :not(.ai-item-row)+.ai-item-row,#student-view .ai-item-row:first-child{border-radius:14px 14px 0 0}
+#student-view .ai-item-row:has(+ :not(.ai-item-row):not(.ai-total-bar)){border-bottom:0;border-radius:0 0 14px 14px}
+#student-view .ai-item-name{color:#1F2937;font-weight:600;line-height:1.45}
+#student-view .ai-item-name>span[title]{font-size:12px !important;font-weight:400 !important;border-radius:999px !important;padding:1px 8px !important;white-space:nowrap}
+#student-view .ai-amount-input{box-sizing:border-box;vertical-align:middle;width:92px;height:40px;margin:-9px 0;padding:0 1px;border:0;font-size:12px;font-weight:400;color:#374151;background:linear-gradient(#B8AE9C,#B8AE9C) left 0 bottom 9px/100% 1px no-repeat}
+#student-view .ai-amount-input:focus{background-image:linear-gradient(#E07B00,#E07B00);color:#1F2937}
+#student-view .ai-item-name>span[id^="ai-kcal-"]{display:inline-block;font-size:12px !important;font-weight:700 !important;color:#9A3412 !important}
+#student-view .ai-item-name>span[id^="ai-kcal-"]>span{font-weight:400 !important;color:#6B6455 !important}
+#student-view .ai-item-mac{font-size:12px;font-weight:600;color:#6B6455;gap:2px !important;padding-left:4px}
+#student-view .ai-edit-input{box-sizing:border-box;width:42px;height:40px;border:0;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(31,41,55,.10);font-size:14px;font-weight:600;color:#1F2937}
+#student-view .ai-edit-input:focus{outline:none;box-shadow:0 0 0 2px #E07B00}
+#student-view .ai-del-btn{width:40px;height:40px;margin:0 -12px 0 -8px;padding:0;font-size:14px}
+#student-view .ai-total-bar{flex-wrap:wrap;gap:2px 8px;margin-top:8px;padding:12px 14px;border-radius:14px;background:#1F2937}
+#student-view .ai-total-bar span{white-space:nowrap}
+#student-view .ai-item-row+.ai-total-bar{margin-top:0;border-radius:0 0 14px 14px}
+#student-view .ai-total-kcal{font-size:20px;font-weight:800;color:#fff}
+#student-view .ai-total-mac{font-size:12px;color:#E5E7EB}
+#student-view #ai-stale-bar{border-radius:14px !important;font-size:12px !important}
+
+/* ---------- B10. floating bottom bar, nav with active pill, date sheet ---------- */
+#student-view .submit-area{padding:10px 12px 12px;border-top:0;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(31,41,55,.10)}
+#student-view .submit-row .btn-save-menu{border:0;border-radius:16px;background:#F3EEE5;font-size:14px;font-weight:600;color:#1F2937;padding:0 14px}
+#student-view .btn-submit{border-radius:16px;box-shadow:0 6px 14px rgba(224,123,0,.28)}
+#student-view .btn-submit.is-wait{background:#F3EEE5;border:0;color:#6B6455;box-shadow:none}
+#student-view .student-nav{border-top:1px solid #E7DFD0}
+#student-view .nav-tab{padding:0;font-size:12px;color:#6B6455;gap:1px}
+#student-view .nav-tab .nav-icon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:26px;border-radius:999px;font-size:18px}
+#student-view .nav-tab.active{color:#1F2937;font-weight:700}
+#student-view .nav-tab.active .nav-icon{background:#FFE6BF}
+
+#tdy-sheet{background:rgba(31,25,15,.5)}
+#tdy-sheet .sh{border-radius:24px 24px 0 0;padding:10px 16px 20px;background:#FBF8F2}
+#tdy-sheet .bar{width:44px;height:5px;background:#DDD4C4}
+#tdy-sheet h3{font-size:20px;font-weight:800;color:#1F2937}
+#tdy-sheet p{font-size:12px;margin:0 0 10px;color:#6B6455}
+#tdy-sheet .o{box-sizing:border-box;min-height:50px;margin:0 0 6px;padding:0 14px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(31,41,55,.06);font-size:16px}
+#tdy-sheet .o span{font-size:12px;color:#6B6455}
+#tdy-sheet .o.on{background:#1F2937;color:#fff;font-weight:700}
+#tdy-sheet .o.on span{color:#E5E7EB}
+
+/* ฉลาก tab (not restyled in this mock): only lift its 39px inputs to the 40px minimum */
+#student-view.tab-log #panel-label input{min-height:40px}
+
+/* ---------- narrow phones (≤350px, e.g. 320): keep what the mock adds from making v148's existing squeeze worse ---------- */
+@media(max-width:350px){
+  #student-view #mission-pill{border-left-width:0;border-right-width:0;margin-left:0;margin-right:0}
+  #student-view .wtop{font-size:12px}
+  #student-view .wtop .wr{padding:0;background:none}
+  #student-view .ai-item-row{flex-wrap:wrap}
+  #student-view .ai-item-name{flex:1 1 100%}
+  #student-view .ai-item-mac{margin-left:auto;padding-left:0}
+  #student-view .ai-total-kcal{font-size:16px}
+}
+@media(max-width:365px){
+  #student-view .tdy-h b{font-size:16px}
+}
+@media(max-width:350px){
+  #student-view .tdy{padding-left:15px;padding-right:15px}
+  #student-view .tdy-b{gap:12px}
+  #student-view .tdy-ring,#student-view .tdy-ring svg{width:92px;height:92px}
+  #student-view .tdy-ring circle{stroke-width:7}
+  #student-view .tdy-ring .n b{font-size:20px}
+  #student-view .tdy-ring .n b.sm{font-size:16px}
+  #student-view .tdy-mx .top b{font-size:14px}
+}
+
+/* ---------- B11. หน้าอื่นของนักเรียน (Health log · ประวัติ · Dashboard · วางแผน): รูปทรงการ์ดและแถบวันที่ให้เข้าชุดกัน — เนื้อหาในการ์ดไม่แตะ ---------- */
+#student-view .hl-card,#student-view .hist-card,#student-view .sd-section,#student-view .wc-card,#student-view .ls-chart-card{border-width:0;border-radius:20px;box-shadow:0 1px 2px rgba(31,41,55,.05),0 8px 20px rgba(31,41,55,.06)}
+#student-view .date-strip{background:transparent;border-bottom:0;padding:8px 12px 6px}
+#student-view .date-chip{border:0;background:#fff;box-shadow:0 1px 2px rgba(31,41,55,.08);padding:8px 13px;color:#374151}
+#student-view .date-chip.active{background:#1F2937;color:#fff;font-weight:700}
+#student-view .mode-tab{white-space:nowrap}
+#student-view #mode-tab-hand{font-size:13px;letter-spacing:-.2px}
+/* ═══ v150: "ที่เลือกอยู่" = ส้มอ่อนขอบส้ม (แทนสีเข้มของ v149) · ปุ่มเลือกในหน้า Health log · แก้บั๊กจากการรีวิว ═══ */
+#student-view .meal-btn.active,#student-view .date-chip.active{background:#FFE6BF;color:#9A3412;font-weight:700;box-shadow:inset 0 0 0 2px #E07B00}
+#tdy-sheet .o.on{background:#FFE6BF;color:#9A3412;font-weight:700;box-shadow:inset 0 0 0 2px #E07B00}
+#tdy-sheet .o.on span{color:#9A3412}
+/* Health log: ปุ่มที่ยังไม่เลือก = เทาอุ่นไม่มีขอบ · ที่เลือก = ส้มอ่อนขอบส้ม ตัวหนา (ประจำเดือนคงสีชมพูเดิม) */
+#student-view .stress-row{gap:6px}
+#student-view .stress-btn,#student-view .muscle-btn{border:0;border-radius:14px;background:#F3EEE5;min-height:64px;padding:8px 2px}
+#student-view .stress-btn .sb-lbl{font-size:12px;letter-spacing:-.3px;line-height:1.25;color:#374151}
+#student-view .muscle-btn{font-size:12px;color:#374151;overflow-wrap:anywhere}
+#student-view .ba-chip{display:flex;align-items:center;justify-content:center;gap:4px;border:0;border-radius:12px;background:#F3EEE5;min-height:40px;padding:0 4px;font-size:14px;color:#374151}
+#student-view .stress-btn.active,#student-view .muscle-btn.active,#student-view .ba-chip.on{background:#FFE6BF;box-shadow:inset 0 0 0 2px #E07B00}
+#student-view .stress-btn.active .sb-lbl{color:#9A3412;font-weight:700}
+#student-view .muscle-btn.active,#student-view .ba-chip.on{color:#9A3412;font-weight:700}
+#student-view .hl-hint{font-size:12px}
+#student-view .date-chip{box-sizing:border-box;min-height:40px}
+#student-view .hl-stepper button{width:40px;height:40px}
+/* รีวิวบั๊ก b: แถวที่มีช่องแอลกอฮอล์ (ช่องตัวเลข 4 ช่อง) → ชื่ออยู่บรรทัดบน ช่องตัวเลขลงบรรทัดล่าง ถังขยะไม่ล้นการ์ด */
+#student-view .ai-item-row.alc{flex-wrap:wrap}
+#student-view .ai-item-row.alc .ai-item-name{flex:1 1 100%}
+#student-view .ai-item-row.alc .ai-item-mac{margin-left:auto;padding-left:0}
+/* รีวิวบั๊ก c: ตัวอักษรที่ยังเล็กกว่า 12px ในหน้า Food log */
+#student-view #ai-tips div,#student-view #ai-tips span,#student-view #ai-tips b{font-size:12px !important}
+#student-view .lb-kcal-hint,#student-view .lbl-t-item .name{font-size:12px}
+#student-view #log-panels .section-title span,#student-view #log-panels #photo-hint{font-size:12px !important}
+/* รีวิวบั๊ก d: ช่องวัดรอบเอว/สะโพก/อก ไม่ยอมหดบนจอแคบ → ล้นการ์ด หน่วย "cm" ตกขอบจอ (จอ 360px ล้น 12px · เป็นมาตั้งแต่ก่อน v144) */
+.wc-input{min-width:0}
+/* ═══ v151: เก็บงานหน้า Health log + ประวัติ — ตัวอักษรไม่เล็กกว่า 12px · ช่อง/ปุ่มสูงอย่างน้อย 40px ═══ */
+#student-view .prog-label,#student-view .wc-unit,#student-view .wc-pair-label,#student-view .cyc,#student-view .ba-gh,#student-view .ba-gd,#student-view .ba-n{font-size:12px}
+#student-view #panel-health [style*="font-size:9px"],#student-view #panel-health [style*="font-size:9.5px"],#student-view #panel-health [style*="font-size:10px"],#student-view #panel-health [style*="font-size:10.5px"],#student-view #panel-health [style*="font-size:11px"],#student-view #panel-health [style*="font-size:11.5px"],#student-view #panel-history [style*="font-size:9px"],#student-view #panel-history [style*="font-size:9.5px"],#student-view #panel-history [style*="font-size:10px"],#student-view #panel-history [style*="font-size:10.5px"],#student-view #panel-history [style*="font-size:11px"],#student-view #panel-history [style*="font-size:11.5px"]{font-size:12px !important}
+#student-view .wc-input,#student-view .wc-pair-input,#student-view #bp-date{box-sizing:border-box;min-height:40px}
+#student-view #bp-consent{width:22px;height:22px;flex-shrink:0;margin-top:0 !important}
+#student-view #bp-card label{min-height:40px;align-items:center !important}
+#student-view .hbtn{min-height:40px;padding:0 6px}
+/* ═══ v152: หน้า Dashboard — ตัวอักษรไม่เล็กกว่า 12px · ปุ่มเล็กสูง 40px ═══ */
+#student-view #panel-dashboard [style*="font-size:8px"],#student-view #panel-dashboard [style*="font-size:8.5px"],#student-view #panel-dashboard [style*="font-size:9px"],#student-view #panel-dashboard [style*="font-size:9.5px"],#student-view #panel-dashboard [style*="font-size:10px"],#student-view #panel-dashboard [style*="font-size:10.5px"],#student-view #panel-dashboard [style*="font-size:11px"],#student-view #panel-dashboard [style*="font-size:11.5px"]{font-size:12px !important}
+#student-view #panel-dashboard .dsl,#student-view #panel-dashboard .ls-avg-lbl,#student-view #panel-dashboard .ls-blabel,#student-view #panel-dashboard .ls-bval,#student-view #panel-dashboard .ls-miss-lbl,#student-view #panel-dashboard .ls-scale-lbl,#student-view #panel-dashboard .ls-sl,#student-view #panel-dashboard .stat-lbl,#student-view #panel-dashboard .tg-lbl,#student-view #panel-dashboard .wd-kcal,#student-view #panel-dashboard .wd-name,#student-view #panel-dashboard .week-acc-sub,#student-view #panel-dashboard .zz-t-lbl,#student-view #panel-dashboard .ls-cavg,#student-view #panel-dashboard .ls-cdays,#student-view #panel-dashboard .m7-val,#student-view #panel-dashboard .stu-chip,#student-view #panel-dashboard .m7-bar-row span{font-size:12px}
+/* หัวกราฟ: ชื่อไม่ตัดบรรทัด · ป้ายค่าเฉลี่ยที่ยาวลงบรรทัดถัดไปชิดขวา */
+#student-view #panel-dashboard .ls-ch{flex-wrap:wrap;gap:4px 8px}
+#student-view #panel-dashboard .ls-ctitle{white-space:nowrap;font-size:14px}
+#student-view #panel-dashboard .ls-cavg{margin-left:auto;padding:3px 10px}
+/* คำอธิบายสีใต้กราฟ Zigzag: แต่ละรายการไม่ตัดกลางคำ */
+#student-view #panel-dashboard div[style*="gap:10px"][style*="margin-top:6px"][style*="font-size:9px"]{flex-wrap:wrap;gap:2px 12px !important}
+#student-view #panel-dashboard div[style*="gap:10px"][style*="margin-top:6px"][style*="font-size:9px"]>span{white-space:nowrap;margin-left:0 !important}
+/* แถวสัดส่วน/องค์ประกอบร่างกาย (Dashboard และ Health log): เส้นกราฟเล็กสั้นลง ตัวเลขอยู่บรรทัดเดียว */
+#student-view svg[viewBox="0 0 70 16"]{width:44px;margin:0 -2px}
+#student-view div[style*="border-bottom:1px solid #F3F4F6"]>span[style*="flex:1"]{white-space:nowrap}
+@media(max-width:380px){#student-view svg[viewBox="0 0 70 16"]{width:30px}}
+@media(max-width:365px){#student-view svg[viewBox="0 0 70 16"]{width:22px}}
+/* กล่องสรุปค่าเฉลี่ย (นอน/ก้าว/คาร์ดิโอ/น้ำ): 4 ช่องในแถวเดียวแคบเกินสำหรับป้าย 12px → จัดเป็น 2×2 · กล่อง Zigzag Target เป็น 2×2 เฉพาะจอแคบ */
+#student-view #panel-dashboard .ls-avg-row{flex-wrap:wrap}
+#student-view #panel-dashboard .ls-avg-box{flex:1 1 calc(50% - 3px);box-sizing:border-box;min-width:0}
+#student-view #panel-dashboard .zz-t-box{padding-left:2px;padding-right:2px;min-width:0}
+@media(max-width:365px){#student-view #panel-dashboard div[style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr) !important}}
+/* จอแคบมาก (≤340px): ตัวเลขบนแท่งกราฟ 7 แท่งไม่พอที่ที่ 12px → ใช้ 10px เฉพาะจุดนี้ · ตัวเลขในแถวสัดส่วนยอมขึ้น 2 บรรทัด และซ่อนเส้นกราฟเล็ก */
+@media(max-width:340px){#student-view #panel-dashboard .ls-bval,#student-view #panel-dashboard .ls-miss-lbl{font-size:10px;letter-spacing:-.3px}
+  #student-view div[style*="border-bottom:1px solid #F3F4F6"]>span[style*="flex:1"]{white-space:normal;min-width:0;overflow-wrap:anywhere}
+  #student-view svg[viewBox="0 0 70 16"]{display:none}}
+#student-view #panel-dashboard .ls-avg-lbl,#student-view #panel-dashboard .zz-t-lbl{white-space:nowrap;letter-spacing:-.3px}
+#student-view #panel-dashboard .ls-sl{white-space:nowrap}
+#student-view #panel-dashboard .ls-stress-legend{gap:2px 10px}
+/* ปุ่มเล็ก: แก้ / เพิ่มย้อนหลัง */
+#student-view button[onclick^="openWcEdit"],#student-view button[onclick^="openWcAdd"]{box-sizing:border-box;min-height:40px;min-width:44px;padding:0 12px !important}
 .card.rv .card-header>:first-child,.card.rv .card-name .cn,.card.rv .card-meta .status-badge{display:none !important}
 .card .est-chip.ci{flex:1 1 100%;display:flex;justify-content:space-between;gap:12px;background:none;border:none;border-bottom:1px solid #F3F4F6;border-radius:0;padding:7px 0;font-size:14px;font-weight:400;color:#1F2937;line-height:1.45}
 .card .est-chip.ci .m{flex-shrink:0;font-size:12px;color:#6B7280;white-space:nowrap;padding-top:2px}
@@ -728,7 +1008,7 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
 </div>
 
 <!-- STUDENT VIEW -->
-<div id="student-view">
+<div id="student-view" class="tab-log">
   <div id="coach-log-banner" style="display:none;background:var(--primary-btn);color:#fff;padding:10px 16px;font-size:13px;font-family:'Prompt',sans-serif;align-items:center;justify-content:space-between;gap:8px">
     <span>✍️ บันทึกอาหารของตัวเองค่ะ</span>
     <button onclick="exitCoachLog()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:'Prompt',sans-serif;font-size:12px">← กลับ Dashboard</button>
@@ -768,6 +1048,7 @@ body{font-family:'Prompt',sans-serif;background:#f9fafb;color:var(--text);min-he
   <!-- LOG PANELS -->
   <div id="log-panels">
     <div id="ba-home" style="display:none"></div><!-- v130: การ์ด Before/After จากโค้ช -->
+    <div id="tdy-card"></div><!-- v148: การ์ด "วันนี้" -->
     <div id="water-strip" style="display:none"></div><!-- v134: แตะแก้วน้ำได้ทันที -->
     <div class="meal-bar">
       <p>มื้ออาหาร</p>
@@ -1250,7 +1531,7 @@ function _slowMsg(okText){
 //   (loadSavedMenus ดึงมา .limit(40) อยู่แล้ว 20 จึงยังอยู่ใต้เพดานการอ่าน)
 //   ประกาศไว้บนสุด เพราะถูกใช้ทั้งใน loadStudentData / loadSavedMenus / saveCurrentMenu
 const MENU_CAP=20;
-const APP_VERSION='v147-2026-12-20'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
+const APP_VERSION='v152-2026-12-21'; // ⚠️ bump ทุกครั้งที่ push เพื่อรู้ว่า error มาจาก version ไหน
 const _errLogged=new Set();let _errCount=0;
 // ═════ v120: บันทึกเหตุการณ์คิวมื้ออาหาร ═════
 // ★ แยกโควตาจาก _reportError โดยตั้งใจ — idb-known/photo-fail ยิงถี่จนกินเพดาน 10 หมด
@@ -2473,7 +2754,7 @@ function _qcInit(){
  const multi=s=>{if(/หรือ|=/.test(s))return false;const t=s.replace(/\([^)]*\)/g,m=>' '.repeat(m.length));let n=0,end=-1,m;QTY.lastIndex=0;
    while((m=QTY.exec(t))){const gap=end<0?null:t.slice(end,m.index);if(gap===null||!/^\s*(?:ประมาณ|ราว|~|≈)?\s*$/.test(gap))n++;end=m.index+m[0].length;}return n>=2;}; // "2 ฟอง 100 กรัม" = อย่างเดียว
  const row=document.createElement('div');row.id='qchips';row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px';
- row.innerHTML='<span style="font-size:12.5px;color:#374151;font-weight:600">อย่าลืมบอก 👉</span>'+W.map(w=>`<button type="button" data-w="${w}" style="min-height:36px;border:1.5px solid #E5E7EB;background:#fff;color:#374151;border-radius:99px;padding:6px 12px 6px 8px;font-size:13.5px;font-family:Prompt,sans-serif;touch-action:manipulation"><span class="ck" style="display:inline-block;width:1em;text-align:center"></span>${w}</button>`).join('');
+ row.innerHTML='<span style="font-size:12.5px;color:#374151;font-weight:600">อย่าลืมบอก 👉</span>'+W.map(w=>`<button type="button" data-w="${w}" style="min-height:36px;border:1.5px solid #F3EEE5;background:#F3EEE5;color:#1F2937;border-radius:99px;padding:6px 12px 6px 8px;font-size:13.5px;font-family:Prompt,sans-serif;touch-action:manipulation"><span class="ck" style="display:inline-block;width:1em;text-align:center"></span>${w}</button>`).join('');
  ta.parentNode.insertBefore(row,ta);
  let lastPos=ta.value.length,lastVal=ta.value;
  const sync=()=>{if(ta.value!==lastVal){lastPos=ta.value.length;lastVal=ta.value;}};       // แอปเปลี่ยนข้อความเอง (เมนูโปรด/ล้างหลังส่ง) → ใช้ท้ายข้อความ
@@ -2500,7 +2781,7 @@ function _qcInit(){
  const paint=()=>{track();const off=ta.disabled||ta.readOnly;row.style.opacity=off?'.45':'1';row.style.pointerEvents=off?'none':'';
    const S=off?null:segAt(lastPos);const seg=S?ta.value.slice(S.s,S.e):'';
    row.querySelectorAll('button').forEach(b=>{const w=b.dataset.w,on=!!seg&&pres(seg,w)&&!(NEG[w]&&NEG[w].test(seg));
-     b.style.background=on?'#FFF7E6':'#fff';b.style.borderColor=on?'#F5A623':'#E5E7EB';b.style.color=on?'#92400E':'#374151';b.querySelector('.ck').textContent=on?'✓':'';});};
+     b.style.background=on?'#FFF7E6':'#F3EEE5';b.style.borderColor=on?'#F5A623':'#F3EEE5';b.style.color=on?'#92400E':'#1F2937';b.querySelector('.ck').textContent=on?'✓':'';});};
  const apply=(S,ns,w,many)=>{const v=ta.value;let a=S.s,bb=S.e;
    if(!ns){const pre=v.slice(0,a).match(/,\s*$/),post=v.slice(bb).match(/^\s*,\s*/);if(pre)a-=pre[0].length;else if(post)bb+=post[0].length;} // รายการหายทั้งท่อน → เอาลูกน้ำออกด้วย
    const nv=v.slice(0,a)+ns+v.slice(bb);const max=ta.maxLength>0?ta.maxLength:800;
@@ -2818,7 +3099,57 @@ function renderTodayProgress(){
 //   → นักเรียนกดส่ง มื้อลง Firestore สำเร็จแล้ว แต่หน้าจอขึ้น "⚠️ ส่งไม่สำเร็จ" ไม่มีหน้าสำเร็จ ไม่มี LINE card
 //   → เขากดส่งซ้ำ = สร้างสาเหตุใหม่ของปัญหา "มื้อซ้ำ" ที่กำลังแก้อยู่พอดี
 //   กฎใหม่: ห้ามแตะโครงสร้างของ bar เด็ดขาด เขียนลงลูกเท่านั้น และกัน null ทุกตัว
+// v148: การ์ด "วันนี้" — ตัวเลขเป็นของ "วันที่เลือก" (เดิมแถบแคลโชว์ยอดวันนี้เสมอ แม้กำลังจดย้อนหลัง)
+function _tdyRender(){
+  try{
+    const el=document.getElementById('tdy-card');if(!el)return;
+    const t=todayStr(),d=selectedDate||t;
+    const src=(d===t?studentTodaySubs:realSubs(studentSubsCache||[]).filter(x=>subDate(x)===d))||[];
+    let c=0,p=0,f=0,k=0;src.forEach(x=>{const m=getSubMacros(x);c+=+m.c||0;p+=+m.p||0;f+=+m.f||0;k+=+m.kcal||0;});
+    c=Math.round(c);p=Math.round(p);f=Math.round(f);k=Math.round(k);
+    const title=d===t?'วันนี้':(d===shiftYmd(t,-1)?'เมื่อวาน':'ย้อนหลัง');
+    let course='';
+    try{const pr=studentProgramData;if(d===t&&pr&&pr.programStart){const left=getProgramDaysLeft(pr);if(left!==null)course=' · '+(left<=0?'จบคอร์สแล้ว':(pr.isPaused?'พักเทรน · ':'')+'คอร์สเหลือ '+left+' วัน');}}catch(_){}
+    const head=`<div class="tdy-h"><b${d!==t?' class="bk"':''}>${title}</b><span class="dt">${escHtml(formatDateTH(d))}${course}</span>${d!==t?'<span class="back">จดย้อนหลัง</span>':''}<button class="chg" onclick="_tdySheet()">เปลี่ยนวัน ▾</button></div>`;
+    if(studentSubsCache===null){el.innerHTML=`<div class="tdy">${head}<div class="tdy-nt">กำลังโหลด…</div></div>`;return;} // ยังไม่รู้ว่ากินอะไรไปบ้าง → ไม่โชว์ 0 หลอก
+    if(!_targetsLoaded){ // ยังไม่รู้เป้าจริง → ห้ามโชว์วงแหวนเทียบกับค่า default (กติกาเดียวกับแถบเดิม)
+      el.innerHTML=`<div class="tdy">${head}<div class="tdy-nt">กินไปแล้ว <b>${k.toLocaleString()}</b> kcal · ⚠️ ยังโหลดเป้าหมายไม่สำเร็จ</div></div>`;return;
+    }
+    const T=TARGETS,tk=+T.kcal||0,rem=tk-k,over=rem<0,red=tk>0&&k>=tk*1.1; // แดงที่ 110% ขึ้นไป (เกณฑ์เดิมของแถบแคล)
+    const col=red?'#DC2626':'var(--primary-btn)',C=2*Math.PI*33,pct=tk>0?Math.min(1,k/tk):0;
+    // คาร์บ/ไขมัน เกิน 110% = แดง + บอกว่าเกินเท่าไร · โปรตีนไม่ขึ้นแดง (เกินเป้าไม่ใช่เรื่องต้องเตือน)
+    const bar=(lab,v,tg,cl,warn)=>{tg=+tg||0;const ov=warn&&tg>0&&v>tg*1.1;return `<div class="tdy-mr${ov?' ov':''}"><div class="l"><span>${lab}</span><span><b>${v}</b> <i>/ ${tg} ก.${ov?' · เกิน '+(v-tg):''}</i></span></div><div class="t"><div style="width:${tg>0?Math.min(100,v/tg*100):0}%;background:${ov?'#DC2626':cl}"></div></div></div>`;};
+    el.innerHTML=`<div class="tdy">${head}<div class="tdy-b">
+      <div class="tdy-ring"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="33" fill="none" stroke="#F1EFEA" stroke-width="9"/><circle cx="39" cy="39" r="33" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}"/></svg>
+        <div class="n"><b class="${red?'rd':''}${over&&-rem>=1000?' sm':''}">${over?'+'+(-rem).toLocaleString():rem.toLocaleString()}</b><span>${over?'เกิน (kcal)':'เหลือ (kcal)'}</span></div></div>
+      <div class="tdy-mx"><div class="top">กินไปแล้ว <b>${k.toLocaleString()}</b> / ${tk.toLocaleString()} kcal</div>${bar('คาร์บ',c,T.c,'#F59E0B',true)}${bar('โปรตีน',p,T.p,'#3B82F6',false)}${bar('ไขมัน',f,T.f,'#8B5CF6',true)}</div>
+    </div></div>`;
+  }catch(e){console.warn('[v148] tdy',e&&e.message);}
+}
+// v148: แผ่นเลือกวัน — แทนแถบวันที่ 7 ปุ่มในแท็บ Food log (แท็บ Health log ยังใช้แถบเดิม) · ย้อนได้ 6 วันเท่าเดิม
+function _tdySheet(){
+  try{
+    const old=document.getElementById('tdy-sheet');if(old)old.remove();
+    const t=todayStr(),all=realSubs(studentSubsCache||[]);
+    let h='';
+    for(let i=0;i<=6;i++){
+      const d=shiftYmd(t,-i),n=(i===0?studentTodaySubs:all.filter(x=>subDate(x)===d)).length;
+      h+=`<button class="o${d===selectedDate?' on':''}" onclick="_tdyPick('${d}')"><div>${i===0?'วันนี้ · ':i===1?'เมื่อวาน · ':''}${escHtml(formatDateTH(d))}</div><span>${studentSubsCache===null?'':(n?'จดแล้ว '+n+' มื้อ':'ยังไม่ได้จด')}</span></button>`;
+    }
+    const w=document.createElement('div');w.id='tdy-sheet';w.onclick=e=>{if(e.target===w)w.remove();};
+    w.innerHTML=`<div class="sh"><div class="bar"></div><h3>จดของวันไหน</h3><p>ย้อนหลังได้ 6 วัน</p>${h}</div>`;
+    document.body.appendChild(w);
+  }catch(e){console.warn('[v148] sheet',e&&e.message);}
+}
+function _tdyPick(d){
+  const w=document.getElementById('tdy-sheet');if(w)w.remove();
+  if(!isValidYmd(d))return;
+  // ใช้ selDate เดิมทั้งชุด (แถบน้ำ · สุขภาพ · เดามื้อ) — หาชิปของวันนั้นในแถบวันที่ที่ซ่อนอยู่ให้มัน
+  const chip=[...document.querySelectorAll('.date-chip')].find(c=>(c.getAttribute('onclick')||'').indexOf("'"+d+"'")>=0)||document.createElement('span');
+  selDate(d,chip);
+}
 function renderDailyProgress(){
+  _tdyRender(); // v148
   const bar=document.getElementById('daily-progress');
   if(!bar)return;
   if(!studentTodaySubs.length){bar.style.display='none';return;}
@@ -2844,6 +3175,7 @@ function renderDailyProgress(){
 
 // STUDENT NAV
 function selStudentTab(tab, el){
+  try{document.getElementById('student-view').classList.toggle('tab-log',tab==='log');}catch(_){} // v148: แถบวันที่/แถบคอร์ส ซ่อนเฉพาะแท็บ Food log
   // L2: ล้าง aiParsedData เมื่อออกจาก log tab ป้องกัน submit ด้วยผล AI เก่า
   // BUGFIX v48.1: เดิมล้างแต่ข้อมูล ไม่ล้างหน้าจอ — นักเรียนกลับมาเห็นรายการค้างอยู่ แก้ตัวเลขก็ไม่มีอะไรเกิดขึ้น
   // แล้วกดส่งขึ้นว่า "กรุณาให้ AI คำนวณก่อน" ทั้งที่ผลลัพธ์อยู่ตรงหน้า
@@ -3504,11 +3836,9 @@ function _waterStripHtml(){
   const left=Math.max(0,goal-ml),pct=Math.min(100,Math.round(ml/goal*100));
   return `<div class="wstrip">
     <div class="wtop">💧 น้ำ${selectedDate===todayStr()?'วันนี้':' '+formatDateShort(selectedDate)} <b>${ml.toLocaleString()} / ${goal.toLocaleString()} ml</b>
-      <span class="wr">${loading?'⏳':(left?('เหลืออีก '+left.toLocaleString()):'🎉 ครบเป้าแล้ว')}</span></div>
+      <span class="wr">${loading?'⏳':(left?'1 ช่อง = 1 แก้ว':'🎉 ครบเป้าแล้ว')}</span></div>
     <div class="wglasses">${_waterGlassesHtml(ml,goal,'waterTap')}<div class="wg plus" onclick="waterAsk()">+</div></div>
-    <div class="wbar"><i style="width:${pct}%"></i></div>
-    <div class="hl-hint" style="color:#1E40AF;margin-top:5px">แตะแก้ว = +${WATER_GLASS_ML} ml (แก้วละ ${WATER_GLASS_ML}) · แตะแก้วที่เต็มอยู่ = ลดลงถึงแก้วนั้น · ปุ่ม + ใส่ขวด/ml เอง · บันทึกให้อัตโนมัติ</div>
-  </div>`;
+  </div>`; // v148: ตัดแถบ (ซ้ำกับตัวแก้ว) และคำอธิบาย 2 บรรทัดออก — เหลือ "1 ช่อง = 1 แก้ว" ที่หัวกล่อง
 }
 function _waterRender(){
   const el=document.getElementById('water-strip');if(!el)return;
@@ -4477,6 +4807,7 @@ function buildDateStrip(){
     html+=`<button class="date-chip${isActive?' active':''}" onclick="selDate('${str}',this)">${isToday?'วันนี้':formatDateShort(str)}</button>`;
   }
   strip.innerHTML=html;
+  _tdyRender(); // v148: ข้ามวัน/เริ่มมื้อใหม่ → การ์ดกลับมาเป็นของวันที่เลือก
 }
 function selDate(str,el){
   selectedDate=str;
@@ -4487,6 +4818,7 @@ function selDate(str,el){
   //   แต่ saveHealthLog เขียนลง selectedDate ตัวใหม่ = ข้อมูลวันเก่าถูกก๊อปไปทับวันใหม่เงียบๆ
   //   (แท็บ log ไม่ต้องวาดใหม่ ฟอร์มไม่ได้อิงวันที่จนกว่าจะกดส่ง)
   _wpLoadFromEntry(_hlEntryOf(str));_waterRender(); // v134: แถบน้ำผูกกับวันที่เลือก
+  _tdyRender(); // v148: การ์ดเป็นของวันที่เลือก
   _mealAuto(true); // v147: เปลี่ยนวัน → เดามื้อของวันนั้น (ไม่ทับถ้าเลือกเองแล้ว)
   if(typeof studentTab!=='undefined'&&studentTab==='health'&&typeof renderHealthLog==='function')renderHealthLog();
 }
@@ -5724,7 +6056,7 @@ function renderAIResult(data){
     area.style.display='block';
     return;
   }
-  const _hint=`<div style="font-size:10.5px;color:var(--gray);margin-bottom:6px">✏️ แก้ปริมาณหรือตัวเลขได้เลย — ระบบ<b>บันทึกและคำนวณใหม่ให้อัตโนมัติ</b> ไม่ต้องกดปุ่มเพิ่มค่ะ</div>`;
+  const _hint=`<div class="air-hint" style="font-size:10.5px;color:var(--gray);margin-bottom:6px">✏️ แก้ปริมาณหรือตัวเลขได้เลย — ระบบ<b>บันทึกและคำนวณใหม่ให้อัตโนมัติ</b> ไม่ต้องกดปุ่มเพิ่มค่ะ</div>`;
   // v46: กล่องอธิบายที่มา — ใช้ข้อมูลที่มีในเครื่องอยู่แล้ว ไม่ต้องถาม AI = ไม่ช้าเพิ่มแม้แต่มิลลิวินาทีเดียว
   const _refs=data._dbRefs||[];
   const _nDb=data.items.filter(x=>x._src==='db').length;
@@ -5745,24 +6077,24 @@ function renderAIResult(data){
     </details>`;
   // v71: บอกตรงๆ ว่ารายการไหน AI เดาปริมาณให้ — ใช้ข้อมูลในเครื่อง ไม่ได้ให้ AI พิมพ์เพิ่ม
   const _nq=data._noQty||[];
-  const _qtyHtml=_nq.length?`<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:10.5px;line-height:1.7;color:#92400E">
+  const _qtyHtml=_nq.length?`<div class="air-box" style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:10.5px;line-height:1.7;color:#92400E">
       <b>📏 ไม่ได้ระบุปริมาณ — AI เดาให้ตามขนาดปกติ:</b><br>${_nq.map(x=>'• '+escHtml(x)).join('<br>')}
       <div style="margin-top:4px">ตัวเลขกลุ่มนี้<b>อาจคลาดเคลื่อนมาก</b> · แก้ช่อง "ปริมาณ" ด้านล่างได้เลย ระบบคำนวณใหม่ให้อัตโนมัติค่ะ</div>
     </div>`:'';
   // v72: AI บอกกลับมาเองว่าสมมติอะไรไปบ้าง — ดักคนที่ไม่อ่านคำแนะนำด้านบน
   const _asm=(data.assumptions||[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,4);
-  const _asmHtml=_asm.length?`<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:10.5px;line-height:1.75;color:#1E40AF">
+  const _asmHtml=_asm.length?`<div class="air-box air-asm" style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:10.5px;line-height:1.75;color:#1E40AF">
       <b>🧠 AI สมมติแบบนี้ให้:</b><br>${_asm.map(x=>'· '+escHtml(x)).join('<br>')}
       <div style="margin-top:4px">ถ้าข้อไหนไม่ตรงกับที่กินจริง แก้ตัวเลขด้านล่างได้เลย ระบบคำนวณใหม่ให้อัตโนมัติค่ะ</div>
     </div>`:'';
   // v79: มื้อที่มีแอลกอฮอล์ ตัวเลข C/P/F จะบวกกันไม่เท่าแคลรวม ต้องอธิบายตรงนั้นเลย ไม่ให้คิดว่าระบบคำนวณพลาด
   const _alcG=(data.items||[]).reduce((s,x)=>s+(+x.a||0),0);
-  const _alcHtml=_alcG>0?`<div style="background:#FDF2F8;border:1px solid #FBCFE8;border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:10.5px;line-height:1.75;color:#9D174D">
+  const _alcHtml=_alcG>0?`<div class="air-box" style="background:#FDF2F8;border:1px solid #FBCFE8;border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:10.5px;line-height:1.75;color:#9D174D">
       <b>🍷 มื้อนี้มีแอลกอฮอล์ ${Math.round(_alcG*10)/10} g = ${Math.round(_alcG*ALC_KCAL)} kcal</b><br>
       แอลกอฮอล์ให้พลังงาน 7 kcal/g (มากกว่าคาร์บและโปรตีนที่ให้ 4) แต่<b>ไม่ใช่คาร์บ ไม่ใช่ไขมัน</b> จึงแยกช่องไว้ต่างหาก<br>
       ตัวเลข C/P/F ด้านล่างบวกกันแล้วจะ<b>น้อยกว่าแคลรวม</b> — ไม่ใช่คำนวณผิดนะคะ ส่วนต่างคือแคลจากแอลกอฮอล์ค่ะ
     </div>`:'';
-  const rows=_hint+_qtyHtml+_asmHtml+_alcHtml+_srcHtml+data.items.map((it,i)=>`<div class="ai-item-row" data-idx="${i}">
+  const rows=_hint+_qtyHtml+_asmHtml+_alcHtml+_srcHtml+data.items.map((it,i)=>`<div class="ai-item-row${(it.a>0)?' alc':''}" data-idx="${i}">
     <div class="ai-item-name">${escHtml(it.name||'')}${it.fromPhoto?'<span title="AI เพิ่มเพราะเห็นในรูป — ถ้าไม่ได้กิน กดถังขยะลบได้" style="font-size:9px;background:#DBEAFE;color:#1D4ED8;border-radius:4px;padding:1px 5px;margin-left:4px;font-weight:600;white-space:nowrap">📷 จากรูป</span>':''}${it._auto==='oil'?'<span title="AI บอกว่าคิดน้ำมันแต่ไม่ได้ใส่เป็นรายการ แอปเลยเติมให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600;white-space:nowrap">🫙 เติมให้อัตโนมัติ</span>':''}${it._src==='db'?`<span title="อ้างอิงฐานข้อมูล: ${escHtml(it._ref||'')}" style="font-size:9px;background:#DCFCE7;color:#166534;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">📚</span>`:`<span title="ไม่มีในฐานข้อมูล — AI ประมาณให้" style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:600">🤖 ประมาณ</span>`}<br><input type="text" class="ai-amount-input" value="${escHtml(_amtHead(it.amount))}" placeholder="ปริมาณ" onchange="updateAIAmount(${i},this.value)"><br><span id="ai-kcal-${i}" style="font-size:10.5px;font-weight:700;color:var(--primary-dark)">${_amtLine(it)}</span></div>
     <div class="ai-item-mac" style="display:flex;align-items:center;gap:2px;flex-shrink:0">
       C<input type="number" class="ai-edit-input" value="${it.c}" step="0.1" min="0" oninput="updateAIItem(${i},'c',this.value)">
@@ -5780,9 +6112,9 @@ function renderAIResult(data){
       <div style="font-weight:700;margin-bottom:2px">⚠️ AI อาจยังไม่ได้นับ</div>${_miss.map(x=>'<div>• <b>'+escHtml(x)+'</b></div>').join('')}
       <div style="display:flex;gap:8px;margin-top:8px"><button class="mb1" onclick="_aiMissRecalc()">✨ คำนวณใหม่</button><button class="mb2" onclick="_aiMissSkip()">นับแล้ว ข้ามได้</button></div>
     </div>`:'';
-  const _phHtml=(data._photoN>0)?`<div style="display:inline-block;font-size:11.5px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:99px;padding:3px 10px;margin:0 0 6px">📷 <b>AI ดูรูปด้วย</b></div>`
-    +(data.shared?`<div style="font-size:12px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:9px;padding:7px 10px;margin:0 0 6px;line-height:1.5">📷 <b>ในรูปดูเหมือนกินร่วมกัน</b> — AI คิดตามที่พิมพ์ ถ้ากินไม่หมด แก้ปริมาณด้านล่างได้เลย</div>`:''):'';
-  area.innerHTML=`<div style="background:var(--light);border-radius:10px;padding:8px 12px;margin-top:4px">
+  const _phHtml=(data._photoN>0)?`<div class="air-ph" style="display:inline-block;font-size:11.5px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:99px;padding:3px 10px;margin:0 0 6px">📷 <b>AI ดูรูปด้วย</b></div>`
+    +(data.shared?`<div class="air-box" style="font-size:12px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:9px;padding:7px 10px;margin:0 0 6px;line-height:1.5">📷 <b>ในรูปดูเหมือนกินร่วมกัน</b> — AI คิดตามที่พิมพ์ ถ้ากินไม่หมด แก้ปริมาณด้านล่างได้เลย</div>`:''):'';
+  area.innerHTML=`<div class="air" style="background:var(--light);border-radius:10px;padding:8px 12px;margin-top:4px">
     ${_phHtml}${rows}${_missHtml}
     <div class="ai-total-bar" id="ai-total-bar">
       <span class="ai-total-kcal" id="ai-total-kcal">${data.total.kcal} kcal</span>
@@ -6042,14 +6374,20 @@ function renderSavedChips(mode){
   el.style.display='block';
   // v88: เพดานขยับเป็น 20 ใบ → ถ้าปล่อยยาวไปเรื่อยๆ ฟอร์มจะถูกดันตกจอทุกครั้งที่เปิดแท็บ
   //   จำกัดความสูงกล่องชิปแล้วให้เลื่อนในตัวเอง (ไม่ตัดใบไหนทิ้ง — ยังลบได้ครบ)
-  el.innerHTML=`<div style="font-size:11px;color:#92400E;font-weight:600;margin-bottom:6px">⭐ เมนูโปรด ${menus.length} — แตะเพื่อใช้</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow-y:auto">
+  // v148: Section ย่อ — พับเป็นค่าเริ่มต้น (แถบเดียว 40px) · แตะหัวเพื่อกาง/พับ · จำสถานะไว้ในเครื่อง
+  //   ข้อมูลจริง: มื้อ AI ที่ข้อความซ้ำกับมื้อก่อนของตัวเองราว 5% → ใช้ไม่บ่อย ไม่ควรกางกินที่เหนือช่องพิมพ์ตลอด
+  const _op=_favOpen();
+  el.innerHTML=`<div class="fvh" onclick="_favToggle()"><span>⭐ เมนูโปรด <b>${menus.length}</b></span><span class="ar">${_op?'ซ่อน ▴':'แตะเพื่อเลือก ▾'}</span></div>`+(_op?`
+    <div class="fvl">
       ${menus.map(m=>`<span class="saved-menu-chip" onclick="applySavedMenu('${m.id}')">
         ${escHtml(m.name)}
         <button class="chip-del" onclick="event.stopPropagation();deleteSavedMenu('${m.id}')">✕</button>
       </span>`).join('')}
-    </div>`;
+    </div>`:'');
 }
+let _favOpenMem=null; // localStorage ใช้ไม่ได้ → จำในหน่วยความจำรอบนี้
+function _favOpen(){if(_favOpenMem!==null)return _favOpenMem;try{return localStorage.getItem('_dffav')==='1';}catch(_){return false;}}
+function _favToggle(){const v=!_favOpen();_favOpenMem=v;try{if(v)localStorage.setItem('_dffav','1');else localStorage.removeItem('_dffav');}catch(_){}refreshAllChips();}
 function refreshAllChips(){
   renderSavedChips('hand');
   renderSavedChips('label');
@@ -6919,7 +7257,9 @@ function resetStudent(){
   // M2: reset meal selection กลับเป็นเช้า
   curMeal='เช้า';
   document.querySelectorAll('.meal-btn').forEach(b=>b.classList.toggle('active',b.dataset.meal==='เช้า'));
-  photoBase64=null;photoBase64List=[];_photoProcessing=false;selectedDate=todayStr();
+  const _d0=selectedDate;photoBase64=null;photoBase64List=[];_photoProcessing=false;selectedDate=todayStr();
+  if(_d0!==selectedDate){_hlTouched=false;_wpLoadFromEntry(_hlEntryOf(selectedDate));_waterRender();} // v148: วันเปลี่ยน → แถบน้ำต้องเป็นของวันนี้ (ทำแบบเดียวกับ selDate)
+  _tdyRender(); // v148
   _mealTouched=false;_mealGuessed=false;_mealAuto(); // v147: เริ่มมื้อใหม่ → เดามื้อถัดไป (เดิมค้างที่ "เช้า")
   document.getElementById('menu-name-input').value='';
   document.getElementById('menu-desc-input').value='';
